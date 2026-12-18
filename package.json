@@ -11,7 +11,8 @@
     "gate": "node --import tsx scripts/gate.ts",
     "followup": "node --import tsx scripts/followup.ts",
     "verify-followup": "ALIBI_FOLLOWUP=yes node --import tsx scripts/replay.ts",
-    "drill": "node scripts/drill.mjs"
+    "drill": "node scripts/drill.mjs",
+    "summary": "node --import tsx scripts/summary.ts"
   },
   "license": "MIT",
   "type": "module",

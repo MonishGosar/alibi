@@ -2,6 +2,8 @@
 
 **What could you break and still ship?** ALIBI changes one expression at a time in isolated copies of a JavaScript function. It looks for changes the current tests miss, selects stronger checks and produces a test-only Git patch. The original module stays untouched.
 
+**Start here.** In the release archive, open [the live run](evidence/crew/summary.html) or [the deterministic run](evidence/clean/summary.html) in a browser. Each evidence folder includes the frozen results, test patches, timestamps and executable replay outcomes. See [PLAN.md](PLAN.md) for the short plan. The 18 generated tests run separately from the 24 project tests.
+
 ## Run locally
 
 Use Linux, Git and Node.js 24.x. From the source directory run
@@ -14,9 +16,10 @@ npm run demo
 npm run replay
 npm run followup
 npm run verify-followup
+npm run summary
 ```
 
-Open `runs/demo/report.html` offline. Expand a project to inspect selected tests. Filter the evidence by **Holdout** and **Survived** to find gaps. The separate `followup/changes.json` lists tests that repair those gaps after scoring. Patches in `followup/<project>/` replace the first proposal. Apply just one patch per project from the folder containing its original `subject.mjs` using `git apply --check /absolute/path/to/tests.patch`, then `git apply /absolute/path/to/tests.patch`. Review and run `node --test alibi.test.mjs`.
+Open `runs/demo/summary.html` offline for both passes, or `report.html` for the initial score. Expand a project to inspect selected tests. Filter the evidence by **Holdout** and **Survived** to find gaps. The separate `followup/changes.json` lists tests that repair those gaps after scoring. Patches in `followup/<project>/` replace the first proposal. Apply just one patch per project from the folder containing its original `subject.mjs` using `git apply --check /absolute/path/to/tests.patch`, then `git apply /absolute/path/to/tests.patch`. Review and run `node --test alibi.test.mjs`.
 
 ### Live Omega team with Tirion
 
@@ -27,6 +30,7 @@ npm run audit -- --out runs/live --builder tirion --rounds 1 --budget 6 examples
 npm run replay -- runs/live
 npm run followup -- runs/live
 npm run verify-followup -- runs/live
+npm run summary -- runs/live
 ```
 
 The default demo is a deterministic, zero-model control using Omega tool steps. Live mode requests up to two one-turn completions per round per target. A hosted model may charge for both input and output. Check the provider, model and budget before increasing rounds. All examples are synthetic. Never send employer material, secrets or real customer data.

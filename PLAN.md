@@ -15,6 +15,8 @@
 
 The local selector caught **11/14** held-back edits, ahead of random sampling at **9.1 expected**, behind the ordered **13/14** control. Keep the lightweight control in every run. The separate follow-up patch caught all 14 known faults with three additional tests. The follow-up score cannot measure generalization.
 
+The live run used six Tirion completions through two Omega agents per target, locally on Qwen3 1.7B. It took about 3½ minutes. One proposal passed the input checks. Two were rejected. No model-authored probe made the final selection. Detection totals matched the no-model control. Keep the local control as the default until the extra model work pays off.
+
 ## Next experiment
 
 Freeze new applications and evaluation edits before making another selection change. Compare ALIBI against existing tests, equal-count hand-selected probes, an actual one-pass coding agent and uniform sampling. Record actual model requests, elapsed time, test counts and rejected suggestions. Keep the simplest method that wins consistently. Increase autonomous workloads only with real independent work queued.
