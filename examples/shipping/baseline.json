@@ -1,0 +1,5 @@
+[
+  {"name":"local book","input":{"zone":"local","service":"standard","goodsCents":1400,"parcels":[{"grams":420,"volumeCm3":1600}]},"expected":425},
+  {"name":"national express tools","input":{"zone":"national","service":"express","goodsCents":8000,"parcels":[{"grams":1300,"volumeCm3":3700}]},"expected":1125},
+  {"name":"remote winter jacket","input":{"zone":"remote","service":"standard","goodsCents":7800,"parcels":[{"grams":730,"volumeCm3":7000}]},"expected":1575}
+]

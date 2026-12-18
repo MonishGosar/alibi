@@ -1,0 +1,14 @@
+[
+  {"name": "Earlier booking ends at request start", "input": {"request": {"room": "Oak", "start": 600, "end": 630}, "bookings": [{"room": "Oak", "start": 570, "end": 600, "cancelled": false}]}},
+  {"name": "Later booking starts at request end", "input": {"request": {"room": "Oak", "start": 600, "end": 630}, "bookings": [{"room": "Oak", "start": 630, "end": 690, "cancelled": false}]}},
+  {"name": "Same time in a different room", "input": {"request": {"room": "Oak", "start": 600, "end": 630}, "bookings": [{"room": "Elm", "start": 600, "end": 630, "cancelled": false}]}},
+  {"name": "Cancelled appointment in this room", "input": {"request": {"room": "Oak", "start": 600, "end": 630}, "bookings": [{"room": "Oak", "start": 600, "end": 630, "cancelled": true}]}},
+  {"name": "Conflict on the second row", "input": {"request": {"room": "Oak", "start": 600, "end": 630}, "bookings": [{"room": "Oak", "start": 720, "end": 750, "cancelled": false}, {"room": "Oak", "start": 590, "end": 615, "cancelled": false}]}},
+  {"name": "Request surrounds an existing appointment", "input": {"request": {"room": "Oak", "start": 600, "end": 630}, "bookings": [{"room": "Oak", "start": 605, "end": 620, "cancelled": false}]}},
+  {"name": "Request falls within a longer booking", "input": {"request": {"room": "Oak", "start": 600, "end": 630}, "bookings": [{"room": "Oak", "start": 540, "end": 660, "cancelled": false}]}},
+  {"name": "Shared first minute", "input": {"request": {"room": "Oak", "start": 600, "end": 630}, "bookings": [{"room": "Oak", "start": 560, "end": 601, "cancelled": false}]}},
+  {"name": "Shared last minute", "input": {"request": {"room": "Oak", "start": 600, "end": 630}, "bookings": [{"room": "Oak", "start": 629, "end": 650, "cancelled": false}]}},
+  {"name": "Exactly fits a gap", "input": {"request": {"room": "Oak", "start": 600, "end": 630}, "bookings": [{"room": "Oak", "start": 570, "end": 600, "cancelled": false}, {"room": "Oak", "start": 630, "end": 660, "cancelled": false}]}},
+  {"name": "Cancellation followed by an active booking", "input": {"request": {"room": "Oak", "start": 600, "end": 630}, "bookings": [{"room": "Oak", "start": 600, "end": 630, "cancelled": true}, {"room": "Oak", "start": 610, "end": 640, "cancelled": false}]}},
+  {"name": "Last minute of the day", "input": {"request": {"room": "Oak", "start": 1439, "end": 1440}, "bookings": [{"room": "Oak", "start": 1410, "end": 1439, "cancelled": false}]}}
+]

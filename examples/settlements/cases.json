@@ -1,0 +1,14 @@
+[
+  {"name": "Partial payment", "input": {"invoices": [{"id": "A", "cents": 5600}], "payments": [{"id": "p1", "invoiceId": "A", "cents": 1750}]}},
+  {"name": "Invoices and payments both reversed", "input": {"invoices": [{"id": "B", "cents": 3000}, {"id": "A", "cents": 5000}], "payments": [{"id": "p2", "invoiceId": "B", "cents": 3000}, {"id": "p1", "invoiceId": "A", "cents": 2000}]}},
+  {"name": "Payments in reverse order", "input": {"invoices": [{"id": "A", "cents": 5000}, {"id": "B", "cents": 3000}], "payments": [{"id": "p2", "invoiceId": "B", "cents": 3000}, {"id": "p1", "invoiceId": "A", "cents": 2000}]}},
+  {"name": "Payment delivered twice", "input": {"invoices": [{"id": "A", "cents": 5000}], "payments": [{"id": "p1", "invoiceId": "A", "cents": 2000}, {"id": "p1", "invoiceId": "A", "cents": 2000}]}},
+  {"name": "Two distinct equal installments", "input": {"invoices": [{"id": "A", "cents": 5000}], "payments": [{"id": "p1", "invoiceId": "A", "cents": 2000}, {"id": "p3", "invoiceId": "A", "cents": 2000}]}},
+  {"name": "Unpaid invoice", "input": {"invoices": [{"id": "A", "cents": 5000}], "payments": []}},
+  {"name": "One cent overpaid", "input": {"invoices": [{"id": "B", "cents": 3000}], "payments": [{"id": "p2", "invoiceId": "B", "cents": 3001}]}},
+  {"name": "Replay after a different invoice", "input": {"invoices": [{"id": "A", "cents": 5000}, {"id": "B", "cents": 3000}], "payments": [{"id": "p1", "invoiceId": "A", "cents": 2000}, {"id": "p2", "invoiceId": "B", "cents": 3000}, {"id": "p1", "invoiceId": "A", "cents": 2000}]}},
+  {"name": "Only the second invoice was paid", "input": {"invoices": [{"id": "A", "cents": 5000}, {"id": "B", "cents": 3000}], "payments": [{"id": "p2", "invoiceId": "B", "cents": 3000}]}},
+  {"name": "Last installment clears the balance", "input": {"invoices": [{"id": "A", "cents": 5000}], "payments": [{"id": "p1", "invoiceId": "A", "cents": 2000}, {"id": "p3", "invoiceId": "A", "cents": 3000}]}},
+  {"name": "IDs differ only in case", "input": {"invoices": [{"id": "A", "cents": 800}, {"id": "a", "cents": 1200}], "payments": [{"id": "p1", "invoiceId": "A", "cents": 100}, {"id": "P1", "invoiceId": "a", "cents": 100}]}},
+  {"name": "Credit on a split payment", "input": {"invoices": [{"id": "A", "cents": 5000}], "payments": [{"id": "p1", "invoiceId": "A", "cents": 2000}, {"id": "p3", "invoiceId": "A", "cents": 3400}]}}
+]

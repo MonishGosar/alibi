@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Treat every room as shared",
+    "from": "booking.room === request.room",
+    "to": "true"
+  },
+  {
+    "name": "Keep cancelled appointments active",
+    "from": "!booking.cancelled",
+    "to": "true"
+  },
+  {
+    "name": "Inspect only the first booking",
+    "from": "bookings.some",
+    "to": "bookings.slice(0, 1).some"
+  },
+  {
+    "name": "Check only the requested endpoints",
+    "from": "booking.start < request.end && request.start < booking.end",
+    "to": "(booking.start <= request.start && request.start < booking.end) || (booking.start < request.end && request.end <= booking.end)"
+  }
+]

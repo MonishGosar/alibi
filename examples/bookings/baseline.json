@@ -1,0 +1,5 @@
+[
+  {"name": "Empty calendar", "input": {"request": {"room": "Oak", "start": 600, "end": 630}, "bookings": []}, "expected": true},
+  {"name": "Exact appointment already booked", "input": {"request": {"room": "Oak", "start": 600, "end": 630}, "bookings": [{"room": "Oak", "start": 600, "end": 630, "cancelled": false}]}, "expected": false},
+  {"name": "Open after a gap", "input": {"request": {"room": "Oak", "start": 600, "end": 630}, "bookings": [{"room": "Oak", "start": 510, "end": 570, "cancelled": false}]}, "expected": true}
+]

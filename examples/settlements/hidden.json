@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Count replayed payments again",
+    "from": "seen.add(id);",
+    "to": "seen.add(invoiceId);"
+  },
+  {
+    "name": "Keep only the last installment",
+    "from": "(paid.get(invoiceId) ?? 0) + cents",
+    "to": "cents"
+  },
+  {
+    "name": "Assume missing payments settled the invoice",
+    "from": "paid.get(id) ?? 0",
+    "to": "paid.get(id) ?? cents"
+  },
+  {
+    "name": "Discard credit balances",
+    "from": "cents - received",
+    "to": "Math.max(0, cents - received)"
+  },
+  {
+    "name": "Match payment totals by row position",
+    "from": "invoices.map(({ id, cents }) => {\n    const received = paid.get(id) ?? 0;",
+    "to": "invoices.map(({ id, cents }, index) => {\n    const received = [...paid.values()][index] ?? 0;"
+  }
+]

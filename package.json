@@ -1,0 +1,25 @@
+{
+  "name": "alibi",
+  "version": "1.0.0",
+  "description": "Find changes a passing test suite misses and produce a test-only patch.",
+  "scripts": {
+    "test": "node --import tsx --test test/*.test.ts",
+    "check": "tsc --noEmit",
+    "audit": "node --import tsx src/cli.ts",
+    "demo": "node --import tsx src/cli.ts --out runs/demo examples/settlements examples/bookings examples/shipping"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.5.0",
+    "@future-agi/omega-memory": "^1.5.0",
+    "@future-agi/omega-sdk": "^1.5.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

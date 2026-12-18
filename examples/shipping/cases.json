@@ -1,0 +1,14 @@
+[
+  {"name":"national boxed prints","input":{"zone":"national","service":"standard","goodsCents":9999,"parcels":[{"grams":710,"volumeCm3":5001}]}},
+  {"name":"remote express camera","input":{"zone":"remote","service":"express","goodsCents":87000,"parcels":[{"grams":500,"volumeCm3":2500}]}},
+  {"name":"local split order","input":{"zone":"local","service":"standard","goodsCents":13200,"parcels":[{"grams":1100,"volumeCm3":2200},{"grams":250,"volumeCm3":3800}]}},
+  {"name":"national express freight","input":{"zone":"national","service":"express","goodsCents":1000000,"parcels":[{"grams":30000,"volumeCm3":150000},{"grams":1,"volumeCm3":1},{"grams":2000,"volumeCm3":2000},{"grams":1100,"volumeCm3":10010},{"grams":700,"volumeCm3":900},{"grams":450,"volumeCm3":2400},{"grams":15000,"volumeCm3":80000},{"grams":650,"volumeCm3":6400}]}},
+  {"name":"remote gift voucher","input":{"zone":"remote","service":"standard","goodsCents":10000,"parcels":[{"grams":40,"volumeCm3":80}]}},
+  {"name":"local express pair","input":{"zone":"local","service":"express","goodsCents":2450,"parcels":[{"grams":310,"volumeCm3":1200},{"grams":475,"volumeCm3":2320}]}},
+  {"name":"local sample","input":{"zone":"local","service":"standard","goodsCents":0,"parcels":[{"grams":1,"volumeCm3":1}]}},
+  {"name":"national express parcel","input":{"zone":"national","service":"express","goodsCents":10000,"parcels":[{"grams":501,"volumeCm3":1200}]}},
+  {"name":"remote bulky shipment","input":{"zone":"remote","service":"standard","goodsCents":18000,"parcels":[{"grams":1000,"volumeCm3":150000},{"grams":2600,"volumeCm3":4300}]}},
+  {"name":"national watch","input":{"zone":"national","service":"standard","goodsCents":10001,"parcels":[{"grams":300,"volumeCm3":1100}]}},
+  {"name":"remote express spare parts","input":{"zone":"remote","service":"express","goodsCents":6350,"parcels":[{"grams":1500,"volumeCm3":2200},{"grams":780,"volumeCm3":7502}]}},
+  {"name":"local express cushions","input":{"zone":"local","service":"express","goodsCents":4400,"parcels":[{"grams":250,"volumeCm3":27500}]}}
+]

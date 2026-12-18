@@ -1,0 +1,1413 @@
+{
+  "id": "4062eb5382c6584a",
+  "started": "2026-12-18T16:54:31.408Z",
+  "finished": "2026-12-18T16:54:33.421Z",
+  "elapsedMs": 2013,
+  "builder": "local",
+  "resumed": 0,
+  "sonar": "not configured",
+  "audits": [
+    {
+      "name": "settlements",
+      "digest": "c0a309cb60c03059a0ca3d9c22c62207b63069433ceb6d437cd56bd63226fa3d",
+      "probeCount": 41,
+      "baselineCount": 3,
+      "generated": [
+        {
+          "name": "Credit on a split payment · replay payments",
+          "input": {
+            "invoices": [
+              {
+                "id": "A",
+                "cents": 5000
+              }
+            ],
+            "payments": [
+              {
+                "id": "p1",
+                "invoiceId": "A",
+                "cents": 2000
+              },
+              {
+                "id": "p3",
+                "invoiceId": "A",
+                "cents": 3400
+              },
+              {
+                "id": "p1",
+                "invoiceId": "A",
+                "cents": 2000
+              }
+            ]
+          },
+          "expected": [
+            {
+              "id": "A",
+              "balanceCents": -400
+            }
+          ]
+        },
+        {
+          "name": "Invoices and payments both reversed · omit payments",
+          "input": {
+            "invoices": [
+              {
+                "id": "B",
+                "cents": 3000
+              },
+              {
+                "id": "A",
+                "cents": 5000
+              }
+            ],
+            "payments": [
+              {
+                "id": "p1",
+                "invoiceId": "A",
+                "cents": 2000
+              }
+            ]
+          },
+          "expected": [
+            {
+              "id": "A",
+              "balanceCents": 3000
+            },
+            {
+              "id": "B",
+              "balanceCents": 3000
+            }
+          ]
+        },
+        {
+          "name": "Unpaid invoice",
+          "input": {
+            "invoices": [
+              {
+                "id": "A",
+                "cents": 5000
+              }
+            ],
+            "payments": []
+          },
+          "expected": [
+            {
+              "id": "A",
+              "balanceCents": 5000
+            }
+          ]
+        },
+        {
+          "name": "Partial payment · omit payments",
+          "input": {
+            "invoices": [
+              {
+                "id": "A",
+                "cents": 5600
+              }
+            ],
+            "payments": []
+          },
+          "expected": [
+            {
+              "id": "A",
+              "balanceCents": 5600
+            }
+          ]
+        },
+        {
+          "name": "One cent overpaid · omit payments",
+          "input": {
+            "invoices": [
+              {
+                "id": "B",
+                "cents": 3000
+              }
+            ],
+            "payments": []
+          },
+          "expected": [
+            {
+              "id": "B",
+              "balanceCents": 3000
+            }
+          ]
+        },
+        {
+          "name": "Only the second invoice was paid · omit payments",
+          "input": {
+            "invoices": [
+              {
+                "id": "A",
+                "cents": 5000
+              },
+              {
+                "id": "B",
+                "cents": 3000
+              }
+            ],
+            "payments": []
+          },
+          "expected": [
+            {
+              "id": "A",
+              "balanceCents": 5000
+            },
+            {
+              "id": "B",
+              "balanceCents": 3000
+            }
+          ]
+        }
+      ],
+      "discovery": {
+        "total": 16,
+        "baseline": 6,
+        "single": 11,
+        "improved": 11,
+        "invalid": 0
+      },
+      "holdout": {
+        "total": 5,
+        "baseline": 0,
+        "single": 4,
+        "improved": 5,
+        "invalid": 0
+      },
+      "findings": [
+        {
+          "id": "M001",
+          "name": "Invert condition",
+          "from": "seen.has(id)",
+          "to": "!(seen.has(id))",
+          "line": 6,
+          "witness": {
+            "name": "One invoice paid in full",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p2",
+                  "invoiceId": "B",
+                  "cents": 3000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "B",
+                "balanceCents": 0
+              }
+            ]
+          },
+          "status": "baseline",
+          "actual": [
+            {
+              "id": "B",
+              "balanceCents": 3000
+            }
+          ]
+        },
+        {
+          "id": "M002",
+          "name": "Use constant has key",
+          "from": "id",
+          "to": "undefined",
+          "line": 6,
+          "witness": {
+            "name": "Credit on a split payment · replay payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                },
+                {
+                  "id": "p3",
+                  "invoiceId": "A",
+                  "cents": 3400
+                },
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": -400
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "A",
+              "balanceCents": -2400
+            }
+          ]
+        },
+        {
+          "id": "M003",
+          "name": "Use constant add key",
+          "from": "id",
+          "to": "undefined",
+          "line": 7,
+          "witness": {
+            "name": "Credit on a split payment · replay payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                },
+                {
+                  "id": "p3",
+                  "invoiceId": "A",
+                  "cents": 3400
+                },
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": -400
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "A",
+              "balanceCents": -2400
+            }
+          ]
+        },
+        {
+          "id": "M004",
+          "name": "Use constant set key",
+          "from": "invoiceId",
+          "to": "undefined",
+          "line": 8,
+          "witness": {
+            "name": "One invoice paid in full",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p2",
+                  "invoiceId": "B",
+                  "cents": 3000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "B",
+                "balanceCents": 0
+              }
+            ]
+          },
+          "status": "baseline",
+          "actual": [
+            {
+              "id": "B",
+              "balanceCents": 3000
+            }
+          ]
+        },
+        {
+          "id": "M005",
+          "name": "Replace + with -",
+          "from": "+",
+          "to": "-",
+          "line": 8,
+          "witness": {
+            "name": "One invoice paid in full",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p2",
+                  "invoiceId": "B",
+                  "cents": 3000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "B",
+                "balanceCents": 0
+              }
+            ]
+          },
+          "status": "baseline",
+          "actual": [
+            {
+              "id": "B",
+              "balanceCents": 6000
+            }
+          ]
+        },
+        {
+          "id": "M006",
+          "name": "Use constant get key",
+          "from": "invoiceId",
+          "to": "undefined",
+          "line": 8,
+          "witness": {
+            "name": "Credit on a split payment · replay payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                },
+                {
+                  "id": "p3",
+                  "invoiceId": "A",
+                  "cents": 3400
+                },
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": -400
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "A",
+              "balanceCents": 1600
+            }
+          ]
+        },
+        {
+          "id": "M007",
+          "name": "Increase number",
+          "from": "0",
+          "to": "1",
+          "line": 8,
+          "witness": {
+            "name": "One invoice paid in full",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p2",
+                  "invoiceId": "B",
+                  "cents": 3000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "B",
+                "balanceCents": 0
+              }
+            ]
+          },
+          "status": "baseline",
+          "actual": [
+            {
+              "id": "B",
+              "balanceCents": -1
+            }
+          ]
+        },
+        {
+          "id": "M008",
+          "name": "Use constant get key",
+          "from": "id",
+          "to": "undefined",
+          "line": 12,
+          "witness": {
+            "name": "One invoice paid in full",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p2",
+                  "invoiceId": "B",
+                  "cents": 3000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "B",
+                "balanceCents": 0
+              }
+            ]
+          },
+          "status": "baseline",
+          "actual": [
+            {
+              "id": "B",
+              "balanceCents": 3000
+            }
+          ]
+        },
+        {
+          "id": "M009",
+          "name": "Increase number",
+          "from": "0",
+          "to": "1",
+          "line": 12,
+          "witness": {
+            "name": "Invoices and payments both reversed · omit payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                },
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": 3000
+              },
+              {
+                "id": "B",
+                "balanceCents": 3000
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "A",
+              "balanceCents": 3000
+            },
+            {
+              "id": "B",
+              "balanceCents": 2999
+            }
+          ]
+        },
+        {
+          "id": "M010",
+          "name": "Replace - with +",
+          "from": "-",
+          "to": "+",
+          "line": 13,
+          "witness": {
+            "name": "One invoice paid in full",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p2",
+                  "invoiceId": "B",
+                  "cents": 3000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "B",
+                "balanceCents": 0
+              }
+            ]
+          },
+          "status": "baseline",
+          "actual": [
+            {
+              "id": "B",
+              "balanceCents": 6000
+            }
+          ]
+        },
+        {
+          "id": "M011",
+          "name": "Drop sort",
+          "from": "rows.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)",
+          "to": "rows",
+          "line": 15,
+          "witness": {
+            "name": "Invoices and payments both reversed · omit payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                },
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": 3000
+              },
+              {
+                "id": "B",
+                "balanceCents": 3000
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "B",
+              "balanceCents": 3000
+            },
+            {
+              "id": "A",
+              "balanceCents": 3000
+            }
+          ]
+        },
+        {
+          "id": "M012",
+          "name": "Replace < with <=",
+          "from": "<",
+          "to": "<=",
+          "line": 15,
+          "status": "survived"
+        },
+        {
+          "id": "M013",
+          "name": "Increase number",
+          "from": "1",
+          "to": "2",
+          "line": 15,
+          "status": "survived"
+        },
+        {
+          "id": "M014",
+          "name": "Replace > with >=",
+          "from": ">",
+          "to": ">=",
+          "line": 15,
+          "status": "survived"
+        },
+        {
+          "id": "M015",
+          "name": "Increase number",
+          "from": "1",
+          "to": "2",
+          "line": 15,
+          "status": "survived"
+        },
+        {
+          "id": "M016",
+          "name": "Increase number",
+          "from": "0",
+          "to": "1",
+          "line": 15,
+          "status": "survived"
+        }
+      ],
+      "holdoutFindings": [
+        {
+          "id": "H001",
+          "name": "Count replayed payments again",
+          "from": "seen.add(id);",
+          "to": "seen.add(invoiceId);",
+          "line": 7,
+          "witness": {
+            "name": "Credit on a split payment · replay payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                },
+                {
+                  "id": "p3",
+                  "invoiceId": "A",
+                  "cents": 3400
+                },
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": -400
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "A",
+              "balanceCents": -2400
+            }
+          ]
+        },
+        {
+          "id": "H002",
+          "name": "Keep only the last installment",
+          "from": "(paid.get(invoiceId) ?? 0) + cents",
+          "to": "cents",
+          "line": 8,
+          "witness": {
+            "name": "Credit on a split payment · replay payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                },
+                {
+                  "id": "p3",
+                  "invoiceId": "A",
+                  "cents": 3400
+                },
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": -400
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "A",
+              "balanceCents": 1600
+            }
+          ]
+        },
+        {
+          "id": "H003",
+          "name": "Assume missing payments settled the invoice",
+          "from": "paid.get(id) ?? 0",
+          "to": "paid.get(id) ?? cents",
+          "line": 12,
+          "witness": {
+            "name": "Invoices and payments both reversed · omit payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                },
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": 3000
+              },
+              {
+                "id": "B",
+                "balanceCents": 3000
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "A",
+              "balanceCents": 3000
+            },
+            {
+              "id": "B",
+              "balanceCents": 0
+            }
+          ]
+        },
+        {
+          "id": "H004",
+          "name": "Discard credit balances",
+          "from": "cents - received",
+          "to": "Math.max(0, cents - received)",
+          "line": 13,
+          "witness": {
+            "name": "Credit on a split payment · replay payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                },
+                {
+                  "id": "p3",
+                  "invoiceId": "A",
+                  "cents": 3400
+                },
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": -400
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "A",
+              "balanceCents": 0
+            }
+          ]
+        },
+        {
+          "id": "H005",
+          "name": "Match payment totals by row position",
+          "from": "invoices.map(({ id, cents }) => {\n    const received = paid.get(id) ?? 0;",
+          "to": "invoices.map(({ id, cents }, index) => {\n    const received = [...paid.values()][index] ?? 0;",
+          "line": 11,
+          "witness": {
+            "name": "Invoices and payments both reversed · omit payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                },
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": 3000
+              },
+              {
+                "id": "B",
+                "balanceCents": 3000
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "A",
+              "balanceCents": 5000
+            },
+            {
+              "id": "B",
+              "balanceCents": 1000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bookings",
+      "digest": "2fa488adfc96046581eb6abe82c20c55a7f19bb7501912a3a24156bd1a4c2bd5",
+      "probeCount": 31,
+      "baselineCount": 3,
+      "generated": [
+        {
+          "name": "Exactly fits a gap · replay bookings",
+          "input": {
+            "request": {
+              "room": "Oak",
+              "start": 600,
+              "end": 630
+            },
+            "bookings": [
+              {
+                "room": "Oak",
+                "start": 570,
+                "end": 600,
+                "cancelled": false
+              },
+              {
+                "room": "Oak",
+                "start": 630,
+                "end": 660,
+                "cancelled": false
+              },
+              {
+                "room": "Oak",
+                "start": 570,
+                "end": 600,
+                "cancelled": false
+              }
+            ]
+          },
+          "expected": true
+        },
+        {
+          "name": "Cancellation followed by an active booking",
+          "input": {
+            "request": {
+              "room": "Oak",
+              "start": 600,
+              "end": 630
+            },
+            "bookings": [
+              {
+                "room": "Oak",
+                "start": 600,
+                "end": 630,
+                "cancelled": true
+              },
+              {
+                "room": "Oak",
+                "start": 610,
+                "end": 640,
+                "cancelled": false
+              }
+            ]
+          },
+          "expected": false
+        },
+        {
+          "name": "Last minute of the day · omit bookings",
+          "input": {
+            "request": {
+              "room": "Oak",
+              "start": 1439,
+              "end": 1440
+            },
+            "bookings": []
+          },
+          "expected": true
+        },
+        {
+          "name": "Cancellation followed by an active booking · reverse bookings",
+          "input": {
+            "request": {
+              "room": "Oak",
+              "start": 600,
+              "end": 630
+            },
+            "bookings": [
+              {
+                "room": "Oak",
+                "start": 610,
+                "end": 640,
+                "cancelled": false
+              },
+              {
+                "room": "Oak",
+                "start": 600,
+                "end": 630,
+                "cancelled": true
+              }
+            ]
+          },
+          "expected": false
+        },
+        {
+          "name": "Cancellation followed by an active booking · replay bookings",
+          "input": {
+            "request": {
+              "room": "Oak",
+              "start": 600,
+              "end": 630
+            },
+            "bookings": [
+              {
+                "room": "Oak",
+                "start": 600,
+                "end": 630,
+                "cancelled": true
+              },
+              {
+                "room": "Oak",
+                "start": 610,
+                "end": 640,
+                "cancelled": false
+              },
+              {
+                "room": "Oak",
+                "start": 600,
+                "end": 630,
+                "cancelled": true
+              }
+            ]
+          },
+          "expected": false
+        },
+        {
+          "name": "Conflict on the second row",
+          "input": {
+            "request": {
+              "room": "Oak",
+              "start": 600,
+              "end": 630
+            },
+            "bookings": [
+              {
+                "room": "Oak",
+                "start": 720,
+                "end": 750,
+                "cancelled": false
+              },
+              {
+                "room": "Oak",
+                "start": 590,
+                "end": 615,
+                "cancelled": false
+              }
+            ]
+          },
+          "expected": false
+        }
+      ],
+      "discovery": {
+        "total": 8,
+        "baseline": 6,
+        "single": 8,
+        "improved": 8,
+        "invalid": 0
+      },
+      "holdout": {
+        "total": 4,
+        "baseline": 0,
+        "single": 4,
+        "improved": 1,
+        "invalid": 0
+      },
+      "findings": [
+        {
+          "id": "M001",
+          "name": "Remove negation",
+          "from": "!bookings.some(booking => {\n    const sameRoom = booking.room === request.room;\n    const active = !booking.cancelled;\n    const overlaps = booking.start < request.end && request.start < booking.end;\n    return sameRoom && active && overlaps;\n  })",
+          "to": "(bookings.some(booking => {\n    const sameRoom = booking.room === request.room;\n    const active = !booking.cancelled;\n    const overlaps = booking.start < request.end && request.start < booking.end;\n    return sameRoom && active && overlaps;\n  }))",
+          "line": 3,
+          "witness": {
+            "name": "Empty calendar",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": []
+            },
+            "expected": true
+          },
+          "status": "baseline",
+          "actual": false
+        },
+        {
+          "id": "M002",
+          "name": "Replace === with !==",
+          "from": "===",
+          "to": "!==",
+          "line": 4,
+          "witness": {
+            "name": "Exact appointment already booked",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Oak",
+                  "start": 600,
+                  "end": 630,
+                  "cancelled": false
+                }
+              ]
+            },
+            "expected": false
+          },
+          "status": "baseline",
+          "actual": true
+        },
+        {
+          "id": "M003",
+          "name": "Remove negation",
+          "from": "!booking.cancelled",
+          "to": "(booking.cancelled)",
+          "line": 5,
+          "witness": {
+            "name": "Exact appointment already booked",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Oak",
+                  "start": 600,
+                  "end": 630,
+                  "cancelled": false
+                }
+              ]
+            },
+            "expected": false
+          },
+          "status": "baseline",
+          "actual": true
+        },
+        {
+          "id": "M004",
+          "name": "Replace && with ||",
+          "from": "&&",
+          "to": "||",
+          "line": 6,
+          "witness": {
+            "name": "Open after a gap",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Oak",
+                  "start": 510,
+                  "end": 570,
+                  "cancelled": false
+                }
+              ]
+            },
+            "expected": true
+          },
+          "status": "baseline",
+          "actual": false
+        },
+        {
+          "id": "M005",
+          "name": "Replace < with <=",
+          "from": "<",
+          "to": "<=",
+          "line": 6,
+          "witness": {
+            "name": "Exactly fits a gap · replay bookings",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Oak",
+                  "start": 570,
+                  "end": 600,
+                  "cancelled": false
+                },
+                {
+                  "room": "Oak",
+                  "start": 630,
+                  "end": 660,
+                  "cancelled": false
+                },
+                {
+                  "room": "Oak",
+                  "start": 570,
+                  "end": 600,
+                  "cancelled": false
+                }
+              ]
+            },
+            "expected": true
+          },
+          "status": "caught",
+          "actual": false
+        },
+        {
+          "id": "M006",
+          "name": "Replace < with <=",
+          "from": "<",
+          "to": "<=",
+          "line": 6,
+          "witness": {
+            "name": "Exactly fits a gap · replay bookings",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Oak",
+                  "start": 570,
+                  "end": 600,
+                  "cancelled": false
+                },
+                {
+                  "room": "Oak",
+                  "start": 630,
+                  "end": 660,
+                  "cancelled": false
+                },
+                {
+                  "room": "Oak",
+                  "start": 570,
+                  "end": 600,
+                  "cancelled": false
+                }
+              ]
+            },
+            "expected": true
+          },
+          "status": "caught",
+          "actual": false
+        },
+        {
+          "id": "M007",
+          "name": "Replace && with ||",
+          "from": "&&",
+          "to": "||",
+          "line": 7,
+          "witness": {
+            "name": "Open after a gap",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Oak",
+                  "start": 510,
+                  "end": 570,
+                  "cancelled": false
+                }
+              ]
+            },
+            "expected": true
+          },
+          "status": "baseline",
+          "actual": false
+        },
+        {
+          "id": "M008",
+          "name": "Replace && with ||",
+          "from": "&&",
+          "to": "||",
+          "line": 7,
+          "witness": {
+            "name": "Open after a gap",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Oak",
+                  "start": 510,
+                  "end": 570,
+                  "cancelled": false
+                }
+              ]
+            },
+            "expected": true
+          },
+          "status": "baseline",
+          "actual": false
+        }
+      ],
+      "holdoutFindings": [
+        {
+          "id": "H001",
+          "name": "Treat every room as shared",
+          "from": "booking.room === request.room",
+          "to": "true",
+          "line": 4,
+          "status": "survived"
+        },
+        {
+          "id": "H002",
+          "name": "Keep cancelled appointments active",
+          "from": "!booking.cancelled",
+          "to": "true",
+          "line": 5,
+          "status": "survived"
+        },
+        {
+          "id": "H003",
+          "name": "Inspect only the first booking",
+          "from": "bookings.some",
+          "to": "bookings.slice(0, 1).some",
+          "line": 3,
+          "witness": {
+            "name": "Cancellation followed by an active booking",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Oak",
+                  "start": 600,
+                  "end": 630,
+                  "cancelled": true
+                },
+                {
+                  "room": "Oak",
+                  "start": 610,
+                  "end": 640,
+                  "cancelled": false
+                }
+              ]
+            },
+            "expected": false
+          },
+          "status": "caught",
+          "actual": true
+        },
+        {
+          "id": "H004",
+          "name": "Check only the requested endpoints",
+          "from": "booking.start < request.end && request.start < booking.end",
+          "to": "(booking.start <= request.start && request.start < booking.end) || (booking.start < request.end && request.end <= booking.end)",
+          "line": 6,
+          "status": "survived"
+        }
+      ]
+    }
+  ]
+}

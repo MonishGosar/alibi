@@ -1,0 +1,7 @@
+[
+  {"name":"truncate dimensional grams before billing","from":"Math.max(parcel.grams, parcel.volumeCm3 / 5)","to":"Math.max(parcel.grams, Math.floor(parcel.volumeCm3 / 5))"},
+  {"name":"charge the first block rate only once per shipment","from":"freight += first + (blocks - 1) * extra;","to":"freight += (freight === 0 ? first : extra) + (blocks - 1) * extra;"},
+  {"name":"repeat promotional allowance for each parcel","from":"Math.min(900, freight)","to":"Math.min(900 * input.parcels.length, freight)"},
+  {"name":"allow credit to cover remote handling","from":"Math.min(900, freight)","to":"Math.min(900, freight + (input.zone === \"remote\" ? 375 : 0))"},
+  {"name":"round express surcharge per parcel","from":"freight += first + (blocks - 1) * extra;\n  }\n  if (input.service === \"express\") {\n    freight += Math.round(freight / 4);","to":"const line = first + (blocks - 1) * extra;\n    freight += input.service === \"express\" ? Math.round(1.25 * line) : line;\n  }\n  if (input.service === \"express\") {\n    return freight + (input.zone === \"remote\" ? 375 : 0);"}
+]

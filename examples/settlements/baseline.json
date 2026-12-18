@@ -1,0 +1,5 @@
+[
+  {"name": "Empty ledger", "input": {"invoices": [], "payments": []}, "expected": []},
+  {"name": "One invoice paid in full", "input": {"invoices": [{"id": "B", "cents": 3000}], "payments": [{"id": "p2", "invoiceId": "B", "cents": 3000}]}, "expected": [{"id": "B", "balanceCents": 0}]},
+  {"name": "Payments in invoice order", "input": {"invoices": [{"id": "A", "cents": 5000}, {"id": "B", "cents": 3000}], "payments": [{"id": "p1", "invoiceId": "A", "cents": 2000}, {"id": "p2", "invoiceId": "B", "cents": 3000}]}, "expected": [{"id": "A", "balanceCents": 3000}, {"id": "B", "balanceCents": 0}]}
+]
