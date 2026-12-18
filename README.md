@@ -2,7 +2,22 @@
 
 **What could you break and still ship?** ALIBI changes one expression at a time in isolated copies of a JavaScript function. It looks for changes the current tests miss, selects stronger checks and produces a test-only Git patch. The original module stays untouched.
 
-**Start here.** In the release archive, open [the live run](evidence/crew/summary.html) or [the deterministic run](evidence/clean/summary.html) in a browser. Each evidence folder includes the frozen results, test patches, timestamps and executable replay outcomes. See [PLAN.md](PLAN.md) for the short plan. The 18 generated tests run separately from the 24 project tests.
+![ALIBI case study. All three baseline tests pass even when a payment for invoice A is credited to B. Both totals are $60.](docs/settlement.png)
+
+**Try it.** Download and open [the live run](evidence/crew/summary.html) or [the deterministic run](evidence/clean/summary.html) in a browser. Switch the invoice order from **B, A** to **A, B**. Both totals stay at $60. Click **Inspect the failing test** to see the code change, input and expected result. Each evidence folder includes the frozen results, test patches, timestamps and executable replay outcomes. See [PLAN.md](PLAN.md) for the short plan. The 18 generated tests run separately from the project tests.
+
+## What changed when we added a model?
+
+| Fixed budget of six new tests per target | Seeded holdouts caught |
+|---|---:|
+| Existing assertions alone | 0 / 14 |
+| ALIBI with Omega and Tirion | 11 / 14 |
+| ALIBI without inference | 11 / 14 |
+| First six examples in each curated list | 13 / 14 |
+
+The live workflow called Qwen3 1.7B through Tirion six times. One proposal passed validation, two were rejected, and both runs ultimately selected identical tests. The model did not improve detection on this sample. After revealing the faults we added three more tests and reproduced all 14 failures. That is a repair result, separate from the blind score.
+
+[Submission checklist](docs/NIGHT-SHIFT.md) · [Experiment notes](research/NOTES.md) · [Test selection plan](PLAN.md)
 
 ## Run locally
 

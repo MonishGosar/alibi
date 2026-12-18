@@ -1,0 +1,43 @@
+[
+  {
+    "target": "settlements",
+    "before": 6,
+    "after": 6,
+    "extra": [],
+    "unresolved": []
+  },
+  {
+    "target": "bookings",
+    "before": 6,
+    "after": 7,
+    "extra": [
+      {
+        "test": "Request surrounds an existing appointment",
+        "solves": [
+          "H004"
+        ]
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "target": "shipping",
+    "before": 6,
+    "after": 8,
+    "extra": [
+      {
+        "test": "remote gift voucher",
+        "solves": [
+          "H004"
+        ]
+      },
+      {
+        "test": "remote express spare parts · omit parcels",
+        "solves": [
+          "H001"
+        ]
+      }
+    ],
+    "unresolved": []
+  }
+]

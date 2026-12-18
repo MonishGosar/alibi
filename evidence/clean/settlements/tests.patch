@@ -1,0 +1,44 @@
+diff --git a/alibi.test.mjs b/alibi.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/alibi.test.mjs
+@@ -0,0 +1,39 @@
++import { test } from 'node:test'
++import assert from 'node:assert/strict'
++import { solve } from './subject.mjs'
++
++test("Credit on a split payment · replay payments", () => {
++  const input = JSON.parse("{\"invoices\":[{\"id\":\"A\",\"cents\":5000}],\"payments\":[{\"id\":\"p1\",\"invoiceId\":\"A\",\"cents\":2000},{\"id\":\"p3\",\"invoiceId\":\"A\",\"cents\":3400},{\"id\":\"p1\",\"invoiceId\":\"A\",\"cents\":2000}]}")
++  const expected = JSON.parse("[{\"id\":\"A\",\"balanceCents\":-400}]")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("Invoices and payments both reversed · omit payments", () => {
++  const input = JSON.parse("{\"invoices\":[{\"id\":\"B\",\"cents\":3000},{\"id\":\"A\",\"cents\":5000}],\"payments\":[{\"id\":\"p1\",\"invoiceId\":\"A\",\"cents\":2000}]}")
++  const expected = JSON.parse("[{\"id\":\"A\",\"balanceCents\":3000},{\"id\":\"B\",\"balanceCents\":3000}]")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("IDs differ only in case · replay payments", () => {
++  const input = JSON.parse("{\"invoices\":[{\"id\":\"A\",\"cents\":800},{\"id\":\"a\",\"cents\":1200}],\"payments\":[{\"id\":\"p1\",\"invoiceId\":\"A\",\"cents\":100},{\"id\":\"P1\",\"invoiceId\":\"a\",\"cents\":100},{\"id\":\"p1\",\"invoiceId\":\"A\",\"cents\":100}]}")
++  const expected = JSON.parse("[{\"id\":\"A\",\"balanceCents\":700},{\"id\":\"a\",\"balanceCents\":1100}]")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("Two distinct equal installments · replay payments", () => {
++  const input = JSON.parse("{\"invoices\":[{\"id\":\"A\",\"cents\":5000}],\"payments\":[{\"id\":\"p1\",\"invoiceId\":\"A\",\"cents\":2000},{\"id\":\"p3\",\"invoiceId\":\"A\",\"cents\":2000},{\"id\":\"p1\",\"invoiceId\":\"A\",\"cents\":2000}]}")
++  const expected = JSON.parse("[{\"id\":\"A\",\"balanceCents\":1000}]")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("Only the second invoice was paid · omit payments", () => {
++  const input = JSON.parse("{\"invoices\":[{\"id\":\"A\",\"cents\":5000},{\"id\":\"B\",\"cents\":3000}],\"payments\":[]}")
++  const expected = JSON.parse("[{\"id\":\"A\",\"balanceCents\":5000},{\"id\":\"B\",\"balanceCents\":3000}]")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("Last installment clears the balance · replay payments", () => {
++  const input = JSON.parse("{\"invoices\":[{\"id\":\"A\",\"cents\":5000}],\"payments\":[{\"id\":\"p1\",\"invoiceId\":\"A\",\"cents\":2000},{\"id\":\"p3\",\"invoiceId\":\"A\",\"cents\":3000},{\"id\":\"p1\",\"invoiceId\":\"A\",\"cents\":2000}]}")
++  const expected = JSON.parse("[{\"id\":\"A\",\"balanceCents\":0}]")
++  assert.deepStrictEqual(solve(input), expected)
++})

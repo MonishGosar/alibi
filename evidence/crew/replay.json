@@ -1,0 +1,90 @@
+[
+  {
+    "target": "bookings",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Treat every room as shared",
+        "assertionFailed": true
+      },
+      {
+        "id": "H002",
+        "name": "Keep cancelled appointments active",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "Inspect only the first booking",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "Check only the requested endpoints",
+        "assertionFailed": false
+      }
+    ]
+  },
+  {
+    "target": "settlements",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Count replayed payments again",
+        "assertionFailed": true
+      },
+      {
+        "id": "H002",
+        "name": "Keep only the last installment",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "Assume missing payments settled the invoice",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "Discard credit balances",
+        "assertionFailed": true
+      },
+      {
+        "id": "H005",
+        "name": "Match payment totals by row position",
+        "assertionFailed": true
+      }
+    ]
+  },
+  {
+    "target": "shipping",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "truncate dimensional grams before billing",
+        "assertionFailed": false
+      },
+      {
+        "id": "H002",
+        "name": "charge the first block rate only once per shipment",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "repeat promotional allowance for each parcel",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "allow credit to cover remote handling",
+        "assertionFailed": false
+      },
+      {
+        "id": "H005",
+        "name": "round express surcharge per parcel",
+        "assertionFailed": true
+      }
+    ]
+  }
+]

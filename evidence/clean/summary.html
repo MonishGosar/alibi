@@ -1,0 +1,2463 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ALIBI · Morning report · bc327274ddc49eb0</title>
+<style>
+:root{--ink:#1d1d18;--muted:#65645d;--line:#d4d0c5;--paper:#faf8f1;--red:#bf3218;--hot:#ea4722;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px 5% 48px;max-width:1230px;color:var(--ink);background:var(--paper);font:16px/1.5 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+.micro,small,.status,header time,footer,code,.location,.pct,#number{font:12px/1.5 var(--mono)}
+.micro,small,header time,.status{font-weight:bold;text-transform:uppercase;letter-spacing:.08em}
+.micro,small,header time,.pct,.note,.location,footer{color:var(--muted)}
+header,.brand,.review,footer{display:flex;align-items:center;gap:18px}
+header{padding-bottom:17px;border-bottom:4px double var(--ink)}
+header time{margin-left:auto}
+.run{display:flex;gap:6px 22px;flex-wrap:wrap;padding-top:13px;color:var(--muted);font:12px/1.4 var(--mono)}
+.brand{gap:11px;font-size:34px;font-weight:900;line-height:1;letter-spacing:-.065em}
+h1,h2,.caption{font:normal 34px/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.035em}
+h1{font-size:24px;padding-left:18px;border-left:1px solid var(--line);font-style:italic}
+.hero,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:5%}
+.hero{align-items:center;padding:28px 0 38px}
+.total{font:normal clamp(82px,11vw,138px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.07em;color:var(--red);display:flex;align-items:baseline;gap:.13em;flex-wrap:wrap}
+.total span{font-size:62%;color:var(--ink)}
+.total i{font:200 .6em/1 Georgia;color:#ada99e;transform:rotate(8deg)}
+.caption{font-size:clamp(24px,2.4vw,32px);margin:5px 0 12px}
+.chart{margin:15px 0 17px;display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:5em 1fr 3em 3.2em;align-items:center;text-align:right;gap:8px;font-size:14px}
+.bar span:first-child{text-align:left}
+.bar:last-child{font-weight:bold;color:var(--red)}
+.track{height:14px;background:#e8e4d9}
+.track div{background:#373733;height:100%}
+.bar:nth-child(2) .track div{background:repeating-linear-gradient(-45deg,#45453f 0 2px,transparent 2px 4px)}
+.bar:last-child .track div{background:var(--hot)}
+.note{font-size:14px;line-height:1.55}
+.review{background:#efece2;padding:15px 20px;border-left:4px solid var(--hot);gap:14px;flex-wrap:wrap}
+.review .micro{color:var(--red)}
+.review a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+.review a:hover,.alert{color:var(--red)}
+section{margin-top:38px}
+h2{margin-bottom:15px}
+#number{display:inline-block;vertical-align:middle;letter-spacing:0;border:1px solid var(--line);padding:2px 7px}
+h3{font-size:17px;margin:22px 0 10px}
+summary{list-style:none;display:grid;gap:13px;align-items:center;cursor:pointer;min-height:58px;padding:12px 10px 12px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font:22px/1 var(--mono);justify-self:end}
+details[open]>summary::after{content:'−';color:var(--red)}
+details{border-top:1px solid var(--line)}
+section>details:first-of-type{border-color:var(--ink)}
+section>details:last-of-type{border-bottom:1px solid var(--line)}
+summary:hover,details[open]>summary{background:#efede4}
+.target>summary{grid-template-columns:2fr 1fr 1.3fr 1.3fr 20px;font-size:16px}
+.target>summary strong{font-size:19px;letter-spacing:-.025em}
+small{display:block;font-size:11px;margin-bottom:3px}
+.body{padding:23px;border-left:2px solid var(--ink);margin:0 0 14px;background:#fffefa}
+.body>p{margin:4px 0 18px}
+.body>:last-child{margin-bottom:0}
+.test summary{grid-template-columns:1fr 20px;font-size:15px;min-height:44px}
+.test .pair{margin:12px 0 16px}
+pre{font:13px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f2eb;margin:6px 0 14px;padding:12px}
+.diff{margin-top:12px}
+.diff pre{margin:0;padding:7px 12px;display:flex;gap:14px}
+.diff pre:first-child{background:#e6f1e9;color:#1d5534}
+.diff pre:last-child{background:#fce7df;color:#93321e;margin-bottom:16px}
+.diff i{font-style:normal}
+.interactive{display:none}
+.js form{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
+.js button{display:inline-flex}
+select,input,button{background:transparent;color:var(--ink);border:1px solid #b6b2a7;border-radius:2px;font:14px/1.3 Arial,sans-serif;padding:9px 10px;min-width:0;max-width:100%}
+input{flex:1 1 160px}
+select,button{cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.entry summary{grid-template-columns:125px 2fr 1fr 95px 20px}
+.status{letter-spacing:.045em}
+.status::before{display:inline-block;content:'';width:8px;height:8px;margin-right:9px;background:currentColor}
+.caught{color:#176244}
+.baseline{color:var(--muted)}
+.baseline::before{border-radius:50%}
+.survived,.invalid{color:var(--red)}
+.invalid::before{transform:rotate(45deg);background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+footer{border-top:2px solid var(--ink);padding-top:14px;margin-top:42px;flex-wrap:wrap;gap:6px 22px}
+footer strong{color:var(--ink)}
+@media(max-width:810px){
+  .hero,.pair{grid-template-columns:1fr;gap:22px}
+  .hero{padding:28px 0}
+  .total{font-size:94px}
+  .entry summary{grid-template-columns:120px 1fr 18px;gap:3px}
+  .entry summary::after{grid-area:1/3/3/4}
+  .entry .micro{grid-area:2/1}
+  .entry .location{grid-area:2/2}
+  header{flex-wrap:wrap;gap:12px}
+  header time{order:4;flex-basis:100%}
+  header button{margin-left:auto}
+}
+@media(max-width:580px){
+  body{padding:18px 16px 34px}
+  h1{font-size:19px;padding-left:10px}
+  .brand{font-size:26px;gap:6px}
+  .brand svg{width:32px}
+  header button{padding:6px}
+  .target>summary{grid-template-columns:1fr 1.25fr 1.25fr 15px;gap:7px;font-size:14px}
+  .target>summary strong{grid-column:1/4}
+  .target>summary::after{grid-area:1/4}
+  .body{padding:13px}
+  .review{gap:8px 14px;padding:14px}
+  .review .micro{width:100%}
+  .bar{grid-template-columns:4.5em 1fr 2em 2.7em;gap:6px}
+  .entry summary{grid-template-columns:101px 1fr 16px;font-size:15px}
+  .status,.micro,small{font-size:10px}
+  form select{flex:1 1 120px}
+}
+@media print{
+  body{background:white;padding:0;font-size:12px;print-color-adjust:exact}
+  .js .interactive{display:none}
+  .hero{grid-template-columns:1fr 1fr}
+  .total{font-size:65px}
+  summary,.pair,.review,.hero{break-inside:avoid}
+  section,h2,summary{break-after:avoid}
+}
+</style></head><body>
+<header><div class="brand"><svg width="46" height="38" viewBox="0 0 46 38" aria-hidden="true">
+<path fill="#ea4722" d="M2 22a21 21 0 0 1 42 0Z"/><path stroke="currentColor" stroke-width="3" d="M0 26h46M6 31h34M14 36h18"/></svg>ALIBI</div>
+<h1>Morning report</h1><time datetime="2026-12-18T17:03:36.259Z">18 December 2026 UTC</time>
+<button id="print" class="interactive">Print</button></header>
+<main><style>
+  #case{margin:24px 0 30px;background:#182021;color:#fffdf4;display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding:clamp(24px,4vw,54px);position:relative;overflow:hidden}
+  #case .eyebrow,#case .sliphead,#case .fields,#case .verdict{font:700 12px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+  #case .eyebrow{color:#b7c7bd;display:flex;align-items:center;gap:10px}
+  #case .eyebrow:before{content:'';height:10px;width:10px;background:#ff633e;border-radius:50%;flex-shrink:0}
+  #case h2{font:normal clamp(43px,5.5vw,72px)/1.02 Georgia,serif;letter-spacing:-.055em;border:0;padding:0;margin:22px 0}
+  #case h2 em{color:#ff7755}
+  #case p{font-size:17px;line-height:1.5;color:#d9e1dc;max-width:38ch;margin:0 0 25px}
+  #case a{color:#fffdf4;text-underline-offset:5px;font-size:15px}
+  #case .paper{background:#fffdf4;color:#19201f;padding:24px 26px;box-shadow:7px 7px 0 #ff714b;position:relative}
+  #case .sliphead{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px dashed #979d90;padding-bottom:14px}
+  #case .barcode{background:repeating-linear-gradient(90deg,#1a2121 0 2px,transparent 2px 4px,#1a2121 4px 5px,transparent 5px 7px,#1a2121 7px 11px,transparent 11px 13px,#1a2121 13px 14px,transparent 14px 18px);height:22px;width:80px}
+  #case .controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:17px 0 20px;font-weight:600;font-size:14px}
+  #case .switch{display:inline-flex;background:#edece2;padding:3px}
+  #case button{color:#303c38;border:0;font:600 14px var(--mono);padding:8px 13px}
+  #case button[aria-pressed=true]{color:white;background:#202a28}
+  #case button:hover{color:white;background:#425953}
+  #case .account{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;font-size:15px;padding:8px 0;gap:4px}
+  #case .account span{text-align:right;font-family:var(--mono)}
+  #case .fields{font-size:11px;color:#535d58}
+  #case .mismatch span:last-child{color:#b22f11;background:#ffdfd5;justify-self:end;padding:1px 5px;font-weight:bold}
+  #case .sum{font-weight:bold;border-top:1px solid #202a28;margin-top:5px;padding-top:12px}
+  #case .verdict{font-size:12px;letter-spacing:0;text-transform:none;border-top:1px dashed #979d90;padding-top:14px;margin-top:6px;color:#a93211}
+  #case .posting:last-child .verdict{color:#136243}
+  #case .posting[hidden]{display:none}
+  #case .prompt{font-family:var(--mono);color:#bfcbc7;display:block;font-size:12px;margin:18px 0 0}
+  @media(max-width:880px){#case{grid-template-columns:1fr;gap:27px}#case p{max-width:60ch}}
+  @media(max-width:500px){#case{padding:22px 16px 25px}#case h2{font-size:clamp(32px,10.7vw,46px)}#case .paper{padding:14px 12px;box-shadow:4px 4px 0 #ff714b}#case .account,#case .controls,#case button{font-size:12px}#case button{padding:6px 8px}#case .fields{font-size:9px}#case .eyebrow,#case .sliphead{font-size:10px}#case p{font-size:15px}#case .barcode{width:45px}}
+  @media print{#case{break-inside:avoid;grid-template-columns:1fr 1fr}#case h2{font-size:40px}#case p{font-size:13px}#case a{display:none}}
+  </style>
+  <section id="case"><div>
+  <div class="eyebrow">H005 &nbsp; / &nbsp; Seeded settlement fault</div>
+  <h2>Books balance.<br><em>Wrong invoice.</em></h2>
+  <p>All 3 existing tests pass. Then a $20 payment for invoice A goes to the first invoice in the file. Switch the row order to see what the totals hide.</p>
+  <a id="witness" href="#evidence">Inspect the failing test →</a>
+  <span class="prompt">Synthetic data · Recorded replay · USD</span></div>
+  <div class="paper"><div class="sliphead">P1 &nbsp; / &nbsp; $20.00 → Invoice A <i class="barcode"></i></div>
+  <div class="controls">Invoice order <div class="switch" role="group" aria-label="Invoice order">
+    <button type="button" aria-pressed="false">A, B</button><button type="button" aria-pressed="true">B, A</button></div></div>
+  <div class="account fields"><b>Account</b><span>Expected</span><span>Posted</span></div>
+  <div aria-live="polite"><div class="posting">
+    <div class="account mismatch"><b>Invoice A</b><span>$30.00</span><span>$50.00</span></div><div class="account mismatch"><b>Invoice B</b><span>$30.00</span><span>$10.00</span></div>
+    <div class="account sum"><b>Total due</b><span>$60.00</span><span>$60.00</span></div>
+    <div class="verdict">×  Payment reaches B. Both balances are wrong.</div>
+  </div><div class="posting" hidden>
+    <div class="account "><b>Invoice A</b><span>$30.00</span><span>$30.00</span></div><div class="account "><b>Invoice B</b><span>$30.00</span><span>$30.00</span></div>
+    <div class="account sum"><b>Total due</b><span>$60.00</span><span>$60.00</span></div>
+    <div class="verdict">OK  Payment reaches A. This order hides the bug.</div>
+  </div></div>
+  </div></section>
+  <script>
+  window.addEventListener('DOMContentLoaded',()=>{
+    const buttons=document.querySelectorAll('#case button')
+    buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+      document.querySelectorAll('#case .posting').forEach((row,j)=>row.hidden=j===i)
+    }))
+    document.getElementById('witness').addEventListener('click',()=>{
+      document.querySelector('#evidence form').reset()
+      const query=document.getElementById('query')
+      query.value='Match payment totals by row position'
+      query.dispatchEvent(new Event('input',{bubbles:true}))
+      const entry=document.querySelector('.entry:not([hidden])')
+      if(entry)entry.open=true
+    })
+  })
+  </script>
+<div class="run"><span>Elapsed · 10s</span>
+<span>Resumes · 0</span><span>Builder · local</span>
+
+<span class="">SonarQube · not configured</span></div>
+<div class="hero">
+<div><div class="total">11 <i>/</i> <span>14</span></div>
+<div class="caption">Holdout mutations caught</div>
+<p><b>11 more than baseline</b> with 18 new tests.</p></div>
+<div><div class="micro">Holdout · Detection by test suite</div>
+<div class="chart"><div class="bar"><span>Baseline</span>
+      <div class="track"><div style="width:0%"></div></div>
+      <strong>0</strong><span class="pct">0%</span></div><div class="bar"><span>First N</span>
+      <div class="track"><div style="width:92.85714285714286%"></div></div>
+      <strong>13</strong><span class="pct">93%</span></div><div class="bar"><span>Random</span>
+      <div class="track"><div style="width:64.98727021278337%"></div></div>
+      <strong>9.1</strong><span class="pct">65%</span></div><div class="bar"><span>ALIBI</span>
+      <div class="track"><div style="width:78.57142857142857%"></div></div>
+      <strong>11</strong><span class="pct">79%</span></div></div>
+<p class="note">Holdout mutations were set aside during test selection.
+First N adds the first probes to the baseline, matching ALIBI’s test count for each target. Random shows the expected catches from a uniform sample of that size.</p></div></div>
+<aside class="review"><span class="micro">For review</span><a data-show="survived" href="#evidence">Inspect 8 surviving mutations</a><a href="#targets">Review 18 new tests</a></aside>
+<section id="repair"><h2>After revealing the faults</h2><p>The follow-up patch adds <b>3 tests</b>. Replay caught <b>14 of 14</b> known faults. Every original module still passed. This second pass used the answers and is excluded from the initial score.</p><ul><li><b>bookings</b> · Check only the requested endpoints — caught by Request surrounds an existing appointment</li><li><b>shipping</b> · truncate dimensional grams before billing — caught by remote express spare parts · omit parcels</li><li><b>shipping</b> · allow credit to cover remote handling — caught by remote gift voucher</li></ul></section><section id="targets"><h2>Test suites</h2>
+<details class="target">
+    <summary><strong>settlements</strong>
+      <span><small>New tests</small>6</span>
+      <span><small>Discovery</small>6 → <b>11</b> / 16</span><span><small>Holdout</small>0 → <b>5</b> / 5</span></summary>
+    <div class="body"><p>3 baseline tests · 41 probes · 0 invalid mutations</p>
+    <div class="pair"><div><div class="micro">Discovery</div><div class="chart"><div class="bar"><span>Baseline</span>
+      <div class="track"><div style="width:37.5%"></div></div>
+      <strong>6</strong><span class="pct">38%</span></div><div class="bar"><span>First N</span>
+      <div class="track"><div style="width:68.75%"></div></div>
+      <strong>11</strong><span class="pct">69%</span></div><div class="bar"><span>Random</span>
+      <div class="track"><div style="width:63.774621707468306%"></div></div>
+      <strong>10.2</strong><span class="pct">64%</span></div><div class="bar"><span>ALIBI</span>
+      <div class="track"><div style="width:68.75%"></div></div>
+      <strong>11</strong><span class="pct">69%</span></div></div></div>
+    <div><div class="micro">Holdout</div><div class="chart"><div class="bar"><span>Baseline</span>
+      <div class="track"><div style="width:0%"></div></div>
+      <strong>0</strong><span class="pct">0%</span></div><div class="bar"><span>First N</span>
+      <div class="track"><div style="width:80%"></div></div>
+      <strong>4</strong><span class="pct">80%</span></div><div class="bar"><span>Random</span>
+      <div class="track"><div style="width:77.78731283866071%"></div></div>
+      <strong>3.9</strong><span class="pct">78%</span></div><div class="bar"><span>ALIBI</span>
+      <div class="track"><div style="width:100%"></div></div>
+      <strong>5</strong><span class="pct">100%</span></div></div></div></div>
+
+    <h3>Selected tests</h3><details class="test">
+    <summary>Credit on a split payment · replay payments</summary><div class="pair"><div><span class="micro">Input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 5000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    },
+    {
+      &quot;id&quot;: &quot;p3&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 3400
+    },
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    }
+  ]
+}</pre></div>
+    <div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: -400
+  }
+]</pre></div></div></details><details class="test">
+    <summary>Invoices and payments both reversed · omit payments</summary><div class="pair"><div><span class="micro">Input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;B&quot;,
+      &quot;cents&quot;: 3000
+    },
+    {
+      &quot;id&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 5000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    }
+  ]
+}</pre></div>
+    <div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: 3000
+  },
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 3000
+  }
+]</pre></div></div></details><details class="test">
+    <summary>IDs differ only in case · replay payments</summary><div class="pair"><div><span class="micro">Input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 800
+    },
+    {
+      &quot;id&quot;: &quot;a&quot;,
+      &quot;cents&quot;: 1200
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 100
+    },
+    {
+      &quot;id&quot;: &quot;P1&quot;,
+      &quot;invoiceId&quot;: &quot;a&quot;,
+      &quot;cents&quot;: 100
+    },
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 100
+    }
+  ]
+}</pre></div>
+    <div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: 700
+  },
+  {
+    &quot;id&quot;: &quot;a&quot;,
+    &quot;balanceCents&quot;: 1100
+  }
+]</pre></div></div></details><details class="test">
+    <summary>Two distinct equal installments · replay payments</summary><div class="pair"><div><span class="micro">Input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 5000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    },
+    {
+      &quot;id&quot;: &quot;p3&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    },
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    }
+  ]
+}</pre></div>
+    <div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: 1000
+  }
+]</pre></div></div></details><details class="test">
+    <summary>Only the second invoice was paid · omit payments</summary><div class="pair"><div><span class="micro">Input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 5000
+    },
+    {
+      &quot;id&quot;: &quot;B&quot;,
+      &quot;cents&quot;: 3000
+    }
+  ],
+  &quot;payments&quot;: []
+}</pre></div>
+    <div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: 5000
+  },
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 3000
+  }
+]</pre></div></div></details><details class="test">
+    <summary>Last installment clears the balance · replay payments</summary><div class="pair"><div><span class="micro">Input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 5000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    },
+    {
+      &quot;id&quot;: &quot;p3&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 3000
+    },
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    }
+  ]
+}</pre></div>
+    <div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: 0
+  }
+]</pre></div></div></details>
+    <p class="note">Digest <code>c0a309cb60c03059a0ca3d9c22c62207b63069433ceb6d437cd56bd63226fa3d</code></p></div></details><details class="target">
+    <summary><strong>bookings</strong>
+      <span><small>New tests</small>6</span>
+      <span><small>Discovery</small>6 → <b>8</b> / 8</span><span><small>Holdout</small>0 → <b>3</b> / 4</span></summary>
+    <div class="body"><p>3 baseline tests · 31 probes · 0 invalid mutations</p>
+    <div class="pair"><div><div class="micro">Discovery</div><div class="chart"><div class="bar"><span>Baseline</span>
+      <div class="track"><div style="width:75%"></div></div>
+      <strong>6</strong><span class="pct">75%</span></div><div class="bar"><span>First N</span>
+      <div class="track"><div style="width:100%"></div></div>
+      <strong>8</strong><span class="pct">100%</span></div><div class="bar"><span>Random</span>
+      <div class="track"><div style="width:94.7082703478699%"></div></div>
+      <strong>7.6</strong><span class="pct">95%</span></div><div class="bar"><span>ALIBI</span>
+      <div class="track"><div style="width:100%"></div></div>
+      <strong>8</strong><span class="pct">100%</span></div></div></div>
+    <div><div class="micro">Holdout</div><div class="chart"><div class="bar"><span>Baseline</span>
+      <div class="track"><div style="width:0%"></div></div>
+      <strong>0</strong><span class="pct">0%</span></div><div class="bar"><span>First N</span>
+      <div class="track"><div style="width:100%"></div></div>
+      <strong>4</strong><span class="pct">100%</span></div><div class="bar"><span>Random</span>
+      <div class="track"><div style="width:41.56205307484505%"></div></div>
+      <strong>1.7</strong><span class="pct">42%</span></div><div class="bar"><span>ALIBI</span>
+      <div class="track"><div style="width:75%"></div></div>
+      <strong>3</strong><span class="pct">75%</span></div></div></div></div>
+
+    <h3>Selected tests</h3><details class="test">
+    <summary>Exactly fits a gap · replay bookings</summary><div class="pair"><div><span class="micro">Input</span><pre>{
+  &quot;request&quot;: {
+    &quot;room&quot;: &quot;Oak&quot;,
+    &quot;start&quot;: 600,
+    &quot;end&quot;: 630
+  },
+  &quot;bookings&quot;: [
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 570,
+      &quot;end&quot;: 600,
+      &quot;cancelled&quot;: false
+    },
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 630,
+      &quot;end&quot;: 660,
+      &quot;cancelled&quot;: false
+    },
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 570,
+      &quot;end&quot;: 600,
+      &quot;cancelled&quot;: false
+    }
+  ]
+}</pre></div>
+    <div><span class="micro">Expected</span><pre>true</pre></div></div></details><details class="test">
+    <summary>Conflict on the second row · replay bookings</summary><div class="pair"><div><span class="micro">Input</span><pre>{
+  &quot;request&quot;: {
+    &quot;room&quot;: &quot;Oak&quot;,
+    &quot;start&quot;: 600,
+    &quot;end&quot;: 630
+  },
+  &quot;bookings&quot;: [
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 720,
+      &quot;end&quot;: 750,
+      &quot;cancelled&quot;: false
+    },
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 590,
+      &quot;end&quot;: 615,
+      &quot;cancelled&quot;: false
+    },
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 720,
+      &quot;end&quot;: 750,
+      &quot;cancelled&quot;: false
+    }
+  ]
+}</pre></div>
+    <div><span class="micro">Expected</span><pre>false</pre></div></div></details><details class="test">
+    <summary>Cancelled appointment in this room · replay bookings</summary><div class="pair"><div><span class="micro">Input</span><pre>{
+  &quot;request&quot;: {
+    &quot;room&quot;: &quot;Oak&quot;,
+    &quot;start&quot;: 600,
+    &quot;end&quot;: 630
+  },
+  &quot;bookings&quot;: [
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 600,
+      &quot;end&quot;: 630,
+      &quot;cancelled&quot;: true
+    },
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 600,
+      &quot;end&quot;: 630,
+      &quot;cancelled&quot;: true
+    }
+  ]
+}</pre></div>
+    <div><span class="micro">Expected</span><pre>true</pre></div></div></details><details class="test">
+    <summary>Same time in a different room</summary><div class="pair"><div><span class="micro">Input</span><pre>{
+  &quot;request&quot;: {
+    &quot;room&quot;: &quot;Oak&quot;,
+    &quot;start&quot;: 600,
+    &quot;end&quot;: 630
+  },
+  &quot;bookings&quot;: [
+    {
+      &quot;room&quot;: &quot;Elm&quot;,
+      &quot;start&quot;: 600,
+      &quot;end&quot;: 630,
+      &quot;cancelled&quot;: false
+    }
+  ]
+}</pre></div>
+    <div><span class="micro">Expected</span><pre>true</pre></div></div></details><details class="test">
+    <summary>Cancellation followed by an active booking</summary><div class="pair"><div><span class="micro">Input</span><pre>{
+  &quot;request&quot;: {
+    &quot;room&quot;: &quot;Oak&quot;,
+    &quot;start&quot;: 600,
+    &quot;end&quot;: 630
+  },
+  &quot;bookings&quot;: [
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 600,
+      &quot;end&quot;: 630,
+      &quot;cancelled&quot;: true
+    },
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 610,
+      &quot;end&quot;: 640,
+      &quot;cancelled&quot;: false
+    }
+  ]
+}</pre></div>
+    <div><span class="micro">Expected</span><pre>false</pre></div></div></details><details class="test">
+    <summary>Last minute of the day · omit bookings</summary><div class="pair"><div><span class="micro">Input</span><pre>{
+  &quot;request&quot;: {
+    &quot;room&quot;: &quot;Oak&quot;,
+    &quot;start&quot;: 1439,
+    &quot;end&quot;: 1440
+  },
+  &quot;bookings&quot;: []
+}</pre></div>
+    <div><span class="micro">Expected</span><pre>true</pre></div></div></details>
+    <p class="note">Digest <code>2fa488adfc96046581eb6abe82c20c55a7f19bb7501912a3a24156bd1a4c2bd5</code></p></div></details><details class="target">
+    <summary><strong>shipping</strong>
+      <span><small>New tests</small>6</span>
+      <span><small>Discovery</small>24 → <b>30</b> / 30</span><span><small>Holdout</small>0 → <b>3</b> / 5</span></summary>
+    <div class="body"><p>3 baseline tests · 33 probes · 0 invalid mutations</p>
+    <div class="pair"><div><div class="micro">Discovery</div><div class="chart"><div class="bar"><span>Baseline</span>
+      <div class="track"><div style="width:80%"></div></div>
+      <strong>24</strong><span class="pct">80%</span></div><div class="bar"><span>First N</span>
+      <div class="track"><div style="width:100%"></div></div>
+      <strong>30</strong><span class="pct">100%</span></div><div class="bar"><span>Random</span>
+      <div class="track"><div style="width:93.72305507803283%"></div></div>
+      <strong>28.1</strong><span class="pct">94%</span></div><div class="bar"><span>ALIBI</span>
+      <div class="track"><div style="width:100%"></div></div>
+      <strong>30</strong><span class="pct">100%</span></div></div></div>
+    <div><div class="micro">Holdout</div><div class="chart"><div class="bar"><span>Baseline</span>
+      <div class="track"><div style="width:0%"></div></div>
+      <strong>0</strong><span class="pct">0%</span></div><div class="bar"><span>First N</span>
+      <div class="track"><div style="width:100%"></div></div>
+      <strong>5</strong><span class="pct">100%</span></div><div class="bar"><span>Random</span>
+      <div class="track"><div style="width:70.9274012972567%"></div></div>
+      <strong>3.5</strong><span class="pct">71%</span></div><div class="bar"><span>ALIBI</span>
+      <div class="track"><div style="width:60%"></div></div>
+      <strong>3</strong><span class="pct">60%</span></div></div></div></div>
+
+    <h3>Selected tests</h3><details class="test">
+    <summary>remote gift voucher · replay parcels</summary><div class="pair"><div><span class="micro">Input</span><pre>{
+  &quot;zone&quot;: &quot;remote&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 10000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 40,
+      &quot;volumeCm3&quot;: 80
+    },
+    {
+      &quot;grams&quot;: 40,
+      &quot;volumeCm3&quot;: 80
+    }
+  ]
+}</pre></div>
+    <div><span class="micro">Expected</span><pre>1175</pre></div></div></details><details class="test">
+    <summary>national express freight · omit parcels</summary><div class="pair"><div><span class="micro">Input</span><pre>{
+  &quot;zone&quot;: &quot;national&quot;,
+  &quot;service&quot;: &quot;express&quot;,
+  &quot;goodsCents&quot;: 1000000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 1,
+      &quot;volumeCm3&quot;: 1
+    },
+    {
+      &quot;grams&quot;: 2000,
+      &quot;volumeCm3&quot;: 2000
+    },
+    {
+      &quot;grams&quot;: 1100,
+      &quot;volumeCm3&quot;: 10010
+    },
+    {
+      &quot;grams&quot;: 700,
+      &quot;volumeCm3&quot;: 900
+    },
+    {
+      &quot;grams&quot;: 450,
+      &quot;volumeCm3&quot;: 2400
+    },
+    {
+      &quot;grams&quot;: 15000,
+      &quot;volumeCm3&quot;: 80000
+    },
+    {
+      &quot;grams&quot;: 650,
+      &quot;volumeCm3&quot;: 6400
+    }
+  ]
+}</pre></div>
+    <div><span class="micro">Expected</span><pre>12094</pre></div></div></details><details class="test">
+    <summary>local express cushions</summary><div class="pair"><div><span class="micro">Input</span><pre>{
+  &quot;zone&quot;: &quot;local&quot;,
+  &quot;service&quot;: &quot;express&quot;,
+  &quot;goodsCents&quot;: 4400,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 250,
+      &quot;volumeCm3&quot;: 27500
+    }
+  ]
+}</pre></div>
+    <div><span class="micro">Expected</span><pre>1594</pre></div></div></details><details class="test">
+    <summary>local split order · omit parcels</summary><div class="pair"><div><span class="micro">Input</span><pre>{
+  &quot;zone&quot;: &quot;local&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 13200,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 250,
+      &quot;volumeCm3&quot;: 3800
+    }
+  ]
+}</pre></div>
+    <div><span class="micro">Expected</span><pre>0</pre></div></div></details><details class="test">
+    <summary>local sample · replay parcels</summary><div class="pair"><div><span class="micro">Input</span><pre>{
+  &quot;zone&quot;: &quot;local&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 0,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 1,
+      &quot;volumeCm3&quot;: 1
+    },
+    {
+      &quot;grams&quot;: 1,
+      &quot;volumeCm3&quot;: 1
+    }
+  ]
+}</pre></div>
+    <div><span class="micro">Expected</span><pre>850</pre></div></div></details><details class="test">
+    <summary>remote express camera · replay parcels</summary><div class="pair"><div><span class="micro">Input</span><pre>{
+  &quot;zone&quot;: &quot;remote&quot;,
+  &quot;service&quot;: &quot;express&quot;,
+  &quot;goodsCents&quot;: 87000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 500,
+      &quot;volumeCm3&quot;: 2500
+    },
+    {
+      &quot;grams&quot;: 500,
+      &quot;volumeCm3&quot;: 2500
+    }
+  ]
+}</pre></div>
+    <div><span class="micro">Expected</span><pre>2500</pre></div></div></details>
+    <p class="note">Digest <code>caa785c90bf7256bc09d946514a73ebac1b35ccdf8ca696ba8303c55eb880f1b</code></p></div></details></section>
+<section id="evidence"><h2>Mutation evidence <span id="number" aria-live="polite">68</span></h2>
+    <form class="interactive">
+      <select aria-label="Result" id="status"><option value="">All results</option><option value="survived">Survived (8)</option><option value="invalid">Invalid (0)</option><option value="caught">New catch (24)</option><option value="baseline">Baseline (36)</option></select>
+      <select aria-label="Target" id="target"><option value="">All targets</option>
+        <option>settlements</option><option>bookings</option><option>shipping</option></select>
+      <select aria-label="Suite" id="suite"><option value="">Both sets</option><option>Holdout</option><option>Discovery</option></select>
+      <input id="query" type="search" placeholder="Search code or tests" aria-label="Search evidence">
+      <button type="reset">Clear</button>
+    </form>
+    <p id="empty" hidden>No matching mutations.</p>
+    <details class="entry" data-status="survived" data-target="settlements" data-suite="Discovery">
+    <summary><span class="status survived">Survived</span>
+      <strong>Replace &lt; with &lt;=</strong><span class="location">settlements · L15</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M012 · Line 15</div>
+      <div class="diff"><pre><i>−</i>&lt;</pre><pre><i>+</i>&lt;=</pre></div>
+      <p>Neither the baseline nor the selected tests detected this change. Look for a valid input that changes the result, or confirm the two versions are equivalent.</p></div></details><details class="entry" data-status="survived" data-target="settlements" data-suite="Discovery">
+    <summary><span class="status survived">Survived</span>
+      <strong>Increase number</strong><span class="location">settlements · L15</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M013 · Line 15</div>
+      <div class="diff"><pre><i>−</i>1</pre><pre><i>+</i>2</pre></div>
+      <p>Neither the baseline nor the selected tests detected this change. Look for a valid input that changes the result, or confirm the two versions are equivalent.</p></div></details><details class="entry" data-status="survived" data-target="settlements" data-suite="Discovery">
+    <summary><span class="status survived">Survived</span>
+      <strong>Replace &gt; with &gt;=</strong><span class="location">settlements · L15</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M014 · Line 15</div>
+      <div class="diff"><pre><i>−</i>&gt;</pre><pre><i>+</i>&gt;=</pre></div>
+      <p>Neither the baseline nor the selected tests detected this change. Look for a valid input that changes the result, or confirm the two versions are equivalent.</p></div></details><details class="entry" data-status="survived" data-target="settlements" data-suite="Discovery">
+    <summary><span class="status survived">Survived</span>
+      <strong>Increase number</strong><span class="location">settlements · L15</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M015 · Line 15</div>
+      <div class="diff"><pre><i>−</i>1</pre><pre><i>+</i>2</pre></div>
+      <p>Neither the baseline nor the selected tests detected this change. Look for a valid input that changes the result, or confirm the two versions are equivalent.</p></div></details><details class="entry" data-status="survived" data-target="settlements" data-suite="Discovery">
+    <summary><span class="status survived">Survived</span>
+      <strong>Increase number</strong><span class="location">settlements · L15</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M016 · Line 15</div>
+      <div class="diff"><pre><i>−</i>0</pre><pre><i>+</i>1</pre></div>
+      <p>Neither the baseline nor the selected tests detected this change. Look for a valid input that changes the result, or confirm the two versions are equivalent.</p></div></details><details class="entry" data-status="survived" data-target="bookings" data-suite="Holdout">
+    <summary><span class="status survived">Survived</span>
+      <strong>Check only the requested endpoints</strong><span class="location">bookings · L6</span>
+      <span class="micro">Holdout</span></summary>
+    <div class="body"><div class="micro">Mutation H004 · Line 6</div>
+      <div class="diff"><pre><i>−</i>booking.start &lt; request.end &amp;&amp; request.start &lt; booking.end</pre><pre><i>+</i>(booking.start &lt;= request.start &amp;&amp; request.start &lt; booking.end) || (booking.start &lt; request.end &amp;&amp; request.end &lt;= booking.end)</pre></div>
+      <p>Neither the baseline nor the selected tests detected this change. Look for a valid input that changes the result, or confirm the two versions are equivalent.</p></div></details><details class="entry" data-status="survived" data-target="shipping" data-suite="Holdout">
+    <summary><span class="status survived">Survived</span>
+      <strong>truncate dimensional grams before billing</strong><span class="location">shipping · L10</span>
+      <span class="micro">Holdout</span></summary>
+    <div class="body"><div class="micro">Mutation H001 · Line 10</div>
+      <div class="diff"><pre><i>−</i>Math.max(parcel.grams, parcel.volumeCm3 / 5)</pre><pre><i>+</i>Math.max(parcel.grams, Math.floor(parcel.volumeCm3 / 5))</pre></div>
+      <p>Neither the baseline nor the selected tests detected this change. Look for a valid input that changes the result, or confirm the two versions are equivalent.</p></div></details><details class="entry" data-status="survived" data-target="shipping" data-suite="Holdout">
+    <summary><span class="status survived">Survived</span>
+      <strong>allow credit to cover remote handling</strong><span class="location">shipping · L17</span>
+      <span class="micro">Holdout</span></summary>
+    <div class="body"><div class="micro">Mutation H004 · Line 17</div>
+      <div class="diff"><pre><i>−</i>Math.min(900, freight)</pre><pre><i>+</i>Math.min(900, freight + (input.zone === &quot;remote&quot; ? 375 : 0))</pre></div>
+      <p>Neither the baseline nor the selected tests detected this change. Look for a valid input that changes the result, or confirm the two versions are equivalent.</p></div></details><details class="entry" data-status="caught" data-target="settlements" data-suite="Holdout">
+    <summary><span class="status caught">New catch</span>
+      <strong>Count replayed payments again</strong><span class="location">settlements · L7</span>
+      <span class="micro">Holdout</span></summary>
+    <div class="body"><div class="micro">Mutation H001 · Line 7</div>
+      <div class="diff"><pre><i>−</i>seen.add(id);</pre><pre><i>+</i>seen.add(invoiceId);</pre></div>
+      <h3>Credit on a split payment · replay payments</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 5000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    },
+    {
+      &quot;id&quot;: &quot;p3&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 3400
+    },
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: -400
+  }
+]</pre></div>
+      <div><span class="micro">With mutation</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: -2400
+  }
+]</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="settlements" data-suite="Holdout">
+    <summary><span class="status caught">New catch</span>
+      <strong>Keep only the last installment</strong><span class="location">settlements · L8</span>
+      <span class="micro">Holdout</span></summary>
+    <div class="body"><div class="micro">Mutation H002 · Line 8</div>
+      <div class="diff"><pre><i>−</i>(paid.get(invoiceId) ?? 0) + cents</pre><pre><i>+</i>cents</pre></div>
+      <h3>Credit on a split payment · replay payments</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 5000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    },
+    {
+      &quot;id&quot;: &quot;p3&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 3400
+    },
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: -400
+  }
+]</pre></div>
+      <div><span class="micro">With mutation</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: 1600
+  }
+]</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="settlements" data-suite="Holdout">
+    <summary><span class="status caught">New catch</span>
+      <strong>Assume missing payments settled the invoice</strong><span class="location">settlements · L12</span>
+      <span class="micro">Holdout</span></summary>
+    <div class="body"><div class="micro">Mutation H003 · Line 12</div>
+      <div class="diff"><pre><i>−</i>paid.get(id) ?? 0</pre><pre><i>+</i>paid.get(id) ?? cents</pre></div>
+      <h3>Invoices and payments both reversed · omit payments</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;B&quot;,
+      &quot;cents&quot;: 3000
+    },
+    {
+      &quot;id&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 5000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: 3000
+  },
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 3000
+  }
+]</pre></div>
+      <div><span class="micro">With mutation</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: 3000
+  },
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 0
+  }
+]</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="settlements" data-suite="Holdout">
+    <summary><span class="status caught">New catch</span>
+      <strong>Discard credit balances</strong><span class="location">settlements · L13</span>
+      <span class="micro">Holdout</span></summary>
+    <div class="body"><div class="micro">Mutation H004 · Line 13</div>
+      <div class="diff"><pre><i>−</i>cents - received</pre><pre><i>+</i>Math.max(0, cents - received)</pre></div>
+      <h3>Credit on a split payment · replay payments</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 5000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    },
+    {
+      &quot;id&quot;: &quot;p3&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 3400
+    },
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: -400
+  }
+]</pre></div>
+      <div><span class="micro">With mutation</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: 0
+  }
+]</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="settlements" data-suite="Holdout">
+    <summary><span class="status caught">New catch</span>
+      <strong>Match payment totals by row position</strong><span class="location">settlements · L11</span>
+      <span class="micro">Holdout</span></summary>
+    <div class="body"><div class="micro">Mutation H005 · Line 11</div>
+      <div class="diff"><pre><i>−</i>invoices.map(({ id, cents }) =&gt; {
+    const received = paid.get(id) ?? 0;</pre><pre><i>+</i>invoices.map(({ id, cents }, index) =&gt; {
+    const received = [...paid.values()][index] ?? 0;</pre></div>
+      <h3>Invoices and payments both reversed · omit payments</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;B&quot;,
+      &quot;cents&quot;: 3000
+    },
+    {
+      &quot;id&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 5000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: 3000
+  },
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 3000
+  }
+]</pre></div>
+      <div><span class="micro">With mutation</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: 5000
+  },
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 1000
+  }
+]</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="settlements" data-suite="Discovery">
+    <summary><span class="status caught">New catch</span>
+      <strong>Use constant has key</strong><span class="location">settlements · L6</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M002 · Line 6</div>
+      <div class="diff"><pre><i>−</i>id</pre><pre><i>+</i>undefined</pre></div>
+      <h3>Credit on a split payment · replay payments</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 5000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    },
+    {
+      &quot;id&quot;: &quot;p3&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 3400
+    },
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: -400
+  }
+]</pre></div>
+      <div><span class="micro">With mutation</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: -2400
+  }
+]</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="settlements" data-suite="Discovery">
+    <summary><span class="status caught">New catch</span>
+      <strong>Use constant add key</strong><span class="location">settlements · L7</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M003 · Line 7</div>
+      <div class="diff"><pre><i>−</i>id</pre><pre><i>+</i>undefined</pre></div>
+      <h3>Credit on a split payment · replay payments</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 5000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    },
+    {
+      &quot;id&quot;: &quot;p3&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 3400
+    },
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: -400
+  }
+]</pre></div>
+      <div><span class="micro">With mutation</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: -2400
+  }
+]</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="settlements" data-suite="Discovery">
+    <summary><span class="status caught">New catch</span>
+      <strong>Use constant get key</strong><span class="location">settlements · L8</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M006 · Line 8</div>
+      <div class="diff"><pre><i>−</i>invoiceId</pre><pre><i>+</i>undefined</pre></div>
+      <h3>Credit on a split payment · replay payments</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 5000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    },
+    {
+      &quot;id&quot;: &quot;p3&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 3400
+    },
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: -400
+  }
+]</pre></div>
+      <div><span class="micro">With mutation</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: 1600
+  }
+]</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="settlements" data-suite="Discovery">
+    <summary><span class="status caught">New catch</span>
+      <strong>Increase number</strong><span class="location">settlements · L12</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M009 · Line 12</div>
+      <div class="diff"><pre><i>−</i>0</pre><pre><i>+</i>1</pre></div>
+      <h3>Invoices and payments both reversed · omit payments</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;B&quot;,
+      &quot;cents&quot;: 3000
+    },
+    {
+      &quot;id&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 5000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: 3000
+  },
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 3000
+  }
+]</pre></div>
+      <div><span class="micro">With mutation</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: 3000
+  },
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 2999
+  }
+]</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="settlements" data-suite="Discovery">
+    <summary><span class="status caught">New catch</span>
+      <strong>Drop sort</strong><span class="location">settlements · L15</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M011 · Line 15</div>
+      <div class="diff"><pre><i>−</i>rows.sort((a, b) =&gt; a.id &lt; b.id ? -1 : a.id &gt; b.id ? 1 : 0)</pre><pre><i>+</i>rows</pre></div>
+      <h3>Invoices and payments both reversed · omit payments</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;B&quot;,
+      &quot;cents&quot;: 3000
+    },
+    {
+      &quot;id&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 5000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;invoiceId&quot;: &quot;A&quot;,
+      &quot;cents&quot;: 2000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: 3000
+  },
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 3000
+  }
+]</pre></div>
+      <div><span class="micro">With mutation</span><pre>[
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 3000
+  },
+  {
+    &quot;id&quot;: &quot;A&quot;,
+    &quot;balanceCents&quot;: 3000
+  }
+]</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="bookings" data-suite="Holdout">
+    <summary><span class="status caught">New catch</span>
+      <strong>Treat every room as shared</strong><span class="location">bookings · L4</span>
+      <span class="micro">Holdout</span></summary>
+    <div class="body"><div class="micro">Mutation H001 · Line 4</div>
+      <div class="diff"><pre><i>−</i>booking.room === request.room</pre><pre><i>+</i>true</pre></div>
+      <h3>Same time in a different room</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;request&quot;: {
+    &quot;room&quot;: &quot;Oak&quot;,
+    &quot;start&quot;: 600,
+    &quot;end&quot;: 630
+  },
+  &quot;bookings&quot;: [
+    {
+      &quot;room&quot;: &quot;Elm&quot;,
+      &quot;start&quot;: 600,
+      &quot;end&quot;: 630,
+      &quot;cancelled&quot;: false
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>true</pre></div>
+      <div><span class="micro">With mutation</span><pre>false</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="bookings" data-suite="Holdout">
+    <summary><span class="status caught">New catch</span>
+      <strong>Keep cancelled appointments active</strong><span class="location">bookings · L5</span>
+      <span class="micro">Holdout</span></summary>
+    <div class="body"><div class="micro">Mutation H002 · Line 5</div>
+      <div class="diff"><pre><i>−</i>!booking.cancelled</pre><pre><i>+</i>true</pre></div>
+      <h3>Cancelled appointment in this room · replay bookings</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;request&quot;: {
+    &quot;room&quot;: &quot;Oak&quot;,
+    &quot;start&quot;: 600,
+    &quot;end&quot;: 630
+  },
+  &quot;bookings&quot;: [
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 600,
+      &quot;end&quot;: 630,
+      &quot;cancelled&quot;: true
+    },
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 600,
+      &quot;end&quot;: 630,
+      &quot;cancelled&quot;: true
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>true</pre></div>
+      <div><span class="micro">With mutation</span><pre>false</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="bookings" data-suite="Holdout">
+    <summary><span class="status caught">New catch</span>
+      <strong>Inspect only the first booking</strong><span class="location">bookings · L3</span>
+      <span class="micro">Holdout</span></summary>
+    <div class="body"><div class="micro">Mutation H003 · Line 3</div>
+      <div class="diff"><pre><i>−</i>bookings.some</pre><pre><i>+</i>bookings.slice(0, 1).some</pre></div>
+      <h3>Conflict on the second row · replay bookings</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;request&quot;: {
+    &quot;room&quot;: &quot;Oak&quot;,
+    &quot;start&quot;: 600,
+    &quot;end&quot;: 630
+  },
+  &quot;bookings&quot;: [
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 720,
+      &quot;end&quot;: 750,
+      &quot;cancelled&quot;: false
+    },
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 590,
+      &quot;end&quot;: 615,
+      &quot;cancelled&quot;: false
+    },
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 720,
+      &quot;end&quot;: 750,
+      &quot;cancelled&quot;: false
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>false</pre></div>
+      <div><span class="micro">With mutation</span><pre>true</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="bookings" data-suite="Discovery">
+    <summary><span class="status caught">New catch</span>
+      <strong>Replace &lt; with &lt;=</strong><span class="location">bookings · L6</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M005 · Line 6</div>
+      <div class="diff"><pre><i>−</i>&lt;</pre><pre><i>+</i>&lt;=</pre></div>
+      <h3>Exactly fits a gap · replay bookings</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;request&quot;: {
+    &quot;room&quot;: &quot;Oak&quot;,
+    &quot;start&quot;: 600,
+    &quot;end&quot;: 630
+  },
+  &quot;bookings&quot;: [
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 570,
+      &quot;end&quot;: 600,
+      &quot;cancelled&quot;: false
+    },
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 630,
+      &quot;end&quot;: 660,
+      &quot;cancelled&quot;: false
+    },
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 570,
+      &quot;end&quot;: 600,
+      &quot;cancelled&quot;: false
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>true</pre></div>
+      <div><span class="micro">With mutation</span><pre>false</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="bookings" data-suite="Discovery">
+    <summary><span class="status caught">New catch</span>
+      <strong>Replace &lt; with &lt;=</strong><span class="location">bookings · L6</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M006 · Line 6</div>
+      <div class="diff"><pre><i>−</i>&lt;</pre><pre><i>+</i>&lt;=</pre></div>
+      <h3>Exactly fits a gap · replay bookings</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;request&quot;: {
+    &quot;room&quot;: &quot;Oak&quot;,
+    &quot;start&quot;: 600,
+    &quot;end&quot;: 630
+  },
+  &quot;bookings&quot;: [
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 570,
+      &quot;end&quot;: 600,
+      &quot;cancelled&quot;: false
+    },
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 630,
+      &quot;end&quot;: 660,
+      &quot;cancelled&quot;: false
+    },
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 570,
+      &quot;end&quot;: 600,
+      &quot;cancelled&quot;: false
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>true</pre></div>
+      <div><span class="micro">With mutation</span><pre>false</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="shipping" data-suite="Holdout">
+    <summary><span class="status caught">New catch</span>
+      <strong>charge the first block rate only once per shipment</strong><span class="location">shipping · L12</span>
+      <span class="micro">Holdout</span></summary>
+    <div class="body"><div class="micro">Mutation H002 · Line 12</div>
+      <div class="diff"><pre><i>−</i>freight += first + (blocks - 1) * extra;</pre><pre><i>+</i>freight += (freight === 0 ? first : extra) + (blocks - 1) * extra;</pre></div>
+      <h3>remote gift voucher · replay parcels</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;remote&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 10000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 40,
+      &quot;volumeCm3&quot;: 80
+    },
+    {
+      &quot;grams&quot;: 40,
+      &quot;volumeCm3&quot;: 80
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1175</pre></div>
+      <div><span class="micro">With mutation</span><pre>500</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="shipping" data-suite="Holdout">
+    <summary><span class="status caught">New catch</span>
+      <strong>repeat promotional allowance for each parcel</strong><span class="location">shipping · L17</span>
+      <span class="micro">Holdout</span></summary>
+    <div class="body"><div class="micro">Mutation H003 · Line 17</div>
+      <div class="diff"><pre><i>−</i>Math.min(900, freight)</pre><pre><i>+</i>Math.min(900 * input.parcels.length, freight)</pre></div>
+      <h3>remote gift voucher · replay parcels</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;remote&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 10000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 40,
+      &quot;volumeCm3&quot;: 80
+    },
+    {
+      &quot;grams&quot;: 40,
+      &quot;volumeCm3&quot;: 80
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1175</pre></div>
+      <div><span class="micro">With mutation</span><pre>375</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="shipping" data-suite="Holdout">
+    <summary><span class="status caught">New catch</span>
+      <strong>round express surcharge per parcel</strong><span class="location">shipping · L12</span>
+      <span class="micro">Holdout</span></summary>
+    <div class="body"><div class="micro">Mutation H005 · Line 12</div>
+      <div class="diff"><pre><i>−</i>freight += first + (blocks - 1) * extra;
+  }
+  if (input.service === &quot;express&quot;) {
+    freight += Math.round(freight / 4);</pre><pre><i>+</i>const line = first + (blocks - 1) * extra;
+    freight += input.service === &quot;express&quot; ? Math.round(1.25 * line) : line;
+  }
+  if (input.service === &quot;express&quot;) {
+    return freight + (input.zone === &quot;remote&quot; ? 375 : 0);</pre></div>
+      <h3>national express freight · omit parcels</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;national&quot;,
+  &quot;service&quot;: &quot;express&quot;,
+  &quot;goodsCents&quot;: 1000000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 1,
+      &quot;volumeCm3&quot;: 1
+    },
+    {
+      &quot;grams&quot;: 2000,
+      &quot;volumeCm3&quot;: 2000
+    },
+    {
+      &quot;grams&quot;: 1100,
+      &quot;volumeCm3&quot;: 10010
+    },
+    {
+      &quot;grams&quot;: 700,
+      &quot;volumeCm3&quot;: 900
+    },
+    {
+      &quot;grams&quot;: 450,
+      &quot;volumeCm3&quot;: 2400
+    },
+    {
+      &quot;grams&quot;: 15000,
+      &quot;volumeCm3&quot;: 80000
+    },
+    {
+      &quot;grams&quot;: 650,
+      &quot;volumeCm3&quot;: 6400
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>12094</pre></div>
+      <div><span class="micro">With mutation</span><pre>12095</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status caught">New catch</span>
+      <strong>Increase number</strong><span class="location">shipping · L3</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M003 · Line 3</div>
+      <div class="diff"><pre><i>−</i>85</pre><pre><i>+</i>86</pre></div>
+      <h3>local express cushions</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;local&quot;,
+  &quot;service&quot;: &quot;express&quot;,
+  &quot;goodsCents&quot;: 4400,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 250,
+      &quot;volumeCm3&quot;: 27500
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1594</pre></div>
+      <div><span class="micro">With mutation</span><pre>1606</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status caught">New catch</span>
+      <strong>Increase number</strong><span class="location">shipping · L10</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M012 · Line 10</div>
+      <div class="diff"><pre><i>−</i>5</pre><pre><i>+</i>6</pre></div>
+      <h3>national express freight · omit parcels</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;national&quot;,
+  &quot;service&quot;: &quot;express&quot;,
+  &quot;goodsCents&quot;: 1000000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 1,
+      &quot;volumeCm3&quot;: 1
+    },
+    {
+      &quot;grams&quot;: 2000,
+      &quot;volumeCm3&quot;: 2000
+    },
+    {
+      &quot;grams&quot;: 1100,
+      &quot;volumeCm3&quot;: 10010
+    },
+    {
+      &quot;grams&quot;: 700,
+      &quot;volumeCm3&quot;: 900
+    },
+    {
+      &quot;grams&quot;: 450,
+      &quot;volumeCm3&quot;: 2400
+    },
+    {
+      &quot;grams&quot;: 15000,
+      &quot;volumeCm3&quot;: 80000
+    },
+    {
+      &quot;grams&quot;: 650,
+      &quot;volumeCm3&quot;: 6400
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>12094</pre></div>
+      <div><span class="micro">With mutation</span><pre>11625</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status caught">New catch</span>
+      <strong>Increase number</strong><span class="location">shipping · L11</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M014 · Line 11</div>
+      <div class="diff"><pre><i>−</i>500</pre><pre><i>+</i>501</pre></div>
+      <h3>national express freight · omit parcels</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;national&quot;,
+  &quot;service&quot;: &quot;express&quot;,
+  &quot;goodsCents&quot;: 1000000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 1,
+      &quot;volumeCm3&quot;: 1
+    },
+    {
+      &quot;grams&quot;: 2000,
+      &quot;volumeCm3&quot;: 2000
+    },
+    {
+      &quot;grams&quot;: 1100,
+      &quot;volumeCm3&quot;: 10010
+    },
+    {
+      &quot;grams&quot;: 700,
+      &quot;volumeCm3&quot;: 900
+    },
+    {
+      &quot;grams&quot;: 450,
+      &quot;volumeCm3&quot;: 2400
+    },
+    {
+      &quot;grams&quot;: 15000,
+      &quot;volumeCm3&quot;: 80000
+    },
+    {
+      &quot;grams&quot;: 650,
+      &quot;volumeCm3&quot;: 6400
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>12094</pre></div>
+      <div><span class="micro">With mutation</span><pre>11938</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status caught">New catch</span>
+      <strong>Replace &gt;= with &gt;</strong><span class="location">shipping · L16</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M023 · Line 16</div>
+      <div class="diff"><pre><i>−</i>&gt;=</pre><pre><i>+</i>&gt;</pre></div>
+      <h3>remote gift voucher · replay parcels</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;remote&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 10000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 40,
+      &quot;volumeCm3&quot;: 80
+    },
+    {
+      &quot;grams&quot;: 40,
+      &quot;volumeCm3&quot;: 80
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1175</pre></div>
+      <div><span class="micro">With mutation</span><pre>2075</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status caught">New catch</span>
+      <strong>Increase number</strong><span class="location">shipping · L16</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M024 · Line 16</div>
+      <div class="diff"><pre><i>−</i>10000</pre><pre><i>+</i>10001</pre></div>
+      <h3>remote gift voucher · replay parcels</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;remote&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 10000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 40,
+      &quot;volumeCm3&quot;: 80
+    },
+    {
+      &quot;grams&quot;: 40,
+      &quot;volumeCm3&quot;: 80
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1175</pre></div>
+      <div><span class="micro">With mutation</span><pre>2075</pre></div></div></div></div></details><details class="entry" data-status="caught" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status caught">New catch</span>
+      <strong>Increase number</strong><span class="location">shipping · L17</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M025 · Line 17</div>
+      <div class="diff"><pre><i>−</i>900</pre><pre><i>+</i>901</pre></div>
+      <h3>remote gift voucher · replay parcels</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;remote&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 10000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 40,
+      &quot;volumeCm3&quot;: 80
+    },
+    {
+      &quot;grams&quot;: 40,
+      &quot;volumeCm3&quot;: 80
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1175</pre></div>
+      <div><span class="micro">With mutation</span><pre>1174</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="settlements" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Invert condition</strong><span class="location">settlements · L6</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M001 · Line 6</div>
+      <div class="diff"><pre><i>−</i>seen.has(id)</pre><pre><i>+</i>!(seen.has(id))</pre></div>
+      <h3>One invoice paid in full</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;B&quot;,
+      &quot;cents&quot;: 3000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p2&quot;,
+      &quot;invoiceId&quot;: &quot;B&quot;,
+      &quot;cents&quot;: 3000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 0
+  }
+]</pre></div>
+      <div><span class="micro">With mutation</span><pre>[
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 3000
+  }
+]</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="settlements" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Use constant set key</strong><span class="location">settlements · L8</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M004 · Line 8</div>
+      <div class="diff"><pre><i>−</i>invoiceId</pre><pre><i>+</i>undefined</pre></div>
+      <h3>One invoice paid in full</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;B&quot;,
+      &quot;cents&quot;: 3000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p2&quot;,
+      &quot;invoiceId&quot;: &quot;B&quot;,
+      &quot;cents&quot;: 3000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 0
+  }
+]</pre></div>
+      <div><span class="micro">With mutation</span><pre>[
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 3000
+  }
+]</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="settlements" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Replace + with -</strong><span class="location">settlements · L8</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M005 · Line 8</div>
+      <div class="diff"><pre><i>−</i>+</pre><pre><i>+</i>-</pre></div>
+      <h3>One invoice paid in full</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;B&quot;,
+      &quot;cents&quot;: 3000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p2&quot;,
+      &quot;invoiceId&quot;: &quot;B&quot;,
+      &quot;cents&quot;: 3000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 0
+  }
+]</pre></div>
+      <div><span class="micro">With mutation</span><pre>[
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 6000
+  }
+]</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="settlements" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Increase number</strong><span class="location">settlements · L8</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M007 · Line 8</div>
+      <div class="diff"><pre><i>−</i>0</pre><pre><i>+</i>1</pre></div>
+      <h3>One invoice paid in full</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;B&quot;,
+      &quot;cents&quot;: 3000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p2&quot;,
+      &quot;invoiceId&quot;: &quot;B&quot;,
+      &quot;cents&quot;: 3000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 0
+  }
+]</pre></div>
+      <div><span class="micro">With mutation</span><pre>[
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: -1
+  }
+]</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="settlements" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Use constant get key</strong><span class="location">settlements · L12</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M008 · Line 12</div>
+      <div class="diff"><pre><i>−</i>id</pre><pre><i>+</i>undefined</pre></div>
+      <h3>One invoice paid in full</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;B&quot;,
+      &quot;cents&quot;: 3000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p2&quot;,
+      &quot;invoiceId&quot;: &quot;B&quot;,
+      &quot;cents&quot;: 3000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 0
+  }
+]</pre></div>
+      <div><span class="micro">With mutation</span><pre>[
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 3000
+  }
+]</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="settlements" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Replace - with +</strong><span class="location">settlements · L13</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M010 · Line 13</div>
+      <div class="diff"><pre><i>−</i>-</pre><pre><i>+</i>+</pre></div>
+      <h3>One invoice paid in full</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;invoices&quot;: [
+    {
+      &quot;id&quot;: &quot;B&quot;,
+      &quot;cents&quot;: 3000
+    }
+  ],
+  &quot;payments&quot;: [
+    {
+      &quot;id&quot;: &quot;p2&quot;,
+      &quot;invoiceId&quot;: &quot;B&quot;,
+      &quot;cents&quot;: 3000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>[
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 0
+  }
+]</pre></div>
+      <div><span class="micro">With mutation</span><pre>[
+  {
+    &quot;id&quot;: &quot;B&quot;,
+    &quot;balanceCents&quot;: 6000
+  }
+]</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="bookings" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Remove negation</strong><span class="location">bookings · L3</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M001 · Line 3</div>
+      <div class="diff"><pre><i>−</i>!bookings.some(booking =&gt; {
+    const sameRoom = booking.room === request.room;
+    const active = !booking.cancelled;
+    const overlaps = booking.start &lt; request.end &amp;&amp; request.start &lt; booking.end;
+    return sameRoom &amp;&amp; active &amp;&amp; overlaps;
+  })</pre><pre><i>+</i>(bookings.some(booking =&gt; {
+    const sameRoom = booking.room === request.room;
+    const active = !booking.cancelled;
+    const overlaps = booking.start &lt; request.end &amp;&amp; request.start &lt; booking.end;
+    return sameRoom &amp;&amp; active &amp;&amp; overlaps;
+  }))</pre></div>
+      <h3>Empty calendar</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;request&quot;: {
+    &quot;room&quot;: &quot;Oak&quot;,
+    &quot;start&quot;: 600,
+    &quot;end&quot;: 630
+  },
+  &quot;bookings&quot;: []
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>true</pre></div>
+      <div><span class="micro">With mutation</span><pre>false</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="bookings" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Replace === with !==</strong><span class="location">bookings · L4</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M002 · Line 4</div>
+      <div class="diff"><pre><i>−</i>===</pre><pre><i>+</i>!==</pre></div>
+      <h3>Exact appointment already booked</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;request&quot;: {
+    &quot;room&quot;: &quot;Oak&quot;,
+    &quot;start&quot;: 600,
+    &quot;end&quot;: 630
+  },
+  &quot;bookings&quot;: [
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 600,
+      &quot;end&quot;: 630,
+      &quot;cancelled&quot;: false
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>false</pre></div>
+      <div><span class="micro">With mutation</span><pre>true</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="bookings" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Remove negation</strong><span class="location">bookings · L5</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M003 · Line 5</div>
+      <div class="diff"><pre><i>−</i>!booking.cancelled</pre><pre><i>+</i>(booking.cancelled)</pre></div>
+      <h3>Exact appointment already booked</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;request&quot;: {
+    &quot;room&quot;: &quot;Oak&quot;,
+    &quot;start&quot;: 600,
+    &quot;end&quot;: 630
+  },
+  &quot;bookings&quot;: [
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 600,
+      &quot;end&quot;: 630,
+      &quot;cancelled&quot;: false
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>false</pre></div>
+      <div><span class="micro">With mutation</span><pre>true</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="bookings" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Replace &amp;&amp; with ||</strong><span class="location">bookings · L6</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M004 · Line 6</div>
+      <div class="diff"><pre><i>−</i>&amp;&amp;</pre><pre><i>+</i>||</pre></div>
+      <h3>Open after a gap</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;request&quot;: {
+    &quot;room&quot;: &quot;Oak&quot;,
+    &quot;start&quot;: 600,
+    &quot;end&quot;: 630
+  },
+  &quot;bookings&quot;: [
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 510,
+      &quot;end&quot;: 570,
+      &quot;cancelled&quot;: false
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>true</pre></div>
+      <div><span class="micro">With mutation</span><pre>false</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="bookings" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Replace &amp;&amp; with ||</strong><span class="location">bookings · L7</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M007 · Line 7</div>
+      <div class="diff"><pre><i>−</i>&amp;&amp;</pre><pre><i>+</i>||</pre></div>
+      <h3>Open after a gap</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;request&quot;: {
+    &quot;room&quot;: &quot;Oak&quot;,
+    &quot;start&quot;: 600,
+    &quot;end&quot;: 630
+  },
+  &quot;bookings&quot;: [
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 510,
+      &quot;end&quot;: 570,
+      &quot;cancelled&quot;: false
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>true</pre></div>
+      <div><span class="micro">With mutation</span><pre>false</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="bookings" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Replace &amp;&amp; with ||</strong><span class="location">bookings · L7</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M008 · Line 7</div>
+      <div class="diff"><pre><i>−</i>&amp;&amp;</pre><pre><i>+</i>||</pre></div>
+      <h3>Open after a gap</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;request&quot;: {
+    &quot;room&quot;: &quot;Oak&quot;,
+    &quot;start&quot;: 600,
+    &quot;end&quot;: 630
+  },
+  &quot;bookings&quot;: [
+    {
+      &quot;room&quot;: &quot;Oak&quot;,
+      &quot;start&quot;: 510,
+      &quot;end&quot;: 570,
+      &quot;cancelled&quot;: false
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>true</pre></div>
+      <div><span class="micro">With mutation</span><pre>false</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Reverse array order</strong><span class="location">shipping · L3</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M001 · Line 3</div>
+      <div class="diff"><pre><i>−</i>[425, 85]</pre><pre><i>+</i>[85, 425]</pre></div>
+      <h3>local book</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;local&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 1400,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 420,
+      &quot;volumeCm3&quot;: 1600
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>425</pre></div>
+      <div><span class="micro">With mutation</span><pre>85</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Increase number</strong><span class="location">shipping · L3</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M002 · Line 3</div>
+      <div class="diff"><pre><i>−</i>425</pre><pre><i>+</i>426</pre></div>
+      <h3>local book</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;local&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 1400,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 420,
+      &quot;volumeCm3&quot;: 1600
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>425</pre></div>
+      <div><span class="micro">With mutation</span><pre>426</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Reverse array order</strong><span class="location">shipping · L4</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M004 · Line 4</div>
+      <div class="diff"><pre><i>−</i>[650, 125]</pre><pre><i>+</i>[125, 650]</pre></div>
+      <h3>national express tools</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;national&quot;,
+  &quot;service&quot;: &quot;express&quot;,
+  &quot;goodsCents&quot;: 8000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 1300,
+      &quot;volumeCm3&quot;: 3700
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1125</pre></div>
+      <div><span class="micro">With mutation</span><pre>1781</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Increase number</strong><span class="location">shipping · L4</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M005 · Line 4</div>
+      <div class="diff"><pre><i>−</i>650</pre><pre><i>+</i>651</pre></div>
+      <h3>national express tools</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;national&quot;,
+  &quot;service&quot;: &quot;express&quot;,
+  &quot;goodsCents&quot;: 8000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 1300,
+      &quot;volumeCm3&quot;: 3700
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1125</pre></div>
+      <div><span class="micro">With mutation</span><pre>1126</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Increase number</strong><span class="location">shipping · L4</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M006 · Line 4</div>
+      <div class="diff"><pre><i>−</i>125</pre><pre><i>+</i>126</pre></div>
+      <h3>national express tools</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;national&quot;,
+  &quot;service&quot;: &quot;express&quot;,
+  &quot;goodsCents&quot;: 8000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 1300,
+      &quot;volumeCm3&quot;: 3700
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1125</pre></div>
+      <div><span class="micro">With mutation</span><pre>1128</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Reverse array order</strong><span class="location">shipping · L5</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M007 · Line 5</div>
+      <div class="diff"><pre><i>−</i>[850, 175]</pre><pre><i>+</i>[175, 850]</pre></div>
+      <h3>remote winter jacket</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;remote&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 7800,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 730,
+      &quot;volumeCm3&quot;: 7000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1575</pre></div>
+      <div><span class="micro">With mutation</span><pre>2250</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Increase number</strong><span class="location">shipping · L5</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M008 · Line 5</div>
+      <div class="diff"><pre><i>−</i>850</pre><pre><i>+</i>851</pre></div>
+      <h3>remote winter jacket</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;remote&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 7800,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 730,
+      &quot;volumeCm3&quot;: 7000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1575</pre></div>
+      <div><span class="micro">With mutation</span><pre>1576</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Increase number</strong><span class="location">shipping · L5</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M009 · Line 5</div>
+      <div class="diff"><pre><i>−</i>175</pre><pre><i>+</i>176</pre></div>
+      <h3>remote winter jacket</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;remote&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 7800,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 730,
+      &quot;volumeCm3&quot;: 7000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1575</pre></div>
+      <div><span class="micro">With mutation</span><pre>1577</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Increase number</strong><span class="location">shipping · L8</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M010 · Line 8</div>
+      <div class="diff"><pre><i>−</i>0</pre><pre><i>+</i>1</pre></div>
+      <h3>local book</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;local&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 1400,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 420,
+      &quot;volumeCm3&quot;: 1600
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>425</pre></div>
+      <div><span class="micro">With mutation</span><pre>426</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Replace / with *</strong><span class="location">shipping · L10</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M011 · Line 10</div>
+      <div class="diff"><pre><i>−</i>/</pre><pre><i>+</i>*</pre></div>
+      <h3>local book</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;local&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 1400,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 420,
+      &quot;volumeCm3&quot;: 1600
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>425</pre></div>
+      <div><span class="micro">With mutation</span><pre>1700</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Replace / with *</strong><span class="location">shipping · L11</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M013 · Line 11</div>
+      <div class="diff"><pre><i>−</i>/</pre><pre><i>+</i>*</pre></div>
+      <h3>local book</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;local&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 1400,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 420,
+      &quot;volumeCm3&quot;: 1600
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>425</pre></div>
+      <div><span class="micro">With mutation</span><pre>17850340</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Replace + with -</strong><span class="location">shipping · L12</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M015 · Line 12</div>
+      <div class="diff"><pre><i>−</i>+</pre><pre><i>+</i>-</pre></div>
+      <h3>national express tools</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;national&quot;,
+  &quot;service&quot;: &quot;express&quot;,
+  &quot;goodsCents&quot;: 8000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 1300,
+      &quot;volumeCm3&quot;: 3700
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1125</pre></div>
+      <div><span class="micro">With mutation</span><pre>500</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Replace * with /</strong><span class="location">shipping · L12</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M016 · Line 12</div>
+      <div class="diff"><pre><i>−</i>*</pre><pre><i>+</i>/</pre></div>
+      <h3>national express tools</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;national&quot;,
+  &quot;service&quot;: &quot;express&quot;,
+  &quot;goodsCents&quot;: 8000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 1300,
+      &quot;volumeCm3&quot;: 3700
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1125</pre></div>
+      <div><span class="micro">With mutation</span><pre>813.016</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Replace - with +</strong><span class="location">shipping · L12</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M017 · Line 12</div>
+      <div class="diff"><pre><i>−</i>-</pre><pre><i>+</i>+</pre></div>
+      <h3>local book</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;local&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 1400,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 420,
+      &quot;volumeCm3&quot;: 1600
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>425</pre></div>
+      <div><span class="micro">With mutation</span><pre>595</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Increase number</strong><span class="location">shipping · L12</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M018 · Line 12</div>
+      <div class="diff"><pre><i>−</i>1</pre><pre><i>+</i>2</pre></div>
+      <h3>local book</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;local&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 1400,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 420,
+      &quot;volumeCm3&quot;: 1600
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>425</pre></div>
+      <div><span class="micro">With mutation</span><pre>340</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Replace === with !==</strong><span class="location">shipping · L14</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M019 · Line 14</div>
+      <div class="diff"><pre><i>−</i>===</pre><pre><i>+</i>!==</pre></div>
+      <h3>local book</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;local&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 1400,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 420,
+      &quot;volumeCm3&quot;: 1600
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>425</pre></div>
+      <div><span class="micro">With mutation</span><pre>531</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Change string</strong><span class="location">shipping · L14</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M020 · Line 14</div>
+      <div class="diff"><pre><i>−</i>&quot;express&quot;</pre><pre><i>+</i>&quot;&quot;</pre></div>
+      <h3>national express tools</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;national&quot;,
+  &quot;service&quot;: &quot;express&quot;,
+  &quot;goodsCents&quot;: 8000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 1300,
+      &quot;volumeCm3&quot;: 3700
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1125</pre></div>
+      <div><span class="micro">With mutation</span><pre>900</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Replace / with *</strong><span class="location">shipping · L15</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M021 · Line 15</div>
+      <div class="diff"><pre><i>−</i>/</pre><pre><i>+</i>*</pre></div>
+      <h3>national express tools</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;national&quot;,
+  &quot;service&quot;: &quot;express&quot;,
+  &quot;goodsCents&quot;: 8000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 1300,
+      &quot;volumeCm3&quot;: 3700
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1125</pre></div>
+      <div><span class="micro">With mutation</span><pre>4500</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Increase number</strong><span class="location">shipping · L15</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M022 · Line 15</div>
+      <div class="diff"><pre><i>−</i>4</pre><pre><i>+</i>5</pre></div>
+      <h3>national express tools</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;national&quot;,
+  &quot;service&quot;: &quot;express&quot;,
+  &quot;goodsCents&quot;: 8000,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 1300,
+      &quot;volumeCm3&quot;: 3700
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1125</pre></div>
+      <div><span class="micro">With mutation</span><pre>1080</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Replace === with !==</strong><span class="location">shipping · L19</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M026 · Line 19</div>
+      <div class="diff"><pre><i>−</i>===</pre><pre><i>+</i>!==</pre></div>
+      <h3>local book</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;local&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 1400,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 420,
+      &quot;volumeCm3&quot;: 1600
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>425</pre></div>
+      <div><span class="micro">With mutation</span><pre>800</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Change string</strong><span class="location">shipping · L19</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M027 · Line 19</div>
+      <div class="diff"><pre><i>−</i>&quot;remote&quot;</pre><pre><i>+</i>&quot;&quot;</pre></div>
+      <h3>remote winter jacket</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;remote&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 7800,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 730,
+      &quot;volumeCm3&quot;: 7000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1575</pre></div>
+      <div><span class="micro">With mutation</span><pre>1200</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Increase number</strong><span class="location">shipping · L19</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M028 · Line 19</div>
+      <div class="diff"><pre><i>−</i>375</pre><pre><i>+</i>376</pre></div>
+      <h3>remote winter jacket</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;remote&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 7800,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 730,
+      &quot;volumeCm3&quot;: 7000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1575</pre></div>
+      <div><span class="micro">With mutation</span><pre>1576</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Increase number</strong><span class="location">shipping · L19</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M029 · Line 19</div>
+      <div class="diff"><pre><i>−</i>0</pre><pre><i>+</i>1</pre></div>
+      <h3>local book</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;local&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 1400,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 420,
+      &quot;volumeCm3&quot;: 1600
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>425</pre></div>
+      <div><span class="micro">With mutation</span><pre>426</pre></div></div></div></div></details><details class="entry" data-status="baseline" data-target="shipping" data-suite="Discovery">
+    <summary><span class="status baseline">Baseline</span>
+      <strong>Replace + with -</strong><span class="location">shipping · L20</span>
+      <span class="micro">Discovery</span></summary>
+    <div class="body"><div class="micro">Mutation M030 · Line 20</div>
+      <div class="diff"><pre><i>−</i>+</pre><pre><i>+</i>-</pre></div>
+      <h3>remote winter jacket</h3><div class="pair">
+      <div><span class="micro">Test input</span><pre>{
+  &quot;zone&quot;: &quot;remote&quot;,
+  &quot;service&quot;: &quot;standard&quot;,
+  &quot;goodsCents&quot;: 7800,
+  &quot;parcels&quot;: [
+    {
+      &quot;grams&quot;: 730,
+      &quot;volumeCm3&quot;: 7000
+    }
+  ]
+}</pre></div>
+      <div><div><span class="micro">Expected</span><pre>1575</pre></div>
+      <div><span class="micro">With mutation</span><pre>825</pre></div></div></div></div></details></section></main>
+<footer><span><strong>Run</strong> bc327274ddc49eb0</span>
+<span>2026-12-18T17:03:25.572Z → 2026-12-18T17:03:36.259Z</span>
+<span>Elapsed time includes stops.</span></footer>
+<script>
+const byId = id => document.getElementById(id);
+const rows = Array.from(document.querySelectorAll('.entry'));
+const form = document.querySelector('form');
+function filter() {
+  const query = byId('query').value.toLowerCase().trim();
+  let count = 0;
+  for (const row of rows) {
+    const matches = ['target','suite','status'].every(key =>
+      !byId(key).value || byId(key).value === row.dataset[key]);
+    row.hidden = !matches || (query.length > 0 && !row.textContent.toLowerCase().includes(query));
+    if (!row.hidden) count++;
+  }
+  byId('number').textContent = String(count);
+  byId('empty').hidden = count > 0;
+}
+form.addEventListener('input', filter);
+form.addEventListener('submit', event => event.preventDefault());
+form.addEventListener('reset', () => setTimeout(filter, 0));
+for (const link of document.querySelectorAll('[data-show]')) {
+  link.addEventListener('click', () => {
+    form.reset();
+    byId('status').value = link.dataset.show;
+    filter();
+  });
+}
+byId('print').addEventListener('click', () => window.print());
+document.querySelector('a[href="#targets"]')?.addEventListener('click', () => {
+  document.querySelectorAll('.target').forEach(row => { row.open = !!row.querySelector('.test'); });
+});
+document.documentElement.classList.add('js');
+</script></body></html>
