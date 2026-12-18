@@ -27,7 +27,11 @@ export async function consult(
     id: 'tirion',
     supports: ['text'],
     async generate({ agent, messages }) {
-      const prompt = messages.map(messageToText).join('\n\n') + '\n/no_think'
+      const shape = JSON.stringify({ name:'Test', input:example })
+      const assignment = agent.id==='builder'
+        ? 'Use this JSON template: '+shape+' . Change the values. The "input" MUST be a JSON object with the exact fields in the template. No prose. Return only JSON.'
+        : 'Give one edge case using valid field values. Follow the contract strictly.'
+      const prompt = messages.map(messageToText).join('\n\n') + '\n' + assignment + '\n/no_think'
       return { content: await complete(agent.id, prompt) }
     },
   }

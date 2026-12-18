@@ -39,9 +39,9 @@ export function testFile(generated:Check[]){
       '  assert.deepStrictEqual(solve(input), expected)',
       '})','',
     ])
-  ].join('\n')
+  ].join('\n').trimEnd()+'\n'
 }
-function publishTests(path:string, generated:Check[],source:string){
+export function publishTests(path:string, generated:Check[],source:string){
   const code=testFile(generated)
   atomic(join(path,'subject.mjs'),source)
   atomic(join(path,'alibi.test.mjs'),code)
@@ -62,7 +62,7 @@ async function propose(t:Target,options:Options,ledger:Ledger):Promise<Probe[]> 
     for(let i=0;i<options.rounds;i++){
       const key=t.name+'/teams/'+i
       const example=t.candidates[i%t.candidates.length].input
-      const hint=pool.map(x=>x.name).slice(-16).join(', ')
+      const hint=[...pool,...suggestions].map(x=>x.name).slice(-16).join(', ')
       const response=await consult(t.contract+'\nAlready covered: '+hint,example,
         (agent,prompt)=>ledger.once(key+'/'+agent+'/'+hash(prompt).slice(0,12),()=>ask(prompt)))
       const probe=parseProbe(response)
@@ -118,7 +118,11 @@ export function stages(t:Target,options:Options,db:Ledger){
       const blind=holdouts(JSON.parse(t.file('hidden.json')),source,mutate(source))
       const evaluated=await batch('holdout',blind,checks)
       const a=score(trials,base,chosen,checks), b=score(evaluated,base,chosen,checks)
-      const result:Audit={name,digest,probeCount:checks.length-base,baselineCount:base,
+      const rounds=Array.from({length:options.rounds},(_,i)=>name+'/teams/'+i)
+      const accepted=rounds.filter(k=>db.get(k+'/accepted')).length
+      const rejected=rounds.filter(k=>db.get(k+'/rejected')).length
+      const proposals=rounds.flatMap(k=>db.get<Probe>(k+'/accepted')??[])
+      const result:Audit={name,digest,proposals,accepted,rejected,probeCount:checks.length-base,baselineCount:base,
         generated:chosen.map(i=>checks[i]),discovery:a.score,holdout:b.score,findings:a.findings,holdoutFindings:b.findings}
       await db.once(name+'/audit',()=>result)
       json(join(path,'audit.json'),result)

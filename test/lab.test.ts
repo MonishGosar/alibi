@@ -24,7 +24,7 @@ test('one selected input exposes two defects and beats the same-size first probe
   const chosen=select(trials,checks,1,1)
   assert.deepEqual(chosen,[2])
   const report=score(trials,1,chosen,checks)
-  assert.deepEqual(report.score,{total:2,baseline:0,single:1,improved:2,invalid:0})
+  assert.deepEqual(report.score,{random:1.5,total:2,baseline:0,single:1,improved:2,invalid:0})
   assert.deepEqual(report.findings[0].witness,checks[2])
 })
 test('identical holdouts are rejected and invalid mutations do not earn credit',()=>{

@@ -4,5 +4,5 @@
     "strict": true, "noEmit": true, "types": ["node"], "skipLibCheck": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["src/**/*.ts","test/**/*.ts"]
+  "include": ["src/**/*.ts","test/**/*.ts","scripts/**/*.ts"]
 }

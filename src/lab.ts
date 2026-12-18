@@ -1,3 +1,4 @@
+import {randomRate} from './random.js'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual as same } from 'node:util'
@@ -117,12 +118,13 @@ export function select(rows:Trial[], checks:Check[], base:number, budget:number)
 }
 
 export function score(rows:Trial[],base:number, chosen:number[],checks:Check[]):{score:Score;findings:Finding[]} {
-  const score:Score={total:0,baseline:0,single:0,improved:0,invalid:0}
+  const score:Score={random:0,total:0,baseline:0,single:0,improved:0,invalid:0}
   const findings=rows.map((t):Finding=>{
     if(t.invalid){score.invalid++;return {...t.mutant,status:'invalid',actual:t.invalid}}
     score.total++
     const original=t.failed.find(i=>i<base)
     if(original!==undefined)score.baseline++
+    score.random=(score.random??0)+(original!==undefined?1:randomRate(checks.length-base,t.failed.length,chosen.length))
     if(t.failed.some(i=>i<base+chosen.length))score.single++
     const hit=original??chosen.find(i=>t.failed.includes(i))
     if(hit===undefined)return {...t.mutant,status:'survived'}

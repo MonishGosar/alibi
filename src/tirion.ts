@@ -10,7 +10,7 @@ export async function ask(prompt:string,timeout=240):Promise<string> {
   const cwd=mkdtempSync(join(tmpdir(),'alibi-tirion-'))
   try {
     const {stdout}=await promisify(execFile)('tirion',[
-      '--mode','ask','--deny-tool','*','--max-model-requests','1',
+      '--mode','ask','--reasoning-effort','off','--max-output-tokens','512','--deny-tool','*','--max-model-requests','1',
       '--prompt-permission-mode','fail-on-ask','--timeout',String(timeout),'--prompt',prompt,
     ],{cwd, timeout:(timeout+15)*1000, maxBuffer:128*1024,killSignal:'SIGKILL'})
     const answer=stdout.trim()

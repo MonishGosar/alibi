@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { parseArgs } from 'node:util'
 import { join, resolve } from 'node:path'
 import { readFileSync, readdirSync } from 'node:fs'
@@ -23,7 +24,12 @@ async function main(){
   if(new Set(targets.map(t=>t.name)).size!==targets.length)throw Error('Target names must be unique')
   const src=fileURLToPath(new URL('.',import.meta.url))
   const version=readdirSync(src).filter(f=>/\.(ts|mjs)$/.test(f)&&f!=='report.ts').sort().map(f=>hash(readFileSync(join(src,f),'utf8')))
-  const id=hash(JSON.stringify([version,options,targets.map(t=>t.fingerprint)])).slice(0,16)
+  let revision:string|undefined
+  try{
+    const git=(...args:string[])=>execFileSync('git',args,{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim()
+    if(!git('status','--porcelain'))revision=git('rev-parse','HEAD')
+  }catch{ /* A local archive has no Git revision. */ }
+  const id=hash(JSON.stringify([version,revision,options,targets.map(t=>t.fingerprint)])).slice(0,16)
   const dir=resolve(values.out)
   const db=new Ledger(dir)
   try {
@@ -35,7 +41,7 @@ async function main(){
       db.save('start/'+resumed,{pid:process.pid})
       await runWorkflow(dir,id,targets.flatMap(t=>stages(t,options,db)))
       const finished=now()
-      const report:Report={id,started:config.started,finished,elapsedMs:Date.parse(finished)-Date.parse(config.started),
+      const report:Report={id,revision,started:config.started,finished,elapsedMs:Date.parse(finished)-Date.parse(config.started),
         builder:options.builder,resumed,sonar:'not configured',audits:targets.map(t=>db.required<Audit>(t.name+'/audit'))}
       db.save('complete',report)
     }

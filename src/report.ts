@@ -1,3 +1,4 @@
+import { detectionRate } from "./metrics.js"
 import type { Report } from './types.js'
 
 type Audit = Report['audits'][number]
@@ -24,9 +25,9 @@ function duration(ms: number): string {
     .map((n, i) => (n || i === 2) ? n + ['h', 'm', 's'][i] : '').filter(Boolean).join(' ')
 }
 function combine(audits: Audit[], key: 'discovery' | 'holdout'): Score {
-  const result: Score = { total: 0, baseline: 0, single: 0, improved: 0, invalid: 0 }
+  const result: Score = { random: 0, total: 0, baseline: 0, single: 0, improved: 0, invalid: 0 }
   for (const audit of audits) {
-    for (const field of Object.keys(result) as (keyof Score)[]) result[field] += Number(audit[key][field])
+    for (const field of Object.keys(result) as (keyof Score)[]) result[field] = (result[field] ?? 0) + Number(audit[key][field] ?? 0)
   }
   return result
 }
@@ -36,9 +37,9 @@ function chart(score: Score): string {
     const percent = score.total ? 100 * n / score.total : 0
     return `<div class="bar"><span>${label}</span>
       <div class="track"><div style="width:${percent}%"></div></div>
-      <strong>${escape(n)}</strong><span class="pct">${score.total ? Math.round(percent) + '%' : '—'}</span></div>`
+      <strong>${escape(Number.isInteger(n)?n:n.toFixed(1))}</strong><span class="pct">${detectionRate(n,score.total)}</span></div>`
   }
-  return `<div class="chart">${bar('Baseline', score.baseline)}${bar('First N', score.single)}${bar('ALIBI', score.improved)}</div>`
+  return `<div class="chart">${bar('Baseline', score.baseline)}${bar('First N', score.single)}${score.random === undefined ? '' : bar('Random',score.random)}${bar('ALIBI', score.improved)}</div>`
 }
 
 function dataBlock(label: string, value: unknown): string {
@@ -59,6 +60,7 @@ function target(audit: Audit): string {
     <div class="body"><p>${escape(count(audit.baselineCount, 'baseline test'))} · ${escape(count(audit.probeCount, 'probe'))} · ${escape(count(audit.discovery.invalid + audit.holdout.invalid, 'invalid mutation'))}</p>
     <div class="pair"><div><div class="micro">Discovery</div>${chart(audit.discovery)}</div>
     <div><div class="micro">Holdout</div>${chart(audit.holdout)}</div></div>
+    ${audit.proposals?.map(p=>dataBlock(p.name+' · proposed input',p.input)).join('')??''}
     <h3>Selected tests</h3>${tests || 'No new tests selected.'}
     <p class="note">Digest <code>${escape(audit.digest)}</code></p></div></details>`
 }
@@ -291,6 +293,7 @@ export function render(report: Report): string {
 <main>
 <div class="run"><span>Elapsed · ${escape(duration(report.elapsedMs))}</span>
 <span>Resumes · ${escape(report.resumed)}</span><span>Builder · ${escape(report.builder)}</span>
+${report.builder==='tirion'?'<span>Model probes · '+audits.reduce((n,a)=>n+(a.accepted??0),0)+' accepted, '+audits.reduce((n,a)=>n+(a.rejected??0),0)+' rejected</span>':''}
 <span class="${sonar === 'failed' ? 'alert' : ''}">SonarQube · ${escape(sonar)}</span></div>
 <div class="hero">
 <div><div class="total">${score.improved} <i>/</i> <span>${score.total}</span></div>
@@ -299,7 +302,7 @@ export function render(report: Report): string {
 <div><div class="micro">${holdout.total ? 'Holdout' : 'Discovery'} · Detection by test suite</div>
 ${chart(score)}
 <p class="note">${holdout.total ? 'Holdout mutations were set aside during test selection.' : 'No valid holdout results. Discovery mutations informed test selection.'}
-First N adds the first probes to the baseline, matching ALIBI’s test count for each target.</p></div></div>
+First N adds the first probes to the baseline, matching ALIBI’s test count for each target. Random shows the expected catches from a uniform sample of that size.</p></div></div>
 ${review(survived, discovery.invalid + holdout.invalid, tests)}
 <section id="targets"><h2>Test suites</h2>
 ${audits.map(target).join('') || '<p>No targets were evaluated.</p>'}</section>
