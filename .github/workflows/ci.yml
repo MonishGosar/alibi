@@ -17,6 +17,8 @@ jobs:
       - run: npm test
       - run: npm run demo
       - run: npm run replay
+      - run: npm run followup
+      - run: npm run verify-followup
       - run: node --test runs/demo/*/alibi.test.mjs
       - uses: actions/upload-artifact@v4
         with:

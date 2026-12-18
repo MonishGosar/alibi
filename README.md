@@ -1,0 +1,64 @@
+# ALIBI
+
+**What could you break and still ship?** ALIBI changes one expression at a time in isolated copies of a JavaScript function. It looks for changes the current tests miss, selects stronger checks and produces a test-only Git patch. The original module stays untouched.
+
+## Run locally
+
+Use Linux, Git and Node.js 24.x. From the source directory run
+
+```sh
+npm ci
+npm run check
+npm test
+npm run demo
+npm run replay
+npm run followup
+npm run verify-followup
+```
+
+Open `runs/demo/report.html` offline. Expand a project to inspect selected tests. Filter the evidence by **Holdout** and **Survived** to find gaps. The separate `followup/changes.json` lists tests that repair those gaps after scoring. Patches in `followup/<project>/` replace the first proposal. Apply just one patch per project from the folder containing its original `subject.mjs` using `git apply --check /absolute/path/to/tests.patch`, then `git apply /absolute/path/to/tests.patch`. Review and run `node --test alibi.test.mjs`.
+
+### Live Omega team with Tirion
+
+Set up Tirion on PATH with a model you control. Run `tirion auth status` first. A local Ollama model can keep synthetic examples on the machine. The CLI runs the two Omega agents in sequence. A planner proposes a scenario. A builder converts that proposal into a test input. Both use Tirion with tools denied. The verifier checks each input and rejects malformed, duplicate or out-of-contract data. The report distinguishes accepted suggestions from selected tests. A model suggestion can be accepted without making the final patch.
+
+```sh
+npm run audit -- --out runs/live --builder tirion --rounds 1 --budget 6 examples/bookings examples/settlements examples/shipping
+npm run replay -- runs/live
+npm run followup -- runs/live
+npm run verify-followup -- runs/live
+```
+
+The default demo is a deterministic, zero-model control using Omega tool steps. Live mode requests up to two one-turn completions per round per target. A hosted model may charge for both input and output. Check the provider, model and budget before increasing rounds. All examples are synthetic. Never send employer material, secrets or real customer data.
+
+### Recovery
+
+Run `npm run drill` for a real process kill after the fifth discovery experiment. The driver starts a separate process and verifies unique completion IDs across the interruption. Pass a fresh directory with `npm run drill -- runs/drill-2` to repeat. For manual recovery, stop the CLI mid-run and repeat the exact command with unchanged source and settings. An Omega journal preserves completed stages. SQLite stores each completed experiment and agent reply. An interrupted, uncommitted call can run again. The elapsed wall time includes pauses.
+
+### What a score means
+
+- **Baseline** counts injected changes detected by the supplied assertions. A change is caught if an assertion fails or a valid input causes an exception. Invalid modules are excluded. Some surviving edits can be behaviourally equivalent.
+- **First N** adds the first N valid probes in source order. **Random** computes the exact expected number caught by drawing N distinct probes uniformly from the same pool. Neither comparison is a standalone AI coding agent.
+- **ALIBI** greedily covers discovery mutations, then prioritizes different relationships between input fields and outcomes. The test budget applies per project. The separate reference implementation supplies answers. If it disagrees with the original, the audit stops for human investigation.
+- **Holdout** edits are evaluated after the selected test list is frozen. Exact source duplicates are rejected. These are public, deliberately seeded faults for evaluating test strength. They do not count as discovered production bugs. The fixtures are small and easy for hand-written probes. Avoid extrapolating to arbitrary repositories.
+- **Replay** applies each patch in an empty folder and executes its real assertions against pristine and modified copies. **Follow-up** uses the revealed results to add witnesses for missed edits. Report follow-up separately from the original score.
+
+## Targets and outputs
+
+Each target folder supplies an import-free synchronous `subject.mjs` exporting `solve(input)`, `oracle.mjs` exporting `expected(input)`, `validate.mjs` exporting `valid(input)`, a short `contract.md`, and three JSON arrays. Follow the examples for the format.
+
+| File | Fields per row |
+| --- | --- |
+| baseline.json | name, input, expected |
+| cases.json | name, input |
+| hidden.json | name, from, to. Each literal replacement must match once. Use an empty array if there are no held-out faults. |
+
+Only run trusted, small, synchronous JSON functions. Each candidate runs in a time-limited Node process with a restricted filesystem and fresh VM contexts. This is not a sandbox for hostile repositories. Paths, reports and logs should be private until reviewed. The live agent receives the contract and a sample input, plus covered case names. Never run generated code supplied directly by a model.
+
+The run folder holds the offline HTML, JSON scores, timestamped events, raw SQLite checkpoints, Omega snapshots and test patches. Keep raw state local. Use a new folder after changing inputs or the engine. Run `npm run audit -- --help` for options.
+
+## Quality gate and submission status
+
+CI installs locked dependencies, runs tests and publishes evidence. To enable SonarQube Cloud, import the public repo from GitHub, select the event gate unchanged, and analyze main. On the same clean Git commit, run a fresh audit and set `SONAR_PROJECT_KEY` and `SONAR_TOKEN` securely. Run `npm run gate -- runs/demo` to query the EU SonarQube Cloud API and verify the exact main revision. A missing or stale result blocks confirmation. This read-only check never changes the gate or merges a PR.
+
+This build was developed with Codex and parallel Codex agents. Tirion with local Qwen3 contributed the reporting metrics and ran through Omega for test proposals. Codex led implementation. Night Shift requires Tirion as the primary coding tool. This prototype has no claim of that status, no live passing gate and no six-hour evidence. A qualifying submission would need genuine Tirion-led development and those additional artifacts. This is a local engineering prototype, not a submitted entry.

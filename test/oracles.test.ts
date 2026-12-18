@@ -9,7 +9,7 @@ async function example(name: string) {
   return { expected, valid, dir }
 }
 
-for (const name of ['bookings', 'settlements']) {
+for (const name of ['bookings', 'settlements', 'shipping']) {
   test(`${name} accepts all supplied probes and agrees with the baseline answers`, async () => {
     const { valid, expected, dir } = await example(name)
     for (const file of ['baseline.json', 'cases.json']) {

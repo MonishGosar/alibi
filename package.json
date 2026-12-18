@@ -10,7 +10,8 @@
     "replay": "node --import tsx scripts/replay.ts",
     "gate": "node --import tsx scripts/gate.ts",
     "followup": "node --import tsx scripts/followup.ts",
-    "verify-followup": "ALIBI_FOLLOWUP=yes node --import tsx scripts/replay.ts"
+    "verify-followup": "ALIBI_FOLLOWUP=yes node --import tsx scripts/replay.ts",
+    "drill": "node scripts/drill.mjs"
   },
   "license": "MIT",
   "type": "module",

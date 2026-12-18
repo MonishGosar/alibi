@@ -1,0 +1,27 @@
+# ALIBI | Execution plan
+
+**Goal** — Find a change that passes the current tests and deliver a regression test that fails on that change while keeping the original code green.
+
+| Step | Evidence | State |
+| --- | --- | --- |
+| Establish a small reproducible benchmark | Three synthetic JS modules, nine baseline checks, independent validators and reference functions | Complete |
+| Challenge the tests | Generate syntax-tree mutations, freeze six tests per target and compare with a same-size control | Complete |
+| Verify outcomes | Apply test-only patches in clean folders and execute against originals and held-back faults | Complete |
+| Exercise recovery | Send a real SIGKILL mid-job and check unique completion IDs after restart | Complete |
+| Improve selection | Beat the first-six control on new, independently prepared targets at equal budget | Open |
+| Validate competition requirements | Genuine Tirion-led development, public GitHub repo, passing main gate, six unattended hours and a real demo of at most three minutes | Open |
+
+## Decision from the pilot
+
+The local selector caught **11/14** held-back edits, ahead of random sampling at **9.1 expected**, behind the ordered **13/14** control. Keep the lightweight control in every run. The separate follow-up patch caught all 14 known faults with three additional tests. The follow-up score cannot measure generalization.
+
+## Next experiment
+
+Freeze new applications and evaluation edits before making another selection change. Compare ALIBI against existing tests, equal-count hand-selected probes, an actual one-pass coding agent and uniform sampling. Record actual model requests, elapsed time, test counts and rejected suggestions. Keep the simplest method that wins consistently. Increase autonomous workloads only with real independent work queued.
+
+## Short demo
+
+1. Show an invoice settlement where posting by row position rather than by invoice ID produces the wrong balance for each person. The sum still reconciles.
+2. Inspect the failing witness in the report. Show the test-only diff and replay it against both versions.
+3. Interrupt the Omega run and restart. Compare the experiment IDs before and after the interruption.
+4. Show one miss, the corresponding repair and the unchanged original score. Include actual overnight evidence and live gate only when available.
