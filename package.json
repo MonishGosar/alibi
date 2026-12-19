@@ -8,7 +8,7 @@
     "audit": "node --import tsx src/cli.ts",
     "demo": "node --import tsx src/cli.ts --out runs/demo examples/settlements examples/bookings examples/shipping",
     "replay": "node --import tsx scripts/replay.ts",
-    "gate": "node --import tsx scripts/gate.ts",
+    "gate": "node --use-env-proxy --import tsx scripts/gate.ts",
     "followup": "node --import tsx scripts/followup.ts",
     "verify-followup": "ALIBI_FOLLOWUP=yes node --import tsx scripts/replay.ts",
     "drill": "node scripts/drill.mjs",

@@ -80,7 +80,7 @@ The run folder holds the offline HTML, JSON scores, timestamped events, raw SQLi
 
 ## Quality gate and submission status
 
-[SonarQube Cloud](https://sonarcloud.io/dashboard?id=MonishGosar_alibi&branch=main) analyzes main. [GitHub Actions](https://github.com/MonishGosar/alibi/actions/workflows/ci.yml) tests the project separately. To record Sonar's result, use an authenticated GitHub CLI and a clean checkout at the current main commit.
+[SonarQube Cloud](https://sonarcloud.io/dashboard?id=MonishGosar_alibi&branch=main) analyzes main. [GitHub Actions](https://github.com/MonishGosar/alibi/actions/workflows/ci.yml) tests the project separately. To record Sonar's result, use a clean checkout at the current main commit. The GitHub check is public and requires no credentials.
 
 ```sh
 npm run demo
