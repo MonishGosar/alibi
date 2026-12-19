@@ -1,0 +1,28 @@
+[
+  {
+    "target": "rail-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Prior fares ignored",
+        "assertionFailed": true
+      },
+      {
+        "id": "H002",
+        "name": "Round total instead",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "Excessive student discount",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "Over cap refund",
+        "assertionFailed": true
+      }
+    ]
+  }
+]

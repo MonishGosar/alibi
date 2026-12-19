@@ -1,0 +1,28 @@
+[
+  {
+    "target": "rop-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Forget inbound",
+        "assertionFailed": true
+      },
+      {
+        "id": "H002",
+        "name": "Drop reserve",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "Buy one unit short per pack",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "Nearest pack",
+        "assertionFailed": true
+      }
+    ]
+  }
+]

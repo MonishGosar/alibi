@@ -1,0 +1,28 @@
+[
+  {
+    "target": "quota-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Pending ignored",
+        "assertionFailed": true
+      },
+      {
+        "id": "H002",
+        "name": "No priority",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "Overadmit empty batch",
+        "assertionFailed": false
+      },
+      {
+        "id": "H004",
+        "name": "Use twice the reserve",
+        "assertionFailed": false
+      }
+    ]
+  }
+]

@@ -10,7 +10,8 @@
 | Exercise recovery | Send a real SIGKILL mid-job and check unique completion IDs after restart | Complete |
 | Improve selection | Reproduce 14/14 before follow-up on the three public projects with the original budget | Complete |
 | Measure generalization | Compare with equal-budget controls on independently prepared targets | Open |
-| Validate competition requirements | Genuine Tirion-led development, public GitHub repo, passing main gate, six unattended hours and a real demo of at most three minutes | Open |
+| Record the unattended run | [6h 03m 35s of work and separate restart proof](evidence/night-shift/README.md) | Complete |
+| Confirm eligibility and submit | [Tooling disclosure, form and remaining steps](docs/NIGHT-SHIFT.md) | Open |
 
 ## Decision from the pilot
 
@@ -22,13 +23,14 @@ The live run used six Tirion completions through two Omega agents per target, lo
 
 The [revised selector](evidence/selector/) caught **14/14** on the original tasks, with six generated tests per target and no repair pass needed. The separate retry fixture scored **4/5**. Its missed zero-limit case is a concrete example of a gap that remains. [See the experiment record](research/NOTES.md).
 
+## Overnight evaluation
+
+The first 20 fresh synthetic policies yielded 69/80 with Tirion and Omega and 66/80 without model proposals. Four follow-up tests raised detection to 74/80. The [morning report](evidence/night-shift/README.md) lists the six remaining gaps. All scores exclude repeated input pools.
+
 ## Next experiment
 
 Freeze new applications and evaluation edits before making another selection change. Compare ALIBI against existing tests, equal-count hand-selected probes, an actual one-pass coding agent and uniform sampling. Record actual model requests, elapsed time, test counts and rejected suggestions. Keep the simplest method that wins consistently. Increase autonomous workloads only with real independent work queued.
 
 ## Short demo
 
-1. Show an invoice settlement where posting by row position rather than by invoice ID produces the wrong balance for each person. The sum still reconciles.
-2. Inspect the failing witness in the report. Show the test-only diff and replay it against both versions.
-3. Interrupt the Omega run and restart. Compare the experiment IDs before and after the interruption.
-4. Show the pilot’s three misses and contrast its repairs with the revised 14/14 result before follow-up. Include actual overnight evidence and live gate only when available.
+The [88-second demo](https://raw.githubusercontent.com/MonishGosar/alibi/main/evidence/night-shift/demo.mp4) follows a day-60 refund through test selection and replay. It includes Tirion coding, a live Omega handoff, the recovery drill and the morning handover.

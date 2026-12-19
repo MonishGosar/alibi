@@ -1,0 +1,28 @@
+[
+  {
+    "target": "meter-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Discard last sample",
+        "assertionFailed": true
+      },
+      {
+        "id": "H002",
+        "name": "Round up",
+        "assertionFailed": false
+      },
+      {
+        "id": "H003",
+        "name": "No free capacity",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "Use reduced discount",
+        "assertionFailed": false
+      }
+    ]
+  }
+]

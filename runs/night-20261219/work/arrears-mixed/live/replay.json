@@ -1,0 +1,28 @@
+[
+  {
+    "target": "arrears-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Waiver ignored",
+        "assertionFailed": true
+      },
+      {
+        "id": "H002",
+        "name": "No interest reserve",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "Overpayment posted as principal",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "Two cents retained on waiver",
+        "assertionFailed": true
+      }
+    ]
+  }
+]

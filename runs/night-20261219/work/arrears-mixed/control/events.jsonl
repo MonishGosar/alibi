@@ -1,0 +1,17 @@
+{"seq":1,"at":"2026-12-19T11:37:31.877Z","key":"configuration"}
+{"seq":2,"at":"2026-12-19T11:37:31.878Z","key":"start/0"}
+{"seq":3,"at":"2026-12-19T11:37:31.947Z","key":"arrears-mixed/probes"}
+{"seq":4,"at":"2026-12-19T11:37:32.290Z","key":"arrears-mixed/reference"}
+{"seq":5,"at":"2026-12-19T11:37:32.418Z","key":"arrears-mixed/discovery/M001"}
+{"seq":6,"at":"2026-12-19T11:37:32.519Z","key":"arrears-mixed/discovery/M002"}
+{"seq":7,"at":"2026-12-19T11:37:32.612Z","key":"arrears-mixed/discovery/M003"}
+{"seq":8,"at":"2026-12-19T11:37:32.715Z","key":"arrears-mixed/discovery/M004"}
+{"seq":9,"at":"2026-12-19T11:37:32.799Z","key":"arrears-mixed/discovery/M005"}
+{"seq":10,"at":"2026-12-19T11:37:33.202Z","key":"arrears-mixed/edges"}
+{"seq":11,"at":"2026-12-19T11:37:33.206Z","key":"arrears-mixed/freeze"}
+{"seq":12,"at":"2026-12-19T11:37:33.311Z","key":"arrears-mixed/holdout/H001"}
+{"seq":13,"at":"2026-12-19T11:37:33.402Z","key":"arrears-mixed/holdout/H002"}
+{"seq":14,"at":"2026-12-19T11:37:33.485Z","key":"arrears-mixed/holdout/H003"}
+{"seq":15,"at":"2026-12-19T11:37:33.568Z","key":"arrears-mixed/holdout/H004"}
+{"seq":16,"at":"2026-12-19T11:37:33.570Z","key":"arrears-mixed/audit"}
+{"seq":17,"at":"2026-12-19T11:37:33.581Z","key":"complete"}

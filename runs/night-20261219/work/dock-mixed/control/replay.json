@@ -1,0 +1,28 @@
+[
+  {
+    "target": "dock-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "All bays counted",
+        "assertionFailed": true
+      },
+      {
+        "id": "H002",
+        "name": "Overflow when shut",
+        "assertionFailed": false
+      },
+      {
+        "id": "H003",
+        "name": "Discard first truck",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "Reduced capacity",
+        "assertionFailed": true
+      }
+    ]
+  }
+]

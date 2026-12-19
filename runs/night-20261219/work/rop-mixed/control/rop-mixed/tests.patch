@@ -1,0 +1,44 @@
+diff --git a/alibi.test.mjs b/alibi.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/alibi.test.mjs
+@@ -0,0 +1,39 @@
++import { test } from 'node:test'
++import assert from 'node:assert/strict'
++import { solve } from './subject.mjs'
++
++test("mixed sample 17", () => {
++  const input = JSON.parse("{\"stock\":112,\"orders\":159,\"inbound\":32,\"reserve\":49,\"pack\":1}")
++  const expected = JSON.parse("64")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 7", () => {
++  const input = JSON.parse("{\"stock\":1,\"orders\":84,\"inbound\":1,\"reserve\":0,\"pack\":8}")
++  const expected = JSON.parse("90")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 16", () => {
++  const input = JSON.parse("{\"stock\":0,\"orders\":0,\"inbound\":1,\"reserve\":3,\"pack\":15}")
++  const expected = JSON.parse("16")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 4", () => {
++  const input = JSON.parse("{\"stock\":37,\"orders\":100,\"inbound\":1,\"reserve\":20,\"pack\":3}")
++  const expected = JSON.parse("84")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 8", () => {
++  const input = JSON.parse("{\"stock\":60,\"orders\":147,\"inbound\":75,\"reserve\":5,\"pack\":1}")
++  const expected = JSON.parse("18")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 26", () => {
++  const input = JSON.parse("{\"stock\":35,\"orders\":80,\"inbound\":33,\"reserve\":1,\"pack\":16}")
++  const expected = JSON.parse("17")
++  assert.deepStrictEqual(solve(input), expected)
++})

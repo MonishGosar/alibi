@@ -1,0 +1,13 @@
+{
+  "cmd": "npm run drill -- runs/recovery-7443acb5b5",
+  "begin": "2026-12-19T17:26:50.738Z",
+  "finished": "2026-12-19T17:27:11.325Z",
+  "out": "runs/recovery-7443acb5b5",
+  "runId": "87d523855586b756",
+  "revision": "5b5df5844734d50bb526f61493558a62723d94da",
+  "kill": "124222",
+  "confirmed": true,
+  "good": true,
+  "done": 0,
+  "unique": 16
+}

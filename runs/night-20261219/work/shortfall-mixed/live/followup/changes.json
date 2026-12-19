@@ -1,0 +1,16 @@
+[
+  {
+    "target": "shortfall-mixed",
+    "before": 6,
+    "after": 7,
+    "extra": [
+      {
+        "test": "mixed sample 13 · omit received",
+        "solves": [
+          "H001"
+        ]
+      }
+    ],
+    "unresolved": []
+  }
+]

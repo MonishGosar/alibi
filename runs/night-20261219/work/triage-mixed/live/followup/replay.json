@@ -1,0 +1,28 @@
+[
+  {
+    "target": "triage-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "No ceiling",
+        "assertionFailed": true
+      },
+      {
+        "id": "H002",
+        "name": "No manual handling",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "Open count unlimited",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "Round age",
+        "assertionFailed": true
+      }
+    ]
+  }
+]

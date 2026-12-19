@@ -1,0 +1,44 @@
+diff --git a/alibi.test.mjs b/alibi.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/alibi.test.mjs
+@@ -0,0 +1,39 @@
++import { test } from 'node:test'
++import assert from 'node:assert/strict'
++import { solve } from './subject.mjs'
++
++test("mixed sample 3", () => {
++  const input = JSON.parse("{\"cash\":799,\"fees\":92,\"interest\":97,\"principal\":700,\"waive\":false}")
++  const expected = JSON.parse("610")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 25", () => {
++  const input = JSON.parse("{\"cash\":143,\"fees\":1,\"interest\":1,\"principal\":243,\"waive\":true}")
++  const expected = JSON.parse("142")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 5", () => {
++  const input = JSON.parse("{\"cash\":266,\"fees\":167,\"interest\":62,\"principal\":150,\"waive\":true}")
++  const expected = JSON.parse("150")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 12", () => {
++  const input = JSON.parse("{\"cash\":0,\"fees\":151,\"interest\":133,\"principal\":143,\"waive\":false}")
++  const expected = JSON.parse("0")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 13", () => {
++  const input = JSON.parse("{\"cash\":396,\"fees\":133,\"interest\":342,\"principal\":342,\"waive\":false}")
++  const expected = JSON.parse("0")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 26", () => {
++  const input = JSON.parse("{\"cash\":799,\"fees\":54,\"interest\":0,\"principal\":1,\"waive\":false}")
++  const expected = JSON.parse("1")
++  assert.deepStrictEqual(solve(input), expected)
++})

@@ -1,0 +1,18 @@
+[
+  {
+    "target": "queue-age-mixed",
+    "before": 6,
+    "after": 7,
+    "extra": [
+      {
+        "test": "mixed sample 14 · replay waits",
+        "solves": [
+          "H004"
+        ]
+      }
+    ],
+    "unresolved": [
+      "H003"
+    ]
+  }
+]

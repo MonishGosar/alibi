@@ -1,0 +1,28 @@
+[
+  {
+    "target": "breaks-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Deduct break twice",
+        "assertionFailed": true
+      },
+      {
+        "id": "H002",
+        "name": "Miss first five overtime minutes",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "Day premium lost",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "Flat night pay",
+        "assertionFailed": true
+      }
+    ]
+  }
+]

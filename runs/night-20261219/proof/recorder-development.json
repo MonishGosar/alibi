@@ -1,0 +1,26 @@
+[
+  {
+    "session": "sess_045e480548fb5fb3",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "provider": "ollama",
+    "started": "2026-12-19T11:16:06.466Z",
+    "finished": "2026-12-19T11:19:37.707Z",
+    "status": "completed",
+    "inputTokens": 4469,
+    "outputTokens": 834,
+    "label": "trace",
+    "digest": "4143f58c6e3d644f999153e079ef0d33be5d0c8f8f9f34e4ac9d73aed882d8e4"
+  },
+  {
+    "session": "sess_53278a0a959e027a",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "provider": "ollama",
+    "started": "2026-12-19T11:19:38.012Z",
+    "finished": "2026-12-19T11:21:16.296Z",
+    "status": "completed",
+    "inputTokens": 4540,
+    "outputTokens": 608,
+    "label": "compare",
+    "digest": "e493113a5034d7407d34fde28f6836634994298f2e02a15df9b025965e4eb94a"
+  }
+]

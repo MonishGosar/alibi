@@ -1,0 +1,44 @@
+diff --git a/alibi.test.mjs b/alibi.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/alibi.test.mjs
+@@ -0,0 +1,39 @@
++import { test } from 'node:test'
++import assert from 'node:assert/strict'
++import { solve } from './subject.mjs'
++
++test("Tirion · Test · omit trucks", () => {
++  const input = JSON.parse("{\"trucks\":[5,3,2,1],\"bays\":3,\"closed\":2,\"priority\":true}")
++  const expected = JSON.parse("3")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("extremes sample 4 · omit trucks", () => {
++  const input = JSON.parse("{\"trucks\":[1,20,19,0],\"bays\":0,\"closed\":6,\"priority\":true}")
++  const expected = JSON.parse("40")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("extremes sample 18 · replay trucks", () => {
++  const input = JSON.parse("{\"trucks\":[10,10],\"bays\":11,\"closed\":6,\"priority\":false}")
++  const expected = JSON.parse("0")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("Tirion · Test · omit trucks", () => {
++  const input = JSON.parse("{\"trucks\":[],\"bays\":0,\"closed\":0,\"priority\":false}")
++  const expected = JSON.parse("0")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("extremes sample 7 · omit trucks", () => {
++  const input = JSON.parse("{\"trucks\":[11,1,0,8],\"bays\":2,\"closed\":1,\"priority\":false}")
++  const expected = JSON.parse("16")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("extremes sample 23 · omit trucks", () => {
++  const input = JSON.parse("{\"trucks\":[19,10,1,19],\"bays\":0,\"closed\":0,\"priority\":false}")
++  const expected = JSON.parse("49")
++  assert.deepStrictEqual(solve(input), expected)
++})

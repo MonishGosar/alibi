@@ -1,0 +1,44 @@
+diff --git a/alibi.test.mjs b/alibi.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/alibi.test.mjs
+@@ -0,0 +1,39 @@
++import { test } from 'node:test'
++import assert from 'node:assert/strict'
++import { solve } from './subject.mjs'
++
++test("mixed sample 22", () => {
++  const input = JSON.parse("{\"planned\":496,\"worked\":230,\"carried\":120,\"approved\":false}")
++  const expected = JSON.parse("0")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 23", () => {
++  const input = JSON.parse("{\"planned\":1,\"worked\":0,\"carried\":240,\"approved\":true}")
++  const expected = JSON.parse("239")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 25", () => {
++  const input = JSON.parse("{\"planned\":1,\"worked\":252,\"carried\":0,\"approved\":true}")
++  const expected = JSON.parse("240")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 11", () => {
++  const input = JSON.parse("{\"planned\":224,\"worked\":350,\"carried\":240,\"approved\":false}")
++  const expected = JSON.parse("240")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 20", () => {
++  const input = JSON.parse("{\"planned\":1,\"worked\":99,\"carried\":137,\"approved\":true}")
++  const expected = JSON.parse("235")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 17", () => {
++  const input = JSON.parse("{\"planned\":45,\"worked\":1,\"carried\":240,\"approved\":false}")
++  const expected = JSON.parse("196")
++  assert.deepStrictEqual(solve(input), expected)
++})

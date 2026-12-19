@@ -1,0 +1,146 @@
+[
+  {
+    "target": "arrears-mixed",
+    "sha256": "a7c73f67492d13d74572ad042f4fdccd6554bec8293ce614e6ddafd4147dbaa7",
+    "seq": 82,
+    "text": "✔ mixed sample 3 (0.681524ms)\n✔ mixed sample 25 (0.088603ms)\n✔ Tirion · Test (0.093991ms)\n✔ mixed sample 5 (0.118087ms)\n✔ mixed sample 12 (0.077196ms)\n✔ mixed sample 13 (0.063535ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 49.12146\n"
+  },
+  {
+    "target": "dock-mixed",
+    "sha256": "c2afdbbecd4289ce1d559343273c2cde3f2f7d169528604f00b1139da5accf1a",
+    "seq": 201,
+    "text": "✔ mixed sample 18 · replay trucks (0.871945ms)\n✔ mixed sample 25 · omit trucks (0.101913ms)\n✔ mixed sample 3 · replay trucks (0.087001ms)\n✔ mixed sample 13 · omit trucks (0.115643ms)\n✔ mixed sample 24 · omit trucks (0.069514ms)\n✔ mixed sample 12 · omit trucks (0.085377ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 48.358972\n"
+  },
+  {
+    "target": "breaks-mixed",
+    "sha256": "ab9b79db5408c01fc3e673a81b13be698b6b9f2b03921e75e7e811697bc6d043",
+    "seq": 327,
+    "text": "✔ mixed sample 9 (0.601942ms)\n✔ mixed sample 11 (0.129875ms)\n✔ mixed sample 26 (0.080841ms)\n✔ mixed sample 5 (0.11383ms)\n✔ mixed sample 6 (0.068893ms)\n✔ mixed sample 19 (0.112568ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 49.436953\n"
+  },
+  {
+    "target": "storage-mixed",
+    "sha256": "8e96bc707830423e32b257f38489e8d06c5d8ec383442b207d7600cb77af8db1",
+    "seq": 449,
+    "text": "✔ mixed sample 4 (0.791698ms)\n✔ mixed sample 8 (0.116359ms)\n✔ mixed sample 18 (0.089488ms)\n✔ mixed sample 14 (0.124512ms)\n✔ mixed sample 16 (0.0715ms)\n✔ mixed sample 17 (0.058239ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 50.907097\n"
+  },
+  {
+    "target": "chargeback-mixed",
+    "sha256": "2ba1b1bc0944a4cb71a3e71c373c6fe9adbead4dc2573d39f3f2e3d9a6415882",
+    "seq": 566,
+    "text": "✔ Tirion · Test (8.804362ms)\n✔ mixed sample 16 (1.487497ms)\n✔ mixed sample 19 (1.116142ms)\n✔ Tirion · Test (1.159747ms)\n✔ mixed sample 5 (0.784515ms)\n✔ Tirion · Test (0.80118ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 108.031103\n"
+  },
+  {
+    "target": "meter-mixed",
+    "sha256": "f2482ef53c1b5ee6ed2a57f35b2e3a31dd7ac6ddb10ff9bdacc6ca94869c42f3",
+    "seq": 681,
+    "text": "✔ mixed sample 6 (0.61648ms)\n✔ mixed sample 20 (0.084815ms)\n✔ mixed sample 8 · omit samples (0.072675ms)\n✔ mixed sample 11 · omit samples (0.218217ms)\n✔ mixed sample 7 · omit samples (0.080028ms)\n✔ mixed sample 26 (0.059114ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 43.397578\n"
+  },
+  {
+    "target": "rop-mixed",
+    "sha256": "47e0dd5a9cea8733c36867e5052272170a54911d45a0c744afc422b8d651cf53",
+    "seq": 799,
+    "text": "✔ mixed sample 17 (0.621902ms)\n✔ mixed sample 7 (0.090936ms)\n✔ Tirion · Test (0.07395ms)\n✔ mixed sample 14 (0.120531ms)\n✔ mixed sample 4 (0.064196ms)\n✔ mixed sample 8 (0.054292ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 47.744388\n"
+  },
+  {
+    "target": "proration-mixed",
+    "sha256": "80cfc4ad728449878970267d0097f8a74552f7e2fd532a3ace990a92a8db7dc6",
+    "seq": 916,
+    "text": "✔ Tirion · Test (0.747968ms)\n✔ mixed sample 15 (0.102339ms)\n✔ mixed sample 6 (0.080777ms)\n✔ mixed sample 25 (0.119794ms)\n✔ mixed sample 26 (0.073327ms)\n✔ mixed sample 12 (0.06168ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 55.634357\n"
+  },
+  {
+    "target": "triage-mixed",
+    "sha256": "c4e2f8d7bf4c1fbd5f5835784ff9a3830711c3a2a3cea33d7d061052e7260fc9",
+    "seq": 1035,
+    "text": "✔ mixed sample 8 (0.618727ms)\n✔ mixed sample 18 (0.112399ms)\n✔ mixed sample 6 (0.075223ms)\n✔ mixed sample 25 (0.105148ms)\n✔ mixed sample 15 (0.067311ms)\n✔ Tirion · Test (0.084136ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 49.97606\n"
+  },
+  {
+    "target": "rail-mixed",
+    "sha256": "7cc9f3bda9b6b7578f5c2722826c03e47bb872347cfe843b4ecf5788911d2f1c",
+    "seq": 1157,
+    "text": "✔ mixed sample 15 (0.731955ms)\n✔ mixed sample 20 (0.111497ms)\n✔ mixed sample 11 (0.078417ms)\n✔ mixed sample 4 (0.147932ms)\n✔ Tirion · Test (0.076755ms)\n✔ mixed sample 9 (0.066079ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 82.663835\n"
+  },
+  {
+    "target": "expiry-mixed",
+    "sha256": "af2689a8634b0ef1a3c9ac48f556edde1b56de05dbb073d6ba96e0cafc511b95",
+    "seq": 1271,
+    "text": "✔ mixed sample 4 · omit ages (0.619208ms)\n✔ mixed sample 7 · omit ages (0.096094ms)\n✔ mixed sample 5 (0.079069ms)\n✔ mixed sample 3 · omit ages (0.137866ms)\n✔ mixed sample 17 (0.069855ms)\n✔ mixed sample 22 (0.057305ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 48.795489\n"
+  },
+  {
+    "target": "shortfall-mixed",
+    "sha256": "15cace8f56dd2d415c4a96907dff19487665fa284e06c49494681243179e2b47",
+    "seq": 1382,
+    "text": "✔ Tirion · Test · omit received (0.852798ms)\n✔ mixed sample 22 · omit received (0.103585ms)\n✔ mixed sample 24 · omit received (0.085468ms)\n✔ mixed sample 4 (0.145318ms)\n✔ mixed sample 3 · omit received (0.122494ms)\n✔ mixed sample 10 (0.066449ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 51.633142\n"
+  },
+  {
+    "target": "flex-mixed",
+    "sha256": "bdc277573710e9ac2cd89dcdf68e19d69a7e4fc85a9db5243d1ce9e761ea3b9b",
+    "seq": 1496,
+    "text": "✔ mixed sample 22 (0.604196ms)\n✔ mixed sample 23 (0.083255ms)\n✔ mixed sample 25 (0.069133ms)\n✔ Tirion · Test (0.097216ms)\n✔ mixed sample 20 (0.062764ms)\n✔ mixed sample 17 (0.054462ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 41.756883\n"
+  },
+  {
+    "target": "safety-stock-mixed",
+    "sha256": "b1598582c004e1b1b4af1688020eaa236b4c65f6a4e22aceae26c62a65842e1a",
+    "seq": 1610,
+    "text": "✔ Tirion · Test · omit sales (0.695473ms)\n✔ mixed sample 16 (0.10689ms)\n✔ mixed sample 16 · replay sales (0.078197ms)\n✔ mixed sample 19 (0.129434ms)\n✔ mixed sample 5 · omit sales (0.07309ms)\n✔ mixed sample 20 (0.062043ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 63.162791\n"
+  },
+  {
+    "target": "charge-cycle-mixed",
+    "sha256": "a2b456e67c204e96ceae1febacca8ff6c2ead817455b2dec858eac45179d777b",
+    "seq": 1725,
+    "text": "✔ mixed sample 12 (0.64721ms)\n✔ mixed sample 16 (0.088383ms)\n✔ mixed sample 5 (0.101312ms)\n✔ Tirion · Test (0.121872ms)\n✔ mixed sample 4 (0.088392ms)\n✔ mixed sample 22 (0.05316ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 49.654419\n"
+  },
+  {
+    "target": "claims-mixed",
+    "sha256": "d98d1b887cef46d50521e53b215935fe80babd9f0978e7f72a843fab8a7d02e9",
+    "seq": 1843,
+    "text": "✔ mixed sample 23 (0.672087ms)\n✔ mixed sample 8 (0.090085ms)\n✔ mixed sample 16 (0.075333ms)\n✔ mixed sample 7 (0.107742ms)\n✔ mixed sample 12 (0.068112ms)\n✔ mixed sample 10 (0.058848ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 42.54797\n"
+  },
+  {
+    "target": "quota-mixed",
+    "sha256": "c32b3561cefafdc78a6f7ad179171a75efb853dbf90fe3f92ce350c7f914f645",
+    "seq": 1960,
+    "text": "✔ mixed sample 22 (0.63501ms)\n✔ mixed sample 3 (0.093399ms)\n✔ mixed sample 18 (0.076835ms)\n✔ mixed sample 5 (0.135773ms)\n✔ mixed sample 8 (0.075443ms)\n✔ mixed sample 6 (0.059279ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 50.280643\n"
+  },
+  {
+    "target": "invoice-tax-mixed",
+    "sha256": "7b4c34040414f3428008f8134039003fb9957f5a478f8e399a70af6c287221c4",
+    "seq": 2079,
+    "text": "✔ mixed sample 24 · omit amounts (0.633178ms)\n✔ mixed sample 8 · omit amounts (0.089074ms)\n✔ mixed sample 5 (0.07298ms)\n✔ mixed sample 3 (0.107823ms)\n✔ mixed sample 19 (0.107112ms)\n✔ mixed sample 23 (0.057477ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 45.070911\n"
+  },
+  {
+    "target": "queue-age-mixed",
+    "sha256": "13bd8bfd6994de55cd75e99968a2e4bca6e5e3f4650411dd7bed965db54f0570",
+    "seq": 2196,
+    "text": "✔ mixed sample 21 · omit waits (0.743025ms)\n✔ mixed sample 14 · omit waits (0.091187ms)\n✔ mixed sample 7 · omit waits (0.07344ms)\n✔ mixed sample 24 (0.103766ms)\n✔ mixed sample 9 · omit waits (0.068102ms)\n✔ mixed sample 6 · omit waits (0.057125ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 45.770695\n"
+  },
+  {
+    "target": "rebate-mixed",
+    "sha256": "e611fe5a13e4956ff98fe7eaf36f5667d6e788c4d8f20fa96c5eeeb688d0e431",
+    "seq": 2315,
+    "text": "✔ Tirion · Test (0.704327ms)\n✔ Tirion · Test (0.124794ms)\n✔ Tirion · Test (0.074399ms)\n✔ mixed sample 9 (0.112145ms)\n✔ mixed sample 17 (0.081781ms)\n✔ mixed sample 22 (0.063213ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 57.649896\n"
+  },
+  {
+    "target": "arrears-extremes",
+    "sha256": "4e81450f936b0b485ca13753e4ad7d92176bcf991e396292cfa16d18286c93b0",
+    "seq": 2434,
+    "text": "✔ extremes sample 25 (0.61423ms)\n✔ extremes sample 18 (0.095784ms)\n✔ extremes sample 8 (0.077406ms)\n✔ extremes sample 19 (0.114231ms)\n✔ extremes sample 16 (0.067942ms)\n✔ extremes sample 22 (0.085088ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 43.524531\n"
+  },
+  {
+    "target": "dock-extremes",
+    "sha256": "5ad7343b08b8a6e148678bdcd624714f2a90faf6794f9c4bc21a738b6a4f6174",
+    "seq": 2553,
+    "text": "✔ Tirion · Test · omit trucks (0.832981ms)\n✔ extremes sample 4 · omit trucks (0.095722ms)\n✔ extremes sample 18 · replay trucks (0.075372ms)\n✔ Tirion · Test · omit trucks (0.119629ms)\n✔ extremes sample 7 · omit trucks (0.072067ms)\n✔ extremes sample 23 · omit trucks (0.07415ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 52.30558\n"
+  },
+  {
+    "target": "breaks-extremes",
+    "sha256": "e600db379b3b68f0f9ec574ddeed7b7a451f71ceb4238ae33bf0937e0d1a4191",
+    "seq": 2679,
+    "text": "✔ Tirion · Test (0.732628ms)\n✔ extremes sample 15 (0.09343ms)\n✔ extremes sample 11 (0.077547ms)\n✔ extremes sample 5 (0.109494ms)\n✔ extremes sample 10 (0.067361ms)\n✔ extremes sample 12 (0.056745ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 48.14916\n"
+  },
+  {
+    "target": "storage-extremes",
+    "sha256": "a145a6d805f1ec8a9bee88b8d9d0b586cba25b4e58501a2ce4ea4e45458d166c",
+    "seq": 2801,
+    "text": "✔ extremes sample 10 (0.738226ms)\n✔ extremes sample 25 (0.137717ms)\n✔ extremes sample 23 (0.081332ms)\n✔ extremes sample 3 (0.112759ms)\n✔ Tirion · Test (0.069674ms)\n✔ extremes sample 11 (0.114772ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 46.442549\n"
+  }
+]

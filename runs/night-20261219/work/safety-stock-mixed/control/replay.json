@@ -1,0 +1,28 @@
+[
+  {
+    "target": "safety-stock-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Round down",
+        "assertionFailed": true
+      },
+      {
+        "id": "H002",
+        "name": "Ignore backorder",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "Skip first day",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "Ignore quiet days",
+        "assertionFailed": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "target": "queue-age-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Hold ignored",
+        "assertionFailed": false
+      },
+      {
+        "id": "H002",
+        "name": "No maintenance offset",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "Extra grace minute",
+        "assertionFailed": false
+      },
+      {
+        "id": "H004",
+        "name": "Duplicate waits collapsed",
+        "assertionFailed": false
+      }
+    ]
+  }
+]

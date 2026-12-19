@@ -1,0 +1,16 @@
+[
+  {
+    "target": "expiry-mixed",
+    "before": 6,
+    "after": 7,
+    "extra": [
+      {
+        "test": "mixed sample 22 · replay ages",
+        "solves": [
+          "H004"
+        ]
+      }
+    ],
+    "unresolved": []
+  }
+]

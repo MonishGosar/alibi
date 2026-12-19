@@ -1,0 +1,115 @@
+1
+00:00:00,350 --> 00:00:03,140
+A customer has sixty days to claim a refund.
+
+2
+00:00:03,170 --> 00:00:06,730
+Imagine a developer changes the deadline to fifty-nine.
+
+3
+00:00:06,760 --> 00:00:09,453
+Every existing test still passes.
+
+4
+00:00:10,350 --> 00:00:12,880
+Alibi finds bugs your tests would miss.
+
+5
+00:00:12,910 --> 00:00:15,010
+It changes a copy of your code,
+
+6
+00:00:15,040 --> 00:00:17,661
+then writes tests to catch those changes.
+
+7
+00:00:18,600 --> 00:00:20,950
+We used Tirion to build the test selector.
+
+8
+00:00:20,980 --> 00:00:24,098
+Here, it’s writing code for our morning report.
+
+9
+00:00:26,100 --> 00:00:27,930
+Omega runs two agents.
+
+10
+00:00:27,960 --> 00:00:29,870
+One suggests a tricky case.
+
+11
+00:00:29,900 --> 00:00:32,921
+The other turns that idea into a test input.
+
+12
+00:00:34,350 --> 00:00:36,520
+For the refund, they tried day sixty.
+
+13
+00:00:36,550 --> 00:00:38,420
+The customer is owed fifty.
+
+14
+00:00:38,450 --> 00:00:40,490
+The changed code pays zero.
+
+15
+00:00:40,520 --> 00:00:42,195
+The new test catches it.
+
+16
+00:00:43,450 --> 00:00:44,960
+And if the job crashes?
+
+17
+00:00:44,990 --> 00:00:48,530
+In a separate run, we stop the process after check five.
+
+18
+00:00:48,560 --> 00:00:52,040
+Watch it restart at six.
+
+19
+00:00:53,360 --> 00:00:56,001
+All sixteen finish, with no repeats.
+
+20
+00:00:57,350 --> 00:01:00,020
+The agents ran for six hours without help.
+
+21
+00:01:00,050 --> 00:01:01,910
+On twenty sample projects,
+
+22
+00:01:01,940 --> 00:01:05,610
+the original tests caught thirty-seven of eighty planted faults.
+
+23
+00:01:05,640 --> 00:01:08,245
+With Alibi, they caught sixty-nine.
+
+24
+00:01:09,850 --> 00:01:13,290
+By morning, four extra tests caught five more faults.
+
+25
+00:01:13,320 --> 00:01:15,520
+Six still need attention.
+
+26
+00:01:15,550 --> 00:01:19,807
+Start with the warehouse that promises space when every bay is closed.
+
+27
+00:01:20,850 --> 00:01:22,780
+The project passed SonarQube.
+
+28
+00:01:22,810 --> 00:01:24,400
+You get the tests to review.
+
+29
+00:01:24,430 --> 00:01:26,839
+Nothing gets merged automatically.

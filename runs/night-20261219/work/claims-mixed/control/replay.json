@@ -1,0 +1,28 @@
+[
+  {
+    "target": "claims-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Wrong lifetime accounting",
+        "assertionFailed": true
+      },
+      {
+        "id": "H002",
+        "name": "Waiver ignored",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "Round nearest",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "Coinsurance omitted",
+        "assertionFailed": true
+      }
+    ]
+  }
+]

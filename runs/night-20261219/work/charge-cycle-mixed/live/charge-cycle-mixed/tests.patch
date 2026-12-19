@@ -1,0 +1,44 @@
+diff --git a/alibi.test.mjs b/alibi.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/alibi.test.mjs
+@@ -0,0 +1,39 @@
++import { test } from 'node:test'
++import assert from 'node:assert/strict'
++import { solve } from './subject.mjs'
++
++test("mixed sample 12", () => {
++  const input = JSON.parse("{\"level\":50,\"minutes\":4,\"draw\":0,\"fast\":true}")
++  const expected = JSON.parse("52")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 16", () => {
++  const input = JSON.parse("{\"level\":1,\"minutes\":41,\"draw\":15,\"fast\":false}")
++  const expected = JSON.parse("0")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 5", () => {
++  const input = JSON.parse("{\"level\":0,\"minutes\":149,\"draw\":9,\"fast\":false}")
++  const expected = JSON.parse("40")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("Tirion · Test", () => {
++  const input = JSON.parse("{\"level\":0,\"minutes\":3,\"draw\":0,\"fast\":true}")
++  const expected = JSON.parse("1")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 4", () => {
++  const input = JSON.parse("{\"level\":99,\"minutes\":0,\"draw\":95,\"fast\":false}")
++  const expected = JSON.parse("4")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("mixed sample 22", () => {
++  const input = JSON.parse("{\"level\":1,\"minutes\":75,\"draw\":60,\"fast\":false}")
++  const expected = JSON.parse("0")
++  assert.deepStrictEqual(solve(input), expected)
++})

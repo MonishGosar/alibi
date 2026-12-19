@@ -1,0 +1,17 @@
+[
+  {
+    "target": "meter-mixed",
+    "before": 6,
+    "after": 7,
+    "extra": [
+      {
+        "test": "mixed sample 18",
+        "solves": [
+          "H002",
+          "H004"
+        ]
+      }
+    ],
+    "unresolved": []
+  }
+]

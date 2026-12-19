@@ -1,0 +1,44 @@
+diff --git a/alibi.test.mjs b/alibi.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/alibi.test.mjs
+@@ -0,0 +1,39 @@
++import { test } from 'node:test'
++import assert from 'node:assert/strict'
++import { solve } from './subject.mjs'
++
++test("extremes sample 10", () => {
++  const input = JSON.parse("{\"used\":499,\"free\":60,\"credit\":1,\"archived\":true}")
++  const expected = JSON.parse("53")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("extremes sample 25", () => {
++  const input = JSON.parse("{\"used\":269,\"free\":0,\"credit\":13,\"archived\":false}")
++  const expected = JSON.parse("86")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("extremes sample 23", () => {
++  const input = JSON.parse("{\"used\":1,\"free\":0,\"credit\":0,\"archived\":true}")
++  const expected = JSON.parse("3")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("extremes sample 3", () => {
++  const input = JSON.parse("{\"used\":277,\"free\":120,\"credit\":1,\"archived\":false}")
++  const expected = JSON.parse("62")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("Tirion · Test", () => {
++  const input = JSON.parse("{\"used\":500,\"free\":120,\"credit\":200,\"archived\":false}")
++  const expected = JSON.parse("0")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("extremes sample 11", () => {
++  const input = JSON.parse("{\"used\":0,\"free\":119,\"credit\":0,\"archived\":true}")
++  const expected = JSON.parse("0")
++  assert.deepStrictEqual(solve(input), expected)
++})

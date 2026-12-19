@@ -1,0 +1,28 @@
+[
+  {
+    "target": "shortfall-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Grace period ignored",
+        "assertionFailed": false
+      },
+      {
+        "id": "H002",
+        "name": "Relief ignored",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "Double first receipt",
+        "assertionFailed": false
+      },
+      {
+        "id": "H004",
+        "name": "Duplicate payments collapsed",
+        "assertionFailed": false
+      }
+    ]
+  }
+]

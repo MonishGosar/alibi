@@ -1,0 +1,97 @@
+{
+  "measuredAt": "2026-12-19T17:42:25.596Z",
+  "scope": "Additional manual review examples for the six surviving edits. Created after disclosure and excluded from the benchmark.",
+  "outcomes": [
+    {
+      "policy": "dock",
+      "id": "H002",
+      "fault": "Overflow when shut",
+      "input": {
+        "trucks": [
+          4
+        ],
+        "bays": 1,
+        "closed": 1,
+        "priority": true
+      },
+      "expected": 4,
+      "observed": 0,
+      "unit": "pallets unserved"
+    },
+    {
+      "policy": "chargeback",
+      "id": "H001",
+      "fault": "Late extension",
+      "input": {
+        "original": 100,
+        "returned": 0,
+        "claim": 100,
+        "days": 121,
+        "extended": true
+      },
+      "expected": 0,
+      "observed": 100,
+      "unit": "refunded"
+    },
+    {
+      "policy": "quota",
+      "id": "H003",
+      "fault": "Overadmit empty batch",
+      "input": {
+        "limit": 8,
+        "used": 2,
+        "pending": 1,
+        "batch": 0,
+        "urgent": false
+      },
+      "expected": 0,
+      "observed": 1,
+      "unit": "jobs admitted"
+    },
+    {
+      "policy": "quota",
+      "id": "H004",
+      "fault": "Use twice the reserve",
+      "input": {
+        "limit": 8,
+        "used": 8,
+        "pending": 0,
+        "batch": 10,
+        "urgent": true
+      },
+      "expected": 5,
+      "observed": 10,
+      "unit": "jobs admitted"
+    },
+    {
+      "policy": "queue-age",
+      "id": "H003",
+      "fault": "Extra grace minute",
+      "input": {
+        "waits": [
+          11
+        ],
+        "sla": 10,
+        "maintenance": 0,
+        "hold": false
+      },
+      "expected": 1,
+      "observed": 0,
+      "unit": "breaches"
+    },
+    {
+      "policy": "rebate",
+      "id": "H003",
+      "fault": "Early threshold",
+      "input": {
+        "quantity": 23,
+        "unit": 50,
+        "returned": 0,
+        "member": false
+      },
+      "expected": 0,
+      "observed": 92,
+      "unit": "rebate in cents"
+    }
+  ]
+}

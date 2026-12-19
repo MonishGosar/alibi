@@ -1,0 +1,28 @@
+[
+  {
+    "target": "invoice-tax-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Truncate fractional tax",
+        "assertionFailed": true
+      },
+      {
+        "id": "H002",
+        "name": "Ignore discount",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "First line only",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "Exemption ignored",
+        "assertionFailed": false
+      }
+    ]
+  }
+]

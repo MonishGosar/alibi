@@ -1,0 +1,967 @@
+{
+  "sealedAt": "2026-12-19T11:18:41.112Z",
+  "seed": "e7bb39de6f6b450e1cb9b8435022c999a7e980155d65a4810d939dc9b8e01835",
+  "policies": 20,
+  "rows": [
+    {
+      "id": "arrears-mixed",
+      "name": "arrears",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "f42b57f96abf6e25a32e779d25a52503f8eeac741da6313b624dbf1acc4348cd",
+        "oracle.mjs": "2fff39c26c7848a1340ef9f11397b2effa3fd93e8136a596023cfea036b360ef",
+        "validate.mjs": "f70838a277090750f932ca01b6d655855860086a117e018e37a376d780c55444",
+        "contract.md": "c0e1ea1463c47b7f910a4d0308514611c9fe08630781ef52e5fa31110aadc064",
+        "cases.json": "887939bb3484a2caaaab9b7f8fbda3459ea70429ebf1bd2cca2eec3b0bc4ca0c",
+        "baseline.json": "ba4da5b94e7ebc00bfd70477ecd40a617963a9876a4d2dd23aba5801ae66cdd6",
+        "hidden.json": "6728273578cf2c4d26ba450b1f957b00071961780952472fa4df0b9324707f97"
+      },
+      "discovery": 5,
+      "holdouts": 4
+    },
+    {
+      "id": "dock-mixed",
+      "name": "dock",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "49e9b47d7ddcc73888a7b8d6dcebf7c04ad1980218921c31ed81fb349cd4b9d0",
+        "oracle.mjs": "854fcd13ed1668a28c85da58d8be72091e1d96eee2f19835ab1e84c47cc2096c",
+        "validate.mjs": "00e256244eae4314605279b927f6dc96127e1dcffb6f7cbe3f0cd11d34c18576",
+        "contract.md": "ace0707b36d19d90a18aff710e20d2fe7bf9140e6798783c899426081cda6834",
+        "cases.json": "de61128bc2f5976199457936701054a28c4fd3782b34a0f58fd91c3bd486f85d",
+        "baseline.json": "b98ace864e92d977c2ca02945a869e5e5f5074c953f627bf75685161651dba2f",
+        "hidden.json": "56708fb239041549877a2f31c3b3958370afccc1bf38637006866404d8e6f7d8"
+      },
+      "discovery": 14,
+      "holdouts": 4
+    },
+    {
+      "id": "breaks-mixed",
+      "name": "breaks",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "658cc78e1367a6ee15847908c6fcff84aea1ae266eec51711dbb4d3ec5455dff",
+        "oracle.mjs": "0c91c98a2ce061c12ef4e5b9d22554d8dc61110ee7a868405a810034a6be4d87",
+        "validate.mjs": "7590dc41374fd78f5d344e3718f58852015d41c995d63b5139d7f08399d834fc",
+        "contract.md": "2473e502d716e425ffc77d688f04349aad65e8d92f0a770c2a6b974b1a183aa5",
+        "cases.json": "79909cf15c8e30af5365f18f48037da738453a584f8aea91df8d6e85ea138275",
+        "baseline.json": "47e8fbe15e65f12607d8a30dbbd25a886672664ff31fe655326522927bba9171",
+        "hidden.json": "1d76862aece39cb55394d42738e5d37b2297af241fb30fb3d2cadd96777baa94"
+      },
+      "discovery": 12,
+      "holdouts": 4
+    },
+    {
+      "id": "storage-mixed",
+      "name": "storage",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "c03a04d156438197e2cb18e2239389ef3107a1804b86a60a75451a78bde1368d",
+        "oracle.mjs": "3001a8c6397eaf5f23fdb4567635c00cc962b1eb8fa36120a7d3faf66282b5b1",
+        "validate.mjs": "01030fdf7164844af14ec2fbc96d2294aef5ca25fb33fcb41b2dd5c4e236ee8e",
+        "contract.md": "8bad22695978d0f8826c1aba414074215daa3938acf6b3e17ec14ff5d264229f",
+        "cases.json": "f964cad120b9dc67ab6728f0d1395a8249e9e4171770fd3e5edc0d7a2844a06f",
+        "baseline.json": "a2c66c5b6565b12b852c6b8f780e496f404496e07d54d5b838364f20e25e80e8",
+        "hidden.json": "3c957c43a110496ee31a00932d0022f05fd2e2468aea8417cbe1a6eaad9a322d"
+      },
+      "discovery": 10,
+      "holdouts": 4
+    },
+    {
+      "id": "chargeback-mixed",
+      "name": "chargeback",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "f62e3356055df1916b4f293564cd7ba6a248c5bd69000208fb7731f12cc5b643",
+        "oracle.mjs": "e0dad4326a0c908b7a94fd0df11ee38052b20141ec9ef4e714ba71b0a6104aca",
+        "validate.mjs": "98b552b9829737518af652d3db450ce165fd03d438f9a7084a1a6244e971574b",
+        "contract.md": "28d20410d1cdd88c16d0773eb933393068150fbf12ee2efe64c481ecc765ef9e",
+        "cases.json": "b6b59786f5e6357f5f120a53216f1cdc92da8362342f42c83528a2445926372e",
+        "baseline.json": "c954b0b1012a6e19852b2490390ad4716ff10a671bfb2eb3dc66bcea762577a7",
+        "hidden.json": "ad4126e26ce234cbcff8779fee3d8038e065bda55f3c1bd6520853c2571a91ff"
+      },
+      "discovery": 7,
+      "holdouts": 4
+    },
+    {
+      "id": "meter-mixed",
+      "name": "meter",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "d3f5999f06e1ac28210e5ac99fd3311d62de42e9107bdae8d5783081b2d0e25f",
+        "oracle.mjs": "54c2db10e142f7af52303ecc9b610ae797f1177209233c5f31e5ab140b3e285a",
+        "validate.mjs": "05c3f184c6455281d6b0f57fb186d715c0fce5d449f4dd1d67c0e9a081b7a833",
+        "contract.md": "12df34cd28e556a189e3b54086e272b7c7be6a9d9bcdc7ea801c4f09d2f60387",
+        "cases.json": "d9bebbcbc33aadf0b570a019e86f329b370a5fb9def87a350e628d6f8d93454c",
+        "baseline.json": "fadf6bd018eea60b0b4869ec82c54cefcc5f66814850830fa07740ceb59b6cad",
+        "hidden.json": "5fe7d99344b230b905c5d2fb575cf20dd20992a1768be83a883d539796539626"
+      },
+      "discovery": 8,
+      "holdouts": 4
+    },
+    {
+      "id": "rop-mixed",
+      "name": "rop",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "f16c5f05421f069c41857de2416a8aabc98c1b68714fa4021cc68dd8c8988242",
+        "oracle.mjs": "84bbaff3c8ca19a94b775fba1ead44e686b39cec8260fd962c9aeacb705ef4b8",
+        "validate.mjs": "b0b4209752d1029ed8d926dc3e4fcfc35c4cb71ef895a61d88c65465477f108c",
+        "contract.md": "3bf6063e882598314bb44035f5effb456e2ddd626d0ea51af96ed0d8c5a5b481",
+        "cases.json": "d5768cbf4d3a4531db7b2696c67dc5d3eab7283caca4f8e5ca46106985fe58b5",
+        "baseline.json": "050ed5fc1a3f39f634e313a56c34ea927e2bc0be9de0a2616a87330883fe06c8",
+        "hidden.json": "b42184dbe103f441ec2c9f26561cdc8e6e86b3514541e8f888d5e8e4d03bf276"
+      },
+      "discovery": 10,
+      "holdouts": 4
+    },
+    {
+      "id": "proration-mixed",
+      "name": "proration",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "a6a2afe91df35ec152f93a24c78269397359e362963ca2cf442468ee64f8910f",
+        "oracle.mjs": "06b356ecc52ba2c3bd197a1cfa16027ade8f056983bb1b0a8ac749fa7a870fa0",
+        "validate.mjs": "d1e0a8d4be869f0135d6172aff8d6d90568219e9a739e169ae7ae8b529176b27",
+        "contract.md": "9f6a64ecc3cbfd0ce9921439ab6b8d9dde00b53b542844c04636d197cf376f1c",
+        "cases.json": "efc920e367acf3da3a8af09d7adb222fa4b7aed56be1f3b692542d0ff961fc84",
+        "baseline.json": "47c7c0f49caaf870d248f8f8431370bfed780728535b7a7a2cdbb43f220eeb7c",
+        "hidden.json": "1b8baf310544c99837bf7cc9a39d98352b91a8c904c84ce29e295772d88560ff"
+      },
+      "discovery": 7,
+      "holdouts": 4
+    },
+    {
+      "id": "triage-mixed",
+      "name": "triage",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "1b3bcfeb28d3f043ff700661400c921ded525dd02dbbd71422db88f26850cc9f",
+        "oracle.mjs": "40cbc64ac3c03c1b9b265656357905fa835fb2fd7b9437ec1b3418eca9876503",
+        "validate.mjs": "94567b35ec3afa684bb262c05bba0a52ed7f06f0eb49f6c5b6270b13f9e0cc97",
+        "contract.md": "afc94a52d1d2f9213cbeaf60858d6ae172353bc639c3a5894417fb0c291e122d",
+        "cases.json": "dc239cf847a8d8f65297eee2b4c04cfc7bc02ccb256f9681ad0223bb307e085d",
+        "baseline.json": "6306fe0b42d9caf5a54a98ccfc90d73122b4cb065dca69d44120dd5df5cafcb4",
+        "hidden.json": "54ebd05077971c80dc3819b727a87ec45df86aa28e9fbf76af95640414f37fa0"
+      },
+      "discovery": 12,
+      "holdouts": 4
+    },
+    {
+      "id": "rail-mixed",
+      "name": "rail",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "b0d647010f71dd6fdc7c8cb4e49357d08e27bab25e3a12ba058d87eff850a724",
+        "oracle.mjs": "2de9f9e4aa492bf61db66dac284bb434223aea738f21c0ee35c0436a913347e7",
+        "validate.mjs": "2951cac930e0be22ce76e7ca411edc836dcc44ebf10a73ec73515f30bc4325d6",
+        "contract.md": "cb377638eae4793e497c8c676ad95f3b34fe8442a730c886a0c2670183f7e515",
+        "cases.json": "4ac01df998091b0beee5198709fd3b2456686a16837e21d818abe42dd977ba9c",
+        "baseline.json": "2bcdcc56cc9e3865bcf51a38b1a2c80feaf2d823b3715d7daebb05949e0d5504",
+        "hidden.json": "a789b45cf67370b544e20bbe2f5f75c55cbfc5f4026044a0b96d821d78603033"
+      },
+      "discovery": 10,
+      "holdouts": 4
+    },
+    {
+      "id": "expiry-mixed",
+      "name": "expiry",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "a06d63cbf8c5d7856b731eaf71e0ba861eeb91a1f131b53ebf1102e1f6f3b202",
+        "oracle.mjs": "da8eb7054404aeddad4f9965c0ca1f5a70ab75ca721afa297c468c8a42869c9c",
+        "validate.mjs": "f0b5733a3683024667fe758217ec959a239f9c0c94cfe59c2b41008552438f20",
+        "contract.md": "fb3066778682fa74772716dfea77b82643a9b7884c2b9330a4cfbef6fd8c05b6",
+        "cases.json": "4920f831ab7fe15d7df8e0f80fbe55346c641528e602a1160e1140b1752883e7",
+        "baseline.json": "ce849c160e5c6b8d582fbb84470381a23c05a9f90806ff91cb34441d1be05c72",
+        "hidden.json": "fe09c036522f8ee37052c72025a5eb00427696b91baa77c0005b47bdbf48ec3f"
+      },
+      "discovery": 4,
+      "holdouts": 4
+    },
+    {
+      "id": "shortfall-mixed",
+      "name": "shortfall",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "90acb8f990d1aef5152427cfabaaca36dff3fe8f91af5f72702f72998e7b758e",
+        "oracle.mjs": "3cc3642869993b69b10b5eaf86970555ab759ee75e68eb7b3aef3f1b8bedbd11",
+        "validate.mjs": "987c50baf6eb55acab63b11863385db716f3cdce514cdbc1c49dcb8bbe9397ca",
+        "contract.md": "0cb7f3988f6e58284f7176bb843ddb8d4a4f1e3e37dace1570f26c6b663f6768",
+        "cases.json": "43a175f55020237b8326e5bacd5202e7a909cb9bbda7d821a541256961e2cde4",
+        "baseline.json": "12c57848cee326a13dc830b4b19ee142343369a227155bab169de24cf2cc4797",
+        "hidden.json": "f5bd67808bcf1175a8aa49382cbc6580562aff86029e2093bcad13bb471511fc"
+      },
+      "discovery": 7,
+      "holdouts": 4
+    },
+    {
+      "id": "flex-mixed",
+      "name": "flex",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "3ebe313ad7601c6944e41bba637b7ebf02e9bbfcfa3bd87ec05f913dd0956a6e",
+        "oracle.mjs": "7d6fa361dcf7c33f4be95c9297af17d900ce4711188c6f60732eec159a847071",
+        "validate.mjs": "e7daded43a7497c4ceaafb5973a047a1a38df57a07b3ba7c89bb86f0cc282e64",
+        "contract.md": "9099840848c89b3aaf01511fe51f2a6ea3c43b4734cb2c4dca987c67ca5d7153",
+        "cases.json": "e996a935c68459fd10d6d5fb48981873f2366c6ec64c1b0fa3bab72bccfa34ca",
+        "baseline.json": "80bf746708438e2caf8f83e04b4d8eef8a6ef60a1b55445414d82126d7d2ecc1",
+        "hidden.json": "ba33356e4b2c98ceaf8b39b12f5b21237714b0a735dd45b622cc75737f125eee"
+      },
+      "discovery": 7,
+      "holdouts": 4
+    },
+    {
+      "id": "safety-stock-mixed",
+      "name": "safety-stock",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "3a6a6656856c7bb9350e9d68f28b1c40c262d1040d93b6b72fc5fc79820e0b92",
+        "oracle.mjs": "d7e08dc3f7fd83f8173bdcdff232e9d8599c47370e6fc5ad178aa08cfb3024e5",
+        "validate.mjs": "0f5378bc0643c488ea9921ecb0831e111d45178e645ac6c5e3858496eb7b5763",
+        "contract.md": "827846a4d9ea64c7fe277937eac5eded5829a67a809ec24fb5de2e3ffe919b41",
+        "cases.json": "18fb90c3ae6584dfe16af15a739f8507910cbcf6c729d98cac969af406bf2972",
+        "baseline.json": "b41cae44066878214ef5749e757f042aa9a71735720b79cb54851f61d9ee56ad",
+        "hidden.json": "63b1d38ca061d4cf4ea6cf309529c933567b275985f61ba0922bfc7493a8bf17"
+      },
+      "discovery": 7,
+      "holdouts": 4
+    },
+    {
+      "id": "charge-cycle-mixed",
+      "name": "charge-cycle",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "32c34ea33d77d4aad41a1bbf852eecba12958b14be04b5d299950f34d96567ef",
+        "oracle.mjs": "57e5867f01bfccb889f626b5988bc48f6eb65c6fc57744b70743357c2c53ce3c",
+        "validate.mjs": "ecebc98db4e86f8bdf264e4a281631907150f4ebddf216db64fca25041a9f837",
+        "contract.md": "bef0ff28a0f1c25d8b67954edfcbae975f816ab3e63c3b9fefb75d78de0201f1",
+        "cases.json": "481b8f83ce19ccc77ccf1f9cd4dce2475a08c5d4b72f24505af5f05ecadc9f99",
+        "baseline.json": "329dc1b48318d6696456f219944720441e299c163d5b5ab90066b436c165164f",
+        "hidden.json": "ba34aaafa88a3fba819962a16f0fe322896f790ef200e8c9c986391a3645433c"
+      },
+      "discovery": 8,
+      "holdouts": 4
+    },
+    {
+      "id": "claims-mixed",
+      "name": "claims",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "99b21d26c1053e54d862f08a7641de12cf76759ccc8e086dade560bc6c1c8be1",
+        "oracle.mjs": "eab6476c56c5b40b85d579ffa98a525937aca165d545df53161f9b2e6d3a9c79",
+        "validate.mjs": "101cef3068e95dd26c03cc4dddceded6072955a14449fb92bd7d245dbcac8f72",
+        "contract.md": "e8a45cb2fe01ebc3f0404b875147d461a3ce52dbeeb1b3705e00dc4fb8e5d3ff",
+        "cases.json": "3bb57540e63663e29ed99bece68244b1791ada4f7910ca1434231b8646018346",
+        "baseline.json": "1d1e0c2a1f5209aacc82ba9de2277cb0b81d20238031fdf51c88fdfdb4a08c42",
+        "hidden.json": "5a9221f65747d7c86484ffe6f2936e021c3f06032b2049190e74ec12a237fa8d"
+      },
+      "discovery": 10,
+      "holdouts": 4
+    },
+    {
+      "id": "quota-mixed",
+      "name": "quota",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "e55241a74598c3be6995ee105367fc254abfca1061bdbf034bbcacf52224d8d1",
+        "oracle.mjs": "8060a702d798efc6bc8b6a98fdbb004972d02dda9ae005fa05d51cdfc3fae129",
+        "validate.mjs": "149059af998849bb4930cbab99d3795111345bfa87c7e54e067742946da72c3d",
+        "contract.md": "63980acd22fd5fe9063578ee8a022f0be542c8d2569aab1144ae24f216287735",
+        "cases.json": "d4bfc9b31835c31cc6c97eb17416ae45dfecf5c273c0a4e1770f77a490489b74",
+        "baseline.json": "9d7bde5bd572a5480592009495add373b2ce832e7c83bbb2a1af70f78eadf6cb",
+        "hidden.json": "8c33a29a6c1f465487b768c1159cd621a9bb663b3d40cdc417b1ad4cf2192fae"
+      },
+      "discovery": 7,
+      "holdouts": 4
+    },
+    {
+      "id": "invoice-tax-mixed",
+      "name": "invoice-tax",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "2c141a90e7aeb2063e81edc37bfb2f1976851946f62bb45b4b14440ff529b683",
+        "oracle.mjs": "ade37d2133805de21d626c28164de1cff9cd7024c690096668e26e0b733189db",
+        "validate.mjs": "ab58d0acc7dc73d987d173c3e341a7211de66eb5258b4fce1f3be73285165f91",
+        "contract.md": "ec35af8ef74edc6f853ed8fdb2672778228ba56698d824ee01c4791f304355ca",
+        "cases.json": "8a8b4dbbcf629a829223c4ce615d2c2411d130cf01a22833262dfb9727d79eed",
+        "baseline.json": "096d31a773595759ed8545fe32f27560fc9fd5674e79d1aaa6a01479af60e60d",
+        "hidden.json": "83f03f401061e26beb28dd00f8c236bf43d042ad88744795515d76f1880fe257"
+      },
+      "discovery": 12,
+      "holdouts": 4
+    },
+    {
+      "id": "queue-age-mixed",
+      "name": "queue-age",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "106ca2705aaa13dc90e36677296a58132c10383ba05158a22e6a2b322d57480a",
+        "oracle.mjs": "d759a4992d295681e7e6cb983c6eceda2d89361e329004b6dc7575a7bc9fcf2f",
+        "validate.mjs": "14d913988deef45b8e1912692835295c63755c7ae447cd8c117780dae2360877",
+        "contract.md": "e884016dcdd5010230a8c90b61bfa1c2bd4b016cf6b4cc9a41d61db420b509ea",
+        "cases.json": "019eef9fb0df634451fb127dedcabd8f407258695d325e844f92a7bcdeea7628",
+        "baseline.json": "a9ceafadec112e91cc9aa65379c8e4012795669c6918ae14be4521ad2b8b9ddf",
+        "hidden.json": "20115c824b718a17b97525807bb6c7c071174120fffc0614c45af7cb61e8e0cc"
+      },
+      "discovery": 5,
+      "holdouts": 4
+    },
+    {
+      "id": "rebate-mixed",
+      "name": "rebate",
+      "cohort": 0,
+      "files": {
+        "subject.mjs": "130601f6d18db8ec58c3ec734643c110395d46e87b2da9e7dd6584e71fd8aa68",
+        "oracle.mjs": "cf359d1fb332bbee4d6418a67e521af61eb95c190956707f9db7fe0de463453b",
+        "validate.mjs": "8fb395dfd87f6ed55fd81e5301dc53bb293abd6951da03488a7e00b0af10c9d2",
+        "contract.md": "80d16e815a1087548462cde9aad1ee3725df7de3c44d51a63d2f98eda1936560",
+        "cases.json": "d2222b432c2d7fd01c94805da36264baa5affd5d02fa75027d893030d007bf79",
+        "baseline.json": "0a06c929bc39a3878104c8bfae55ad889b6cd621aeb600e184f82d2ebbab9dca",
+        "hidden.json": "7f373eaf53e2726e55527cfe190a767e78ca725dd272032eb8e2fb5fa10aa417"
+      },
+      "discovery": 14,
+      "holdouts": 4
+    },
+    {
+      "id": "arrears-extremes",
+      "name": "arrears",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "f42b57f96abf6e25a32e779d25a52503f8eeac741da6313b624dbf1acc4348cd",
+        "oracle.mjs": "2fff39c26c7848a1340ef9f11397b2effa3fd93e8136a596023cfea036b360ef",
+        "validate.mjs": "f70838a277090750f932ca01b6d655855860086a117e018e37a376d780c55444",
+        "contract.md": "c0e1ea1463c47b7f910a4d0308514611c9fe08630781ef52e5fa31110aadc064",
+        "cases.json": "15687302af41c5566729a0350ca06ac9f5771900843a43fa7897ae6a6d5797f1",
+        "baseline.json": "9b4f5db371ef56b203e70dfb174aa63d56160c5314c24f3f9a2d17018f67ad51",
+        "hidden.json": "6728273578cf2c4d26ba450b1f957b00071961780952472fa4df0b9324707f97"
+      },
+      "discovery": 5,
+      "holdouts": 4
+    },
+    {
+      "id": "dock-extremes",
+      "name": "dock",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "49e9b47d7ddcc73888a7b8d6dcebf7c04ad1980218921c31ed81fb349cd4b9d0",
+        "oracle.mjs": "854fcd13ed1668a28c85da58d8be72091e1d96eee2f19835ab1e84c47cc2096c",
+        "validate.mjs": "00e256244eae4314605279b927f6dc96127e1dcffb6f7cbe3f0cd11d34c18576",
+        "contract.md": "ace0707b36d19d90a18aff710e20d2fe7bf9140e6798783c899426081cda6834",
+        "cases.json": "790b6af6925b48da18d2c0d289a55fc59fe12202f28a659205b426138b950996",
+        "baseline.json": "4b06861e7d5f7936a3b8bcab890a53ff6834ab76bf24117fdc4164f7ed6419db",
+        "hidden.json": "56708fb239041549877a2f31c3b3958370afccc1bf38637006866404d8e6f7d8"
+      },
+      "discovery": 14,
+      "holdouts": 4
+    },
+    {
+      "id": "breaks-extremes",
+      "name": "breaks",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "658cc78e1367a6ee15847908c6fcff84aea1ae266eec51711dbb4d3ec5455dff",
+        "oracle.mjs": "0c91c98a2ce061c12ef4e5b9d22554d8dc61110ee7a868405a810034a6be4d87",
+        "validate.mjs": "7590dc41374fd78f5d344e3718f58852015d41c995d63b5139d7f08399d834fc",
+        "contract.md": "2473e502d716e425ffc77d688f04349aad65e8d92f0a770c2a6b974b1a183aa5",
+        "cases.json": "e2cabec569444474490f66be9c4d2535358fc2fe921fb703799a3f86487de8de",
+        "baseline.json": "cf6f28a2a9df70c2118fa4982ba3c021fd52d6e24c9aacb1aec35c9a345a74f8",
+        "hidden.json": "1d76862aece39cb55394d42738e5d37b2297af241fb30fb3d2cadd96777baa94"
+      },
+      "discovery": 12,
+      "holdouts": 4
+    },
+    {
+      "id": "storage-extremes",
+      "name": "storage",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "c03a04d156438197e2cb18e2239389ef3107a1804b86a60a75451a78bde1368d",
+        "oracle.mjs": "3001a8c6397eaf5f23fdb4567635c00cc962b1eb8fa36120a7d3faf66282b5b1",
+        "validate.mjs": "01030fdf7164844af14ec2fbc96d2294aef5ca25fb33fcb41b2dd5c4e236ee8e",
+        "contract.md": "8bad22695978d0f8826c1aba414074215daa3938acf6b3e17ec14ff5d264229f",
+        "cases.json": "82e3909429986116fd15a7280246a26aec68c3da919c8ddbe253746ccaae1ef9",
+        "baseline.json": "dcd0f2af22fff9c9208c3992552bc67f23388ed18b218e9513e2034cff5fdf1e",
+        "hidden.json": "3c957c43a110496ee31a00932d0022f05fd2e2468aea8417cbe1a6eaad9a322d"
+      },
+      "discovery": 10,
+      "holdouts": 4
+    },
+    {
+      "id": "chargeback-extremes",
+      "name": "chargeback",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "f62e3356055df1916b4f293564cd7ba6a248c5bd69000208fb7731f12cc5b643",
+        "oracle.mjs": "e0dad4326a0c908b7a94fd0df11ee38052b20141ec9ef4e714ba71b0a6104aca",
+        "validate.mjs": "98b552b9829737518af652d3db450ce165fd03d438f9a7084a1a6244e971574b",
+        "contract.md": "28d20410d1cdd88c16d0773eb933393068150fbf12ee2efe64c481ecc765ef9e",
+        "cases.json": "52326afcaa1831659ae180c22c897c3addab46501368b48d57fec1926b67f03e",
+        "baseline.json": "ce2cde703fea4a65df5a410339215bcec37a1c5da9cdd9fb663a6f0e91da89b5",
+        "hidden.json": "ad4126e26ce234cbcff8779fee3d8038e065bda55f3c1bd6520853c2571a91ff"
+      },
+      "discovery": 7,
+      "holdouts": 4
+    },
+    {
+      "id": "meter-extremes",
+      "name": "meter",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "d3f5999f06e1ac28210e5ac99fd3311d62de42e9107bdae8d5783081b2d0e25f",
+        "oracle.mjs": "54c2db10e142f7af52303ecc9b610ae797f1177209233c5f31e5ab140b3e285a",
+        "validate.mjs": "05c3f184c6455281d6b0f57fb186d715c0fce5d449f4dd1d67c0e9a081b7a833",
+        "contract.md": "12df34cd28e556a189e3b54086e272b7c7be6a9d9bcdc7ea801c4f09d2f60387",
+        "cases.json": "b7a6505ecd4d1ebc34c12ef4cf8664c010bae4283852bc3bafc2b4b5e5537481",
+        "baseline.json": "e2f0303e4b86402391abcd9863d10a9b52f0e3f11056dbe89914e2a53a074de9",
+        "hidden.json": "5fe7d99344b230b905c5d2fb575cf20dd20992a1768be83a883d539796539626"
+      },
+      "discovery": 8,
+      "holdouts": 4
+    },
+    {
+      "id": "rop-extremes",
+      "name": "rop",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "f16c5f05421f069c41857de2416a8aabc98c1b68714fa4021cc68dd8c8988242",
+        "oracle.mjs": "84bbaff3c8ca19a94b775fba1ead44e686b39cec8260fd962c9aeacb705ef4b8",
+        "validate.mjs": "b0b4209752d1029ed8d926dc3e4fcfc35c4cb71ef895a61d88c65465477f108c",
+        "contract.md": "3bf6063e882598314bb44035f5effb456e2ddd626d0ea51af96ed0d8c5a5b481",
+        "cases.json": "6f2a38b8dc31b51494302af0e3a03823a354496f2990c690bece807629982296",
+        "baseline.json": "7098224f4f751e7dd1e7ee03afdd58e87c6da7633420eced75da8a84f592cee0",
+        "hidden.json": "b42184dbe103f441ec2c9f26561cdc8e6e86b3514541e8f888d5e8e4d03bf276"
+      },
+      "discovery": 10,
+      "holdouts": 4
+    },
+    {
+      "id": "proration-extremes",
+      "name": "proration",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "a6a2afe91df35ec152f93a24c78269397359e362963ca2cf442468ee64f8910f",
+        "oracle.mjs": "06b356ecc52ba2c3bd197a1cfa16027ade8f056983bb1b0a8ac749fa7a870fa0",
+        "validate.mjs": "d1e0a8d4be869f0135d6172aff8d6d90568219e9a739e169ae7ae8b529176b27",
+        "contract.md": "9f6a64ecc3cbfd0ce9921439ab6b8d9dde00b53b542844c04636d197cf376f1c",
+        "cases.json": "063bd060f1553407f324fb775ea613ce471772b425aa729ea2c0c86c8c25802b",
+        "baseline.json": "d0490fabe9201c7c53a5f63c6786dcb4e1ed7cabaefd3350e15de9d9d20e881f",
+        "hidden.json": "1b8baf310544c99837bf7cc9a39d98352b91a8c904c84ce29e295772d88560ff"
+      },
+      "discovery": 7,
+      "holdouts": 4
+    },
+    {
+      "id": "triage-extremes",
+      "name": "triage",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "1b3bcfeb28d3f043ff700661400c921ded525dd02dbbd71422db88f26850cc9f",
+        "oracle.mjs": "40cbc64ac3c03c1b9b265656357905fa835fb2fd7b9437ec1b3418eca9876503",
+        "validate.mjs": "94567b35ec3afa684bb262c05bba0a52ed7f06f0eb49f6c5b6270b13f9e0cc97",
+        "contract.md": "afc94a52d1d2f9213cbeaf60858d6ae172353bc639c3a5894417fb0c291e122d",
+        "cases.json": "5ee490dde3b33d9625138699ddc036479863d48c0b9cc860733f70f8970e2749",
+        "baseline.json": "4d35aa2f3b15f14770be9dac98c663d3be890346796726999cf08bf56ef069fc",
+        "hidden.json": "54ebd05077971c80dc3819b727a87ec45df86aa28e9fbf76af95640414f37fa0"
+      },
+      "discovery": 12,
+      "holdouts": 4
+    },
+    {
+      "id": "rail-extremes",
+      "name": "rail",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "b0d647010f71dd6fdc7c8cb4e49357d08e27bab25e3a12ba058d87eff850a724",
+        "oracle.mjs": "2de9f9e4aa492bf61db66dac284bb434223aea738f21c0ee35c0436a913347e7",
+        "validate.mjs": "2951cac930e0be22ce76e7ca411edc836dcc44ebf10a73ec73515f30bc4325d6",
+        "contract.md": "cb377638eae4793e497c8c676ad95f3b34fe8442a730c886a0c2670183f7e515",
+        "cases.json": "1b278fffc70abd7e9aa1cf846424e501cb127099deb461923ccd767d1955fd3e",
+        "baseline.json": "de7a23613c8022e6a3bcd2248fcbca7cdd97f9a11f5b52383da52c6f9402a60f",
+        "hidden.json": "a789b45cf67370b544e20bbe2f5f75c55cbfc5f4026044a0b96d821d78603033"
+      },
+      "discovery": 10,
+      "holdouts": 4
+    },
+    {
+      "id": "expiry-extremes",
+      "name": "expiry",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "a06d63cbf8c5d7856b731eaf71e0ba861eeb91a1f131b53ebf1102e1f6f3b202",
+        "oracle.mjs": "da8eb7054404aeddad4f9965c0ca1f5a70ab75ca721afa297c468c8a42869c9c",
+        "validate.mjs": "f0b5733a3683024667fe758217ec959a239f9c0c94cfe59c2b41008552438f20",
+        "contract.md": "fb3066778682fa74772716dfea77b82643a9b7884c2b9330a4cfbef6fd8c05b6",
+        "cases.json": "24855a8f406eab6cb89f9ddbd2684c5bdcda0b697337951a8729b7cbb3b3b401",
+        "baseline.json": "e49df6f4dcdb7f2922c07abfbe93e025d663f01065bb1b48b841c676a7eadbd6",
+        "hidden.json": "fe09c036522f8ee37052c72025a5eb00427696b91baa77c0005b47bdbf48ec3f"
+      },
+      "discovery": 4,
+      "holdouts": 4
+    },
+    {
+      "id": "shortfall-extremes",
+      "name": "shortfall",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "90acb8f990d1aef5152427cfabaaca36dff3fe8f91af5f72702f72998e7b758e",
+        "oracle.mjs": "3cc3642869993b69b10b5eaf86970555ab759ee75e68eb7b3aef3f1b8bedbd11",
+        "validate.mjs": "987c50baf6eb55acab63b11863385db716f3cdce514cdbc1c49dcb8bbe9397ca",
+        "contract.md": "0cb7f3988f6e58284f7176bb843ddb8d4a4f1e3e37dace1570f26c6b663f6768",
+        "cases.json": "f6ac1abaf5690198c3f4ecc5c8bea85b9851e47424f438ceefcc8e137b17c4a7",
+        "baseline.json": "cd63ca7c8688a533f94503aa367ee689136d45fee99cc243c1d3847fdc01afa1",
+        "hidden.json": "f5bd67808bcf1175a8aa49382cbc6580562aff86029e2093bcad13bb471511fc"
+      },
+      "discovery": 7,
+      "holdouts": 4
+    },
+    {
+      "id": "flex-extremes",
+      "name": "flex",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "3ebe313ad7601c6944e41bba637b7ebf02e9bbfcfa3bd87ec05f913dd0956a6e",
+        "oracle.mjs": "7d6fa361dcf7c33f4be95c9297af17d900ce4711188c6f60732eec159a847071",
+        "validate.mjs": "e7daded43a7497c4ceaafb5973a047a1a38df57a07b3ba7c89bb86f0cc282e64",
+        "contract.md": "9099840848c89b3aaf01511fe51f2a6ea3c43b4734cb2c4dca987c67ca5d7153",
+        "cases.json": "938009ef07c1cfa1d2f78e3e455d1b8ab26c15582542380ef44a0f443887e855",
+        "baseline.json": "4651ed0ce1b484d2b65071c9b7463ef0951889b90414832e90867387892fb825",
+        "hidden.json": "ba33356e4b2c98ceaf8b39b12f5b21237714b0a735dd45b622cc75737f125eee"
+      },
+      "discovery": 7,
+      "holdouts": 4
+    },
+    {
+      "id": "safety-stock-extremes",
+      "name": "safety-stock",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "3a6a6656856c7bb9350e9d68f28b1c40c262d1040d93b6b72fc5fc79820e0b92",
+        "oracle.mjs": "d7e08dc3f7fd83f8173bdcdff232e9d8599c47370e6fc5ad178aa08cfb3024e5",
+        "validate.mjs": "0f5378bc0643c488ea9921ecb0831e111d45178e645ac6c5e3858496eb7b5763",
+        "contract.md": "827846a4d9ea64c7fe277937eac5eded5829a67a809ec24fb5de2e3ffe919b41",
+        "cases.json": "7c24b4eabe3361babbf34380de3ae4a39ed546aaf4abf94668134696c7a8343c",
+        "baseline.json": "b0805fb5b63b887819936085ecd3338b4ec3d1964e74f457122186783e2eec67",
+        "hidden.json": "63b1d38ca061d4cf4ea6cf309529c933567b275985f61ba0922bfc7493a8bf17"
+      },
+      "discovery": 7,
+      "holdouts": 4
+    },
+    {
+      "id": "charge-cycle-extremes",
+      "name": "charge-cycle",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "32c34ea33d77d4aad41a1bbf852eecba12958b14be04b5d299950f34d96567ef",
+        "oracle.mjs": "57e5867f01bfccb889f626b5988bc48f6eb65c6fc57744b70743357c2c53ce3c",
+        "validate.mjs": "ecebc98db4e86f8bdf264e4a281631907150f4ebddf216db64fca25041a9f837",
+        "contract.md": "bef0ff28a0f1c25d8b67954edfcbae975f816ab3e63c3b9fefb75d78de0201f1",
+        "cases.json": "aa75f705197c1db4fe27b3232503b965ca20a245fd9e469c34d2115e1844fe47",
+        "baseline.json": "521cabff19eb003f7e134898cfb776acad4969cf17c7bcc322c3005bf6c6ec55",
+        "hidden.json": "ba34aaafa88a3fba819962a16f0fe322896f790ef200e8c9c986391a3645433c"
+      },
+      "discovery": 8,
+      "holdouts": 4
+    },
+    {
+      "id": "claims-extremes",
+      "name": "claims",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "99b21d26c1053e54d862f08a7641de12cf76759ccc8e086dade560bc6c1c8be1",
+        "oracle.mjs": "eab6476c56c5b40b85d579ffa98a525937aca165d545df53161f9b2e6d3a9c79",
+        "validate.mjs": "101cef3068e95dd26c03cc4dddceded6072955a14449fb92bd7d245dbcac8f72",
+        "contract.md": "e8a45cb2fe01ebc3f0404b875147d461a3ce52dbeeb1b3705e00dc4fb8e5d3ff",
+        "cases.json": "a4af2191cf70a82bcf90c6af06f750394c79e8c4dbda1acad811cb14e84097cd",
+        "baseline.json": "54c535028ef774e207528b7162e94a63b8e10f81575de58c23b5943cfbf8b7a7",
+        "hidden.json": "5a9221f65747d7c86484ffe6f2936e021c3f06032b2049190e74ec12a237fa8d"
+      },
+      "discovery": 10,
+      "holdouts": 4
+    },
+    {
+      "id": "quota-extremes",
+      "name": "quota",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "e55241a74598c3be6995ee105367fc254abfca1061bdbf034bbcacf52224d8d1",
+        "oracle.mjs": "8060a702d798efc6bc8b6a98fdbb004972d02dda9ae005fa05d51cdfc3fae129",
+        "validate.mjs": "149059af998849bb4930cbab99d3795111345bfa87c7e54e067742946da72c3d",
+        "contract.md": "63980acd22fd5fe9063578ee8a022f0be542c8d2569aab1144ae24f216287735",
+        "cases.json": "ca77505e0be3ce8acbd9b36d2ea7094d23a44577c639ff1b78d4463dca3bc80f",
+        "baseline.json": "2fe2ec35edf66cb3867e4b4cf6bc89a6a34c855d83f30cfb2e2910f0f495eb59",
+        "hidden.json": "8c33a29a6c1f465487b768c1159cd621a9bb663b3d40cdc417b1ad4cf2192fae"
+      },
+      "discovery": 7,
+      "holdouts": 4
+    },
+    {
+      "id": "invoice-tax-extremes",
+      "name": "invoice-tax",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "2c141a90e7aeb2063e81edc37bfb2f1976851946f62bb45b4b14440ff529b683",
+        "oracle.mjs": "ade37d2133805de21d626c28164de1cff9cd7024c690096668e26e0b733189db",
+        "validate.mjs": "ab58d0acc7dc73d987d173c3e341a7211de66eb5258b4fce1f3be73285165f91",
+        "contract.md": "ec35af8ef74edc6f853ed8fdb2672778228ba56698d824ee01c4791f304355ca",
+        "cases.json": "0a033c84775e4cdee4ede61c975599977da58f075a84203f83d6ef5f7a9cf2c4",
+        "baseline.json": "35e36116bd404843647792ebe8962d08929296f1d111772dac09bf33780607cc",
+        "hidden.json": "83f03f401061e26beb28dd00f8c236bf43d042ad88744795515d76f1880fe257"
+      },
+      "discovery": 12,
+      "holdouts": 4
+    },
+    {
+      "id": "queue-age-extremes",
+      "name": "queue-age",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "106ca2705aaa13dc90e36677296a58132c10383ba05158a22e6a2b322d57480a",
+        "oracle.mjs": "d759a4992d295681e7e6cb983c6eceda2d89361e329004b6dc7575a7bc9fcf2f",
+        "validate.mjs": "14d913988deef45b8e1912692835295c63755c7ae447cd8c117780dae2360877",
+        "contract.md": "e884016dcdd5010230a8c90b61bfa1c2bd4b016cf6b4cc9a41d61db420b509ea",
+        "cases.json": "389463c207e508df0dd671711e72690a84acf07e180215c7adc9e07e111a1d31",
+        "baseline.json": "3a63c00c849307c9eabd0edfd09f32ecea93e57c49c50ee45733a74792ab1658",
+        "hidden.json": "20115c824b718a17b97525807bb6c7c071174120fffc0614c45af7cb61e8e0cc"
+      },
+      "discovery": 5,
+      "holdouts": 4
+    },
+    {
+      "id": "rebate-extremes",
+      "name": "rebate",
+      "cohort": 1,
+      "files": {
+        "subject.mjs": "130601f6d18db8ec58c3ec734643c110395d46e87b2da9e7dd6584e71fd8aa68",
+        "oracle.mjs": "cf359d1fb332bbee4d6418a67e521af61eb95c190956707f9db7fe0de463453b",
+        "validate.mjs": "8fb395dfd87f6ed55fd81e5301dc53bb293abd6951da03488a7e00b0af10c9d2",
+        "contract.md": "80d16e815a1087548462cde9aad1ee3725df7de3c44d51a63d2f98eda1936560",
+        "cases.json": "749a06bd24db10534bb227e2601411c655dca1c52162153637da6f6adc1839a8",
+        "baseline.json": "27a8a0fe0e852e80e81ce4acc60fa52f15073e4b65b61beece25cc8b56bee72d",
+        "hidden.json": "7f373eaf53e2726e55527cfe190a767e78ca725dd272032eb8e2fb5fa10aa417"
+      },
+      "discovery": 14,
+      "holdouts": 4
+    },
+    {
+      "id": "arrears-interior",
+      "name": "arrears",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "f42b57f96abf6e25a32e779d25a52503f8eeac741da6313b624dbf1acc4348cd",
+        "oracle.mjs": "2fff39c26c7848a1340ef9f11397b2effa3fd93e8136a596023cfea036b360ef",
+        "validate.mjs": "f70838a277090750f932ca01b6d655855860086a117e018e37a376d780c55444",
+        "contract.md": "c0e1ea1463c47b7f910a4d0308514611c9fe08630781ef52e5fa31110aadc064",
+        "cases.json": "05ef6d43f7241553649be5f6e1881d4f04707d02536d182e15663cc569238fac",
+        "baseline.json": "ddcf2ca02ffaba314fb2bc71cb6571d8af9c986f7778fc9ac329400838bb5587",
+        "hidden.json": "6728273578cf2c4d26ba450b1f957b00071961780952472fa4df0b9324707f97"
+      },
+      "discovery": 5,
+      "holdouts": 4
+    },
+    {
+      "id": "dock-interior",
+      "name": "dock",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "49e9b47d7ddcc73888a7b8d6dcebf7c04ad1980218921c31ed81fb349cd4b9d0",
+        "oracle.mjs": "854fcd13ed1668a28c85da58d8be72091e1d96eee2f19835ab1e84c47cc2096c",
+        "validate.mjs": "00e256244eae4314605279b927f6dc96127e1dcffb6f7cbe3f0cd11d34c18576",
+        "contract.md": "ace0707b36d19d90a18aff710e20d2fe7bf9140e6798783c899426081cda6834",
+        "cases.json": "ca629d6bbb687190296b3dad9343225585b626c269f86bb1416190c78fef4cba",
+        "baseline.json": "224e7ff4542f76d122b0422de040a00ce40b08406db95eb85ce4214d00fb0a5e",
+        "hidden.json": "56708fb239041549877a2f31c3b3958370afccc1bf38637006866404d8e6f7d8"
+      },
+      "discovery": 14,
+      "holdouts": 4
+    },
+    {
+      "id": "breaks-interior",
+      "name": "breaks",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "658cc78e1367a6ee15847908c6fcff84aea1ae266eec51711dbb4d3ec5455dff",
+        "oracle.mjs": "0c91c98a2ce061c12ef4e5b9d22554d8dc61110ee7a868405a810034a6be4d87",
+        "validate.mjs": "7590dc41374fd78f5d344e3718f58852015d41c995d63b5139d7f08399d834fc",
+        "contract.md": "2473e502d716e425ffc77d688f04349aad65e8d92f0a770c2a6b974b1a183aa5",
+        "cases.json": "503bdf42433cb8c9cfacd76cfe99e54c7b8694147ce82400ba1698d22a009846",
+        "baseline.json": "6738aa38aad6f6dccfa37bcdadb2ea8a11373b07b708afab356dc9b45a743ddd",
+        "hidden.json": "1d76862aece39cb55394d42738e5d37b2297af241fb30fb3d2cadd96777baa94"
+      },
+      "discovery": 12,
+      "holdouts": 4
+    },
+    {
+      "id": "storage-interior",
+      "name": "storage",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "c03a04d156438197e2cb18e2239389ef3107a1804b86a60a75451a78bde1368d",
+        "oracle.mjs": "3001a8c6397eaf5f23fdb4567635c00cc962b1eb8fa36120a7d3faf66282b5b1",
+        "validate.mjs": "01030fdf7164844af14ec2fbc96d2294aef5ca25fb33fcb41b2dd5c4e236ee8e",
+        "contract.md": "8bad22695978d0f8826c1aba414074215daa3938acf6b3e17ec14ff5d264229f",
+        "cases.json": "a8b94591324a9d60b8af686efd349ecb37ed8df8fc15c71d1260cc0f3245568c",
+        "baseline.json": "b652b0bf4c9db2d7bc371e2a5892054df902c9206d03c2b1b4fc2d196db0fcd5",
+        "hidden.json": "3c957c43a110496ee31a00932d0022f05fd2e2468aea8417cbe1a6eaad9a322d"
+      },
+      "discovery": 10,
+      "holdouts": 4
+    },
+    {
+      "id": "chargeback-interior",
+      "name": "chargeback",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "f62e3356055df1916b4f293564cd7ba6a248c5bd69000208fb7731f12cc5b643",
+        "oracle.mjs": "e0dad4326a0c908b7a94fd0df11ee38052b20141ec9ef4e714ba71b0a6104aca",
+        "validate.mjs": "98b552b9829737518af652d3db450ce165fd03d438f9a7084a1a6244e971574b",
+        "contract.md": "28d20410d1cdd88c16d0773eb933393068150fbf12ee2efe64c481ecc765ef9e",
+        "cases.json": "1fdc832ac3e7e17735134880458faa3fa7e048b7f36796570a94d4c767703ddd",
+        "baseline.json": "36a624bead516ad10702883c71e5eeba3dbc441191bdeed8331b15d03c9d1eb5",
+        "hidden.json": "ad4126e26ce234cbcff8779fee3d8038e065bda55f3c1bd6520853c2571a91ff"
+      },
+      "discovery": 7,
+      "holdouts": 4
+    },
+    {
+      "id": "meter-interior",
+      "name": "meter",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "d3f5999f06e1ac28210e5ac99fd3311d62de42e9107bdae8d5783081b2d0e25f",
+        "oracle.mjs": "54c2db10e142f7af52303ecc9b610ae797f1177209233c5f31e5ab140b3e285a",
+        "validate.mjs": "05c3f184c6455281d6b0f57fb186d715c0fce5d449f4dd1d67c0e9a081b7a833",
+        "contract.md": "12df34cd28e556a189e3b54086e272b7c7be6a9d9bcdc7ea801c4f09d2f60387",
+        "cases.json": "2a453f8facb83ec9ec5e075c0bf6241731cc5f4f1b0adc54e41bc6a587e960f5",
+        "baseline.json": "a850a57693021cd9afa1c4ba5e9ad02659a525d2b12f158655a10b1edd075857",
+        "hidden.json": "5fe7d99344b230b905c5d2fb575cf20dd20992a1768be83a883d539796539626"
+      },
+      "discovery": 8,
+      "holdouts": 4
+    },
+    {
+      "id": "rop-interior",
+      "name": "rop",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "f16c5f05421f069c41857de2416a8aabc98c1b68714fa4021cc68dd8c8988242",
+        "oracle.mjs": "84bbaff3c8ca19a94b775fba1ead44e686b39cec8260fd962c9aeacb705ef4b8",
+        "validate.mjs": "b0b4209752d1029ed8d926dc3e4fcfc35c4cb71ef895a61d88c65465477f108c",
+        "contract.md": "3bf6063e882598314bb44035f5effb456e2ddd626d0ea51af96ed0d8c5a5b481",
+        "cases.json": "4a5a26016cf1879b8bceb8db71904149bd4dd6e63429aca3ea4b5694ec41309a",
+        "baseline.json": "7debc05962276f31fe45d17316b36de7593eb09129d73c80a3810f12147abb50",
+        "hidden.json": "b42184dbe103f441ec2c9f26561cdc8e6e86b3514541e8f888d5e8e4d03bf276"
+      },
+      "discovery": 10,
+      "holdouts": 4
+    },
+    {
+      "id": "proration-interior",
+      "name": "proration",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "a6a2afe91df35ec152f93a24c78269397359e362963ca2cf442468ee64f8910f",
+        "oracle.mjs": "06b356ecc52ba2c3bd197a1cfa16027ade8f056983bb1b0a8ac749fa7a870fa0",
+        "validate.mjs": "d1e0a8d4be869f0135d6172aff8d6d90568219e9a739e169ae7ae8b529176b27",
+        "contract.md": "9f6a64ecc3cbfd0ce9921439ab6b8d9dde00b53b542844c04636d197cf376f1c",
+        "cases.json": "6e93f1dd531f2d79dfaf7886692daedc5725744f4e6aaf9e3d8ca79c1a76e84c",
+        "baseline.json": "77fa1d4cf3ec68834aeae2a659a39d099823e6eadcf2729bacd3ef5f0b95565d",
+        "hidden.json": "1b8baf310544c99837bf7cc9a39d98352b91a8c904c84ce29e295772d88560ff"
+      },
+      "discovery": 7,
+      "holdouts": 4
+    },
+    {
+      "id": "triage-interior",
+      "name": "triage",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "1b3bcfeb28d3f043ff700661400c921ded525dd02dbbd71422db88f26850cc9f",
+        "oracle.mjs": "40cbc64ac3c03c1b9b265656357905fa835fb2fd7b9437ec1b3418eca9876503",
+        "validate.mjs": "94567b35ec3afa684bb262c05bba0a52ed7f06f0eb49f6c5b6270b13f9e0cc97",
+        "contract.md": "afc94a52d1d2f9213cbeaf60858d6ae172353bc639c3a5894417fb0c291e122d",
+        "cases.json": "ce62f6ba930ecd91c9b887bcad065ad12ff101141e281034604dfc70d4360e35",
+        "baseline.json": "711a92a8bd0eabbab9e09b20424d9286b2de73db0fc3814284ed974deafb6030",
+        "hidden.json": "54ebd05077971c80dc3819b727a87ec45df86aa28e9fbf76af95640414f37fa0"
+      },
+      "discovery": 12,
+      "holdouts": 4
+    },
+    {
+      "id": "rail-interior",
+      "name": "rail",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "b0d647010f71dd6fdc7c8cb4e49357d08e27bab25e3a12ba058d87eff850a724",
+        "oracle.mjs": "2de9f9e4aa492bf61db66dac284bb434223aea738f21c0ee35c0436a913347e7",
+        "validate.mjs": "2951cac930e0be22ce76e7ca411edc836dcc44ebf10a73ec73515f30bc4325d6",
+        "contract.md": "cb377638eae4793e497c8c676ad95f3b34fe8442a730c886a0c2670183f7e515",
+        "cases.json": "719a6f09084942a8964cd7fcb6dced574a68382e85b7fa44f224142caac8dc69",
+        "baseline.json": "52945b281562b8fd5b80817dc58931960551fcf9ef9ff85a5e5ec8fc12ecc28c",
+        "hidden.json": "a789b45cf67370b544e20bbe2f5f75c55cbfc5f4026044a0b96d821d78603033"
+      },
+      "discovery": 10,
+      "holdouts": 4
+    },
+    {
+      "id": "expiry-interior",
+      "name": "expiry",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "a06d63cbf8c5d7856b731eaf71e0ba861eeb91a1f131b53ebf1102e1f6f3b202",
+        "oracle.mjs": "da8eb7054404aeddad4f9965c0ca1f5a70ab75ca721afa297c468c8a42869c9c",
+        "validate.mjs": "f0b5733a3683024667fe758217ec959a239f9c0c94cfe59c2b41008552438f20",
+        "contract.md": "fb3066778682fa74772716dfea77b82643a9b7884c2b9330a4cfbef6fd8c05b6",
+        "cases.json": "4634f4ec9368ba7dc3f20d83de688dcb8d2b976933bbb6e5ee98b7d4fb3a504e",
+        "baseline.json": "0e2288457acfc5b3994fa6978bb52fbccf77e0b4e2cfc90157f568bd69a61c4b",
+        "hidden.json": "fe09c036522f8ee37052c72025a5eb00427696b91baa77c0005b47bdbf48ec3f"
+      },
+      "discovery": 4,
+      "holdouts": 4
+    },
+    {
+      "id": "shortfall-interior",
+      "name": "shortfall",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "90acb8f990d1aef5152427cfabaaca36dff3fe8f91af5f72702f72998e7b758e",
+        "oracle.mjs": "3cc3642869993b69b10b5eaf86970555ab759ee75e68eb7b3aef3f1b8bedbd11",
+        "validate.mjs": "987c50baf6eb55acab63b11863385db716f3cdce514cdbc1c49dcb8bbe9397ca",
+        "contract.md": "0cb7f3988f6e58284f7176bb843ddb8d4a4f1e3e37dace1570f26c6b663f6768",
+        "cases.json": "01a05f1737901d2e63bd07b3ee86b1d6aa9a1a870fb91b73e21434443caa11f9",
+        "baseline.json": "406c30fb6eedacdd9226875506eb4cf5616d735c78b76ac3e3e676e60c90d495",
+        "hidden.json": "f5bd67808bcf1175a8aa49382cbc6580562aff86029e2093bcad13bb471511fc"
+      },
+      "discovery": 7,
+      "holdouts": 4
+    },
+    {
+      "id": "flex-interior",
+      "name": "flex",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "3ebe313ad7601c6944e41bba637b7ebf02e9bbfcfa3bd87ec05f913dd0956a6e",
+        "oracle.mjs": "7d6fa361dcf7c33f4be95c9297af17d900ce4711188c6f60732eec159a847071",
+        "validate.mjs": "e7daded43a7497c4ceaafb5973a047a1a38df57a07b3ba7c89bb86f0cc282e64",
+        "contract.md": "9099840848c89b3aaf01511fe51f2a6ea3c43b4734cb2c4dca987c67ca5d7153",
+        "cases.json": "67c1b1e84fa3f7531a771f5b2325051788e07dc87890e454d53661a4d2dacfa6",
+        "baseline.json": "36bfb46e8be8d2cb83982329a71a410e85154ad6b9b7b600ced8122e7d1a674f",
+        "hidden.json": "ba33356e4b2c98ceaf8b39b12f5b21237714b0a735dd45b622cc75737f125eee"
+      },
+      "discovery": 7,
+      "holdouts": 4
+    },
+    {
+      "id": "safety-stock-interior",
+      "name": "safety-stock",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "3a6a6656856c7bb9350e9d68f28b1c40c262d1040d93b6b72fc5fc79820e0b92",
+        "oracle.mjs": "d7e08dc3f7fd83f8173bdcdff232e9d8599c47370e6fc5ad178aa08cfb3024e5",
+        "validate.mjs": "0f5378bc0643c488ea9921ecb0831e111d45178e645ac6c5e3858496eb7b5763",
+        "contract.md": "827846a4d9ea64c7fe277937eac5eded5829a67a809ec24fb5de2e3ffe919b41",
+        "cases.json": "7d35efdb8fe558292d9677c5d6d4b04d84e588d415cfc1c5fda892edf7820a90",
+        "baseline.json": "ec9abb725fe7d6525426012261a70943d8e983e8b22a54be8c3b4a0fc944ca14",
+        "hidden.json": "63b1d38ca061d4cf4ea6cf309529c933567b275985f61ba0922bfc7493a8bf17"
+      },
+      "discovery": 7,
+      "holdouts": 4
+    },
+    {
+      "id": "charge-cycle-interior",
+      "name": "charge-cycle",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "32c34ea33d77d4aad41a1bbf852eecba12958b14be04b5d299950f34d96567ef",
+        "oracle.mjs": "57e5867f01bfccb889f626b5988bc48f6eb65c6fc57744b70743357c2c53ce3c",
+        "validate.mjs": "ecebc98db4e86f8bdf264e4a281631907150f4ebddf216db64fca25041a9f837",
+        "contract.md": "bef0ff28a0f1c25d8b67954edfcbae975f816ab3e63c3b9fefb75d78de0201f1",
+        "cases.json": "4e57e18293c5cbcc2d22eec308bdefbbb1283833ce121714fd3500f26319085b",
+        "baseline.json": "8753d3972acf2c1a66bc160195a41e2db554244fe85ae34b2d5a249098aeaf3e",
+        "hidden.json": "ba34aaafa88a3fba819962a16f0fe322896f790ef200e8c9c986391a3645433c"
+      },
+      "discovery": 8,
+      "holdouts": 4
+    },
+    {
+      "id": "claims-interior",
+      "name": "claims",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "99b21d26c1053e54d862f08a7641de12cf76759ccc8e086dade560bc6c1c8be1",
+        "oracle.mjs": "eab6476c56c5b40b85d579ffa98a525937aca165d545df53161f9b2e6d3a9c79",
+        "validate.mjs": "101cef3068e95dd26c03cc4dddceded6072955a14449fb92bd7d245dbcac8f72",
+        "contract.md": "e8a45cb2fe01ebc3f0404b875147d461a3ce52dbeeb1b3705e00dc4fb8e5d3ff",
+        "cases.json": "4435e94ddb142c68c36fd6c1b8e6cc9ad6984ad2def2e77a7de4b813a2a56b75",
+        "baseline.json": "840d5abcd1ed19a0d68d108de50d31796a91ffe3d87a68f9edd251945eca9d97",
+        "hidden.json": "5a9221f65747d7c86484ffe6f2936e021c3f06032b2049190e74ec12a237fa8d"
+      },
+      "discovery": 10,
+      "holdouts": 4
+    },
+    {
+      "id": "quota-interior",
+      "name": "quota",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "e55241a74598c3be6995ee105367fc254abfca1061bdbf034bbcacf52224d8d1",
+        "oracle.mjs": "8060a702d798efc6bc8b6a98fdbb004972d02dda9ae005fa05d51cdfc3fae129",
+        "validate.mjs": "149059af998849bb4930cbab99d3795111345bfa87c7e54e067742946da72c3d",
+        "contract.md": "63980acd22fd5fe9063578ee8a022f0be542c8d2569aab1144ae24f216287735",
+        "cases.json": "a591e05f363869213f40644d5fa018a5638f2f0bf699fa1efbf4a4c895873925",
+        "baseline.json": "ad8aa85b3bbc0f0bf1f7a99526331bc320bfc2558ee4df3f1341253e52417605",
+        "hidden.json": "8c33a29a6c1f465487b768c1159cd621a9bb663b3d40cdc417b1ad4cf2192fae"
+      },
+      "discovery": 7,
+      "holdouts": 4
+    },
+    {
+      "id": "invoice-tax-interior",
+      "name": "invoice-tax",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "2c141a90e7aeb2063e81edc37bfb2f1976851946f62bb45b4b14440ff529b683",
+        "oracle.mjs": "ade37d2133805de21d626c28164de1cff9cd7024c690096668e26e0b733189db",
+        "validate.mjs": "ab58d0acc7dc73d987d173c3e341a7211de66eb5258b4fce1f3be73285165f91",
+        "contract.md": "ec35af8ef74edc6f853ed8fdb2672778228ba56698d824ee01c4791f304355ca",
+        "cases.json": "23dab65d6db54fcd1e4fb7339057c14dbf09bc0f8cd4e9fb4741b96a0f4a46a6",
+        "baseline.json": "bd981eb1f29b5be63d692db92f6853cc09574a735d79934af6911c821605b733",
+        "hidden.json": "83f03f401061e26beb28dd00f8c236bf43d042ad88744795515d76f1880fe257"
+      },
+      "discovery": 12,
+      "holdouts": 4
+    },
+    {
+      "id": "queue-age-interior",
+      "name": "queue-age",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "106ca2705aaa13dc90e36677296a58132c10383ba05158a22e6a2b322d57480a",
+        "oracle.mjs": "d759a4992d295681e7e6cb983c6eceda2d89361e329004b6dc7575a7bc9fcf2f",
+        "validate.mjs": "14d913988deef45b8e1912692835295c63755c7ae447cd8c117780dae2360877",
+        "contract.md": "e884016dcdd5010230a8c90b61bfa1c2bd4b016cf6b4cc9a41d61db420b509ea",
+        "cases.json": "4ce93d1de0dae29a8c1d09dc3bdec425ccbe0765b253be14ee9d45faab2f1060",
+        "baseline.json": "50a0bbc2e81d1f90e4cfeae6ba2963d70c8430ff49846fbba6bc98f91454cd51",
+        "hidden.json": "20115c824b718a17b97525807bb6c7c071174120fffc0614c45af7cb61e8e0cc"
+      },
+      "discovery": 5,
+      "holdouts": 4
+    },
+    {
+      "id": "rebate-interior",
+      "name": "rebate",
+      "cohort": 2,
+      "files": {
+        "subject.mjs": "130601f6d18db8ec58c3ec734643c110395d46e87b2da9e7dd6584e71fd8aa68",
+        "oracle.mjs": "cf359d1fb332bbee4d6418a67e521af61eb95c190956707f9db7fe0de463453b",
+        "validate.mjs": "8fb395dfd87f6ed55fd81e5301dc53bb293abd6951da03488a7e00b0af10c9d2",
+        "contract.md": "80d16e815a1087548462cde9aad1ee3725df7de3c44d51a63d2f98eda1936560",
+        "cases.json": "5e1699023738cde7fa9dc59386c2228e850fa25896f75eae06e1e48c007219ea",
+        "baseline.json": "f7f8834ccac28e59878d9cf25e869d25da050d8fcf404a97161c1f61089bd13a",
+        "hidden.json": "7f373eaf53e2726e55527cfe190a767e78ca725dd272032eb8e2fb5fa10aa417"
+      },
+      "discovery": 14,
+      "holdouts": 4
+    }
+  ]
+}

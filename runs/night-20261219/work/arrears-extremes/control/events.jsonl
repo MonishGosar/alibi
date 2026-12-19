@@ -1,0 +1,17 @@
+{"seq":1,"at":"2026-12-19T16:42:52.181Z","key":"configuration"}
+{"seq":2,"at":"2026-12-19T16:42:52.182Z","key":"start/0"}
+{"seq":3,"at":"2026-12-19T16:42:52.251Z","key":"arrears-extremes/probes"}
+{"seq":4,"at":"2026-12-19T16:42:52.542Z","key":"arrears-extremes/reference"}
+{"seq":5,"at":"2026-12-19T16:42:52.683Z","key":"arrears-extremes/discovery/M001"}
+{"seq":6,"at":"2026-12-19T16:42:52.794Z","key":"arrears-extremes/discovery/M002"}
+{"seq":7,"at":"2026-12-19T16:42:52.873Z","key":"arrears-extremes/discovery/M003"}
+{"seq":8,"at":"2026-12-19T16:42:53.019Z","key":"arrears-extremes/discovery/M004"}
+{"seq":9,"at":"2026-12-19T16:42:53.105Z","key":"arrears-extremes/discovery/M005"}
+{"seq":10,"at":"2026-12-19T16:42:53.481Z","key":"arrears-extremes/edges"}
+{"seq":11,"at":"2026-12-19T16:42:53.484Z","key":"arrears-extremes/freeze"}
+{"seq":12,"at":"2026-12-19T16:42:53.575Z","key":"arrears-extremes/holdout/H001"}
+{"seq":13,"at":"2026-12-19T16:42:53.653Z","key":"arrears-extremes/holdout/H002"}
+{"seq":14,"at":"2026-12-19T16:42:53.733Z","key":"arrears-extremes/holdout/H003"}
+{"seq":15,"at":"2026-12-19T16:42:53.818Z","key":"arrears-extremes/holdout/H004"}
+{"seq":16,"at":"2026-12-19T16:42:53.821Z","key":"arrears-extremes/audit"}
+{"seq":17,"at":"2026-12-19T16:42:53.829Z","key":"complete"}

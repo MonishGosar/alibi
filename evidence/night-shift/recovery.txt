@@ -1,0 +1,39 @@
+
+> alibi@1.0.0 drill
+> node scripts/drill.mjs runs/recovery-7443acb5b5
+
+2026-12-19T17:26:57.007Z configuration
+2026-12-19T17:26:57.018Z start/0
+2026-12-19T17:26:57.331Z settlements/probes
+2026-12-19T17:26:58.169Z settlements/reference
+2026-12-19T17:26:58.495Z settlements/discovery/M001
+2026-12-19T17:26:58.716Z settlements/discovery/M002
+2026-12-19T17:26:58.947Z settlements/discovery/M003
+2026-12-19T17:26:59.211Z settlements/discovery/M004
+2026-12-19T17:26:59.475Z settlements/discovery/M005
+2026-12-19T17:26:59.478Z Sent SIGKILL to 124222
+2026-12-19T17:26:59.506Z Confirmed SIGKILL Restarting with the original run directory
+2026-12-19T17:27:04.418Z start/1
+2026-12-19T17:27:04.795Z settlements/discovery/M006
+2026-12-19T17:27:05.003Z settlements/discovery/M007
+2026-12-19T17:27:05.232Z settlements/discovery/M008
+2026-12-19T17:27:05.611Z settlements/discovery/M009
+2026-12-19T17:27:05.903Z settlements/discovery/M010
+2026-12-19T17:27:06.184Z settlements/discovery/M011
+2026-12-19T17:27:06.423Z settlements/discovery/M012
+2026-12-19T17:27:06.683Z settlements/discovery/M013
+2026-12-19T17:27:06.947Z settlements/discovery/M014
+2026-12-19T17:27:07.207Z settlements/discovery/M015
+2026-12-19T17:27:07.470Z settlements/discovery/M016
+2026-12-19T17:27:09.235Z settlements/edges
+2026-12-19T17:27:09.269Z settlements/freeze
+2026-12-19T17:27:09.540Z settlements/holdout/H001
+2026-12-19T17:27:09.876Z settlements/holdout/H002
+2026-12-19T17:27:10.211Z settlements/holdout/H003
+2026-12-19T17:27:10.616Z settlements/holdout/H004
+2026-12-19T17:27:10.914Z settlements/holdout/H005
+2026-12-19T17:27:10.917Z settlements/audit
+2026-12-19T17:27:10.976Z complete
+settlements {"discovery":{"random":10.203939473194929,"total":16,"baseline":6,"single":11,"improved":11,"invalid":0},"holdout":{"random":3.889365641933036,"total":5,"baseline":0,"single":4,"improved":5,"invalid":0}}
+Report: /workspace/work/alibi/runs/recovery-7443acb5b5/report.html
+Verified 16 unique completed discovery experiments. No duplicate completion.

@@ -1,0 +1,28 @@
+[
+  {
+    "target": "chargeback-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Late extension",
+        "assertionFailed": false
+      },
+      {
+        "id": "H002",
+        "name": "Claim cap lost",
+        "assertionFailed": false
+      },
+      {
+        "id": "H003",
+        "name": "Prior reimbursements ignored",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "Early standard deadline",
+        "assertionFailed": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "target": "charge-cycle-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "No capacity cap",
+        "assertionFailed": true
+      },
+      {
+        "id": "H002",
+        "name": "Wrong normal rate",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "Partial charge",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "Zero draw treated as one",
+        "assertionFailed": true
+      }
+    ]
+  }
+]

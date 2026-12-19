@@ -1,0 +1,28 @@
+[
+  {
+    "target": "rebate-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Pre-return tier",
+        "assertionFailed": true
+      },
+      {
+        "id": "H002",
+        "name": "Small orders earn no points",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "Early threshold",
+        "assertionFailed": false
+      },
+      {
+        "id": "H004",
+        "name": "Round instead of floor",
+        "assertionFailed": true
+      }
+    ]
+  }
+]

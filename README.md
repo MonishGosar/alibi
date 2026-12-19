@@ -2,32 +2,46 @@
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=MonishGosar_alibi&metric=alert_status)](https://sonarcloud.io/dashboard?id=MonishGosar_alibi&branch=main)
 
-**What could you break and still ship?** ALIBI changes one expression at a time in isolated copies of a JavaScript function. It looks for changes the current tests miss, selects stronger checks and produces a test-only Git patch. The original module stays untouched.
+**What could you break and still ship?** ALIBI changes a copy of your code, finds mistakes your tests would miss and writes a test patch for review.
 
-![ALIBI case study. All three baseline tests pass even when a payment for invoice A is credited to B. Both totals are $60.](docs/settlement.png)
+[![Watch the 88-second demo. A refund window shrank and every existing test still passed.](evidence/night-shift/poster.png)](https://raw.githubusercontent.com/MonishGosar/alibi/main/evidence/night-shift/demo.mp4)
 
-**ALIBI caught 14 of 14 seeded faults before follow-up** with six new tests per project. All 18 tests passed on the original modules. Replay confirmed assertion failures on 5 settlement, 4 booking and 5 shipping faults. [Inspect the test patches and replays](evidence/selector/).
+**[Watch the narrated demo · 1m 28s](https://raw.githubusercontent.com/MonishGosar/alibi/main/evidence/night-shift/demo.mp4)** · [Morning report](evidence/night-shift/README.md) · [Six-hour log](https://raw.githubusercontent.com/MonishGosar/alibi/main/runs/night-20261219/night-shift.jsonl) · [Full evidence ZIP](https://raw.githubusercontent.com/MonishGosar/alibi/main/evidence/night-shift/evidence.zip)
 
-**Try it.** Run `npm run evidence` after installation and open `runs/recorded/selector.html` offline. Switch invoice order from **B, A** to **A, B**. Both totals stay at $60. Click **Inspect the failing test** to see how a $20 payment can reach the wrong invoice. GitHub Actions includes the reports in the `evidence` artifact.
+A customer can claim a refund through day 60. In a synthetic example we changed the deadline to day 59. The original tests stayed green. Tirion proposed a claim on day 60, when 50 was still owed. The edited code paid zero. [See the test that caught it](runs/night-20261219/work/chargeback-mixed/live/chargeback-mixed/tests.patch) and [its replay](runs/night-20261219/work/chargeback-mixed/live/replay.json).
 
-## What changed?
+## What happened overnight
 
-| Approach | Seeded faults caught |
+On 19 December 2026, Omega ran for **6h 03m 35s without intervention**. A planner proposed edge cases and a builder turned them into inputs. Both used Tirion with local Qwen3 4B. ALIBI checked the proposals, calculated expected results independently, froze six tests per example and replayed each patch on the original and edited code.
+
+| Approach | Seeded faults caught across 20 fresh examples |
 |---|---:|
-| Existing assertions alone | 0 / 14 |
-| Random six per project, expected | 9.1 / 14 |
-| Original selector, [local](evidence/clean/) and [live](evidence/crew/) | 11 / 14 |
-| First six probes per project | 13 / 14 |
-| Revised selector, [local](evidence/selector/) | 14 / 14 |
-| Revised selector, [live Omega and Tirion](evidence/tirion/) | 14 / 14 |
+| Original assertions | 37 / 80 |
+| Add the first six valid probes | 61 / 80 |
+| Add six tests selected without model proposals | 66 / 80 |
+| Add six tests selected with Tirion and Omega | **69 / 80** |
 
-The new selector favors tests that expose additional discovery mutations. When candidates tie, it looks for uncommon behavior such as an output changing after a one-unit adjustment. The previous pilot needed three extra tests after the faults were revealed. The new run needed zero.
+The live suite caught **32 additional faults** over the original tests. Three were unique to the live suite compared with the deterministic control. One shortened the refund window. Two mishandled [equal payments](runs/night-20261219/work/shortfall-mixed/live/shortfall-mixed/tests.patch). The 69 includes original assertions. The generated tests alone caught 61.
 
-The live run used six Tirion calls with local Qwen3 4B. One proposed input passed validation and two were rejected. The live and local runs selected byte-identical patches. The gain came from test selection. Open `runs/recorded/tirion.html` to review the live run.
+After revealing the faults, four extra tests raised detection to **74/80**. [Six gaps remain](evidence/night-shift/README.md#six-checks-for-the-next-review). These are deliberately seeded edits in developer-authored examples, with no production code or customer data.
 
-The three public projects informed development. On a [separate retry scheduler](test/fixtures/retry.json), ALIBI caught **4 of 5** faults and missed a zero-limit fallback. The first six probes caught 1 of 5. These small examples leave generalization open.
+- **Run integrity** · [384 successful calls, 192 verified handoffs and zero interruptions](evidence/night-shift/review.json). All [144 generated tests](evidence/night-shift/test-proof.json) passed on the originals across 24 input pools. Four additional pools reuse policies and are excluded from the table.
+- **Recovery** · In a [separate recorded drill](evidence/night-shift/recovery.txt), the process was killed after experiment five. It resumed at six and finished all 16 once. See the demo at 0:43.
+- **Quality gate** · The [engine revision](https://github.com/MonishGosar/alibi/commit/5b5df5844734d50bb526f61493558a62723d94da) passed SonarQube. The automatic closing lookup failed to connect. A [separate check](evidence/night-shift/sonar-retry.json) confirmed the same pass. No patches were merged.
+- **Verify offline** · Extract the [evidence ZIP](evidence/night-shift/evidence.zip), open `index.html` and follow its README. It includes the original agent handover, per-project reports, frozen inputs, Omega journals, replays, a checksum manifest and the verifier.
 
-[Submission checklist](docs/NIGHT-SHIFT.md) · [Experiment notes](research/NOTES.md) · [Test selection plan](PLAN.md)
+<details>
+<summary>Earlier experiments and the interactive settlement example</summary>
+
+The original pilot caught 11/14 in [local](evidence/clean/) and [live](evidence/crew/) runs. The revised selector caught 14/14 in [local](evidence/selector/) and [live](evidence/tirion/) runs before follow-up. Model suggestions added no detections on these development examples. A separate [retry scheduler](test/fixtures/retry.json) scored 4/5.
+
+Run `npm run evidence` after installation. Open `runs/recorded/selector.html` and reverse the invoice order. The total stays at $60 even when a $20 payment goes to the wrong invoice.
+
+![Settlement example](docs/settlement.png)
+
+[Experiment notes](research/NOTES.md) · [Execution plan](PLAN.md)
+
+</details>
 
 ## Run locally
 
@@ -103,4 +117,6 @@ npm run gate -- runs/demo --github
 
 Use a fresh audit directory after changing commits. The command accepts a completed result from the SonarQube Cloud app for this project and revision. Pending, neutral and stale results cannot prove a pass. After verification run `npm run summary` again if you want the gate displayed in the replay summary. For direct SonarQube Cloud access set `SONAR_PROJECT_KEY` and `SONAR_TOKEN` securely and omit `--github`. Both paths are read-only.
 
-Tirion was the primary coding tool for the [selector revision](research/tirion-selection.json). Codex designed the experiments, reviewed and corrected the generated code, integrated it and ran verification. The earlier prototype was Codex-led. The event requires Tirion as the main coding tool for the entry. Eligibility of the combined project remains unconfirmed and the six-hour unattended demonstration is still outstanding.
+## Tools and authorship
+
+Tirion was the primary coding tool for the [selector revision](research/tirion-selection.json) and supplied [recording and reporting code](runs/night-20261219/proof/recorder-development.json). The earlier prototype was Codex-led. Codex also designed the synthetic examples, reviewed and integrated generated code, and handled verification and presentation. The demo uses local Kokoro narration and excerpts from recorded sessions. See the [Night Shift checklist](docs/NIGHT-SHIFT.md) for entry requirements.

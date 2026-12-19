@@ -1,0 +1,28 @@
+[
+  {
+    "target": "expiry-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Recall skipped",
+        "assertionFailed": true
+      },
+      {
+        "id": "H002",
+        "name": "First item overlooked",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "Keep two extra days",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "Duplicate ages collapsed",
+        "assertionFailed": true
+      }
+    ]
+  }
+]

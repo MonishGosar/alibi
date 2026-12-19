@@ -1,0 +1,28 @@
+[
+  {
+    "target": "storage-extremes",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Ignore free tier",
+        "assertionFailed": true
+      },
+      {
+        "id": "H002",
+        "name": "Drop partial block",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "Ignore discount",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "Clamp credit too soon",
+        "assertionFailed": true
+      }
+    ]
+  }
+]

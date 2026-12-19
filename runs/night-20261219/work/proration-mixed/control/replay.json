@@ -1,0 +1,28 @@
+[
+  {
+    "target": "proration-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Thirty day month",
+        "assertionFailed": false
+      },
+      {
+        "id": "H002",
+        "name": "Round down",
+        "assertionFailed": true
+      },
+      {
+        "id": "H003",
+        "name": "No pauses",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "Refund exceeds paid amount",
+        "assertionFailed": true
+      }
+    ]
+  }
+]

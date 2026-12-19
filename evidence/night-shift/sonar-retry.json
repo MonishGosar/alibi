@@ -1,0 +1,11 @@
+{
+  "project": "MonishGosar_alibi",
+  "revision": "5b5df5844734d50bb526f61493558a62723d94da",
+  "check": 155739287116,
+  "status": "passed",
+  "checkedAt": "2026-12-19T17:26:45.987Z",
+  "scope": "Separate read-only verification on a copy of the final report, after the run closed",
+  "command": "npm run gate -- runs/sonar-after-7443acb5b5 --github",
+  "runtimeFlag": "--use-env-proxy",
+  "originalError": "fetch failed"
+}

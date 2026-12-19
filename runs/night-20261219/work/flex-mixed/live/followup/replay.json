@@ -1,0 +1,28 @@
+[
+  {
+    "target": "flex-mixed",
+    "pristine": "pass",
+    "results": [
+      {
+        "id": "H001",
+        "name": "Ceiling removed",
+        "assertionFailed": true
+      },
+      {
+        "id": "H002",
+        "name": "Unapproved time added",
+        "assertionFailed": false
+      },
+      {
+        "id": "H003",
+        "name": "Undertime forgiven",
+        "assertionFailed": true
+      },
+      {
+        "id": "H004",
+        "name": "Previous balance ignored",
+        "assertionFailed": true
+      }
+    ]
+  }
+]
