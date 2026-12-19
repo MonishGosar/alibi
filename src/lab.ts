@@ -1,3 +1,5 @@
+import { choose } from './selection.js'
+import { features } from './features.js'
 import {randomRate} from './random.js'
 import { findPackageJSON } from 'node:module'
 import { spawnSync } from 'node:child_process'
@@ -72,55 +74,22 @@ export function holdouts(specs: Pick<Mutation,'name'|'from'|'to'>[], original:st
   })
 }
 
-// Shape coverage breaks ties without consulting the evaluation faults.
-function features(c:Check):Set<string> {
-  const out=new Set<string>()
-  const leaves:{path:string; value:string|number}[]=[]
-  function visit(v:unknown,path:string){
-    if ((typeof v==='string'||typeof v==='number') && leaves.length<32) leaves.push({path,value:v})
-    if(Array.isArray(v)) {
-      out.add(path+'#'+Math.min(v.length,3))
-      if(new Set(v.map(x=>JSON.stringify(x))).size<v.length) out.add(path+'#repeat')
-      for(const x of v) visit(x,path+'[]')
-    } else if (v && typeof v==='object'){
-      for(const [k,x] of Object.entries(v)) visit(x,path+'.'+k)
-    } else if(typeof v==='number') out.add(path+'#sign'+Math.sign(v))
-    else if(typeof v==='boolean') out.add(path+'#'+v)
-  }
-  visit(c.input,'in'); visit(c.expected,'out')
-  // Keep relations rather than literal field values so renaming an ID
-  // never purchases an extra slot. Cross with coarse outcome buckets.
-  for(const [i,a] of leaves.entries())for(const b of leaves.slice(i+1)){
-    if(typeof a.value!==typeof b.value)continue
-    const relation=a.value===b.value?'=':typeof a.value==='string'?'≠':a.value<Number(b.value)?'<':'>'
-    out.add(a.path+relation+b.path)
-  }
-  const outcome=[...out].filter(x=>x.startsWith('out')).sort((a,b)=>a.localeCompare(b,'en')).join(',')
-  if(outcome)for(const key of [...out])if(key.startsWith('in'))out.add(outcome+' / '+key)
-  return out
-}
-
-// Greedy set cover over surviving mutants. Spend remaining slots on new shapes,
-// then cases with few overlapping failures. Test count stays within the budget.
-export function select(rows:Trial[], checks:Check[], base:number, budget:number):number[] {
-  const pending=new Set(rows.filter(t=>!t.invalid && !t.failed.some(i=>i<base)))
-  const shapes=checks.map(features)
-  const seen=new Set(shapes.slice(0,base).flatMap(s=>[...s]))
-  const chosen:number[]=[]
-  const remaining=checks.map((_,i)=>i).slice(base)
-  while(remaining.length && chosen.length<budget) {
-    const ranked=remaining.map(i=>({
-      i, kills:[...pending].filter(t=>t.failed.includes(i)).length,
-      novelty:[...shapes[i]].filter(k=>!seen.has(k)).length / Math.sqrt(shapes[i].size+1),
-      cost:JSON.stringify(checks[i].input).length,
-    }))
-    const pick=ranked.sort((a,b)=>b.kills-a.kills || b.novelty-a.novelty || a.cost-b.cost || a.i-b.i)[0].i
-    remaining.splice(remaining.indexOf(pick),1)
-    chosen.push(pick)
-    for(const f of shapes[pick])seen.add(f)
-    for(const row of pending)if(row.failed.includes(pick))pending.delete(row)
-  }
-  return chosen
+// Only the baseline, discovery results and independent contract probes
+// reach the selector. Each distinct failure pattern gets one feature.
+export function select(
+  rows: Trial[], checks: Check[], base: number, budget: number, edges?: string[][],
+): number[] {
+  const failures = checks.map(() => new Set<number>())
+  rows.forEach((trial, index) => {
+    if (!trial.invalid) for (const i of trial.failed) failures[i].add(index)
+  })
+  const facts = checks.map((check, i) => {
+    const set = features(check)
+    set.add('pattern:' + JSON.stringify([...failures[i]]))
+    for (const edge of edges?.[i] ?? []) set.add(edge)
+    return set
+  })
+  return choose(failures, facts, checks.map(c => JSON.stringify(c.input).length), base, budget)
 }
 
 export function score(rows:Trial[],base:number, chosen:number[],checks:Check[]):{score:Score;findings:Finding[]} {

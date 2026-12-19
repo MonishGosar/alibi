@@ -20,7 +20,7 @@ function checkPolicy(html: string) {
 
 test('offline evidence and fresh reports only authorize their static CSS and JavaScript', () => {
   checkPolicy(readFileSync('evidence/crew/summary.html', 'utf8'))
-  for (const run of ['crew', 'clean']) {
+  for (const run of ['crew', 'clean', 'selector', 'tirion']) {
     const root = new URL('../evidence/' + run + '/', import.meta.url)
     const data: Report = JSON.parse(readFileSync(new URL('report.json', root), 'utf8'))
     data.audits[0].generated[0].name = '</script><script>unexpected()</script>'

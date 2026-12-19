@@ -5,6 +5,7 @@ import { checkReference, experiment, holdouts, select, score, verified, type Tri
 import { type Audit, type Probe, type Check } from './types.js'
 import { mutate, type Mutation } from './mutations.js'
 import { atomic, hash, json, Ledger } from './ledger.js'
+import { sensitivities } from './edges.js'
 import { consult } from './team.js'
 import { ask, parseProbe } from './tirion.js'
 
@@ -109,7 +110,11 @@ export function stages(t:Target,options:Options,db:Ledger){
     {name:name+' · challenge and select',async run(){
       const checks=db.required<Check[]>(name+'/reference')
       const trials=await batch('discovery',mutate(source),checks)
-      const chosen=select(trials,checks,base,options.budget)
+      const edges = await db.once(name+'/edges', () => sensitivities(
+        checks, inputs => verified(t.validate, inputs, 'valid'),
+        inputs => verified(t.oracle, inputs, 'expected'),
+      ).map(set => [...set]))
+      const chosen=select(trials,checks,base,options.budget,edges)
       const frozen=await db.once<Frozen>(name+'/freeze',()=>({chosen,checks,trials}))
       publishTests(path,frozen.chosen.map(i=>frozen.checks[i]),source)
     }},

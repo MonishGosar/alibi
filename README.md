@@ -6,20 +6,26 @@
 
 ![ALIBI case study. All three baseline tests pass even when a payment for invoice A is credited to B. Both totals are $60.](docs/settlement.png)
 
-**Try it.** Download and open [the live run](evidence/crew/summary.html) in a browser. Switch the invoice order from **B, A** to **A, B**. Both totals stay at $60. Click **Inspect the failing test** to see the code change, input and expected result. Each evidence folder includes the frozen results, test patches, timestamps and executable replay outcomes. See [PLAN.md](PLAN.md) for the short plan. The 18 generated tests run separately from the project tests.
+**ALIBI caught 14 of 14 seeded faults before follow-up** with six new tests per project. All 18 tests passed on the original modules. Replay confirmed assertion failures on 5 settlement, 4 booking and 5 shipping faults. [Inspect the test patches and replays](evidence/selector/).
 
-Both the [deterministic results](evidence/clean/report.json) and the [live results](evidence/crew/report.json) are frozen. Run `npm run evidence` after installation to generate both interactive reports under `runs/recorded/`. GitHub Actions includes both in its `evidence` artifact.
+**Try it.** Run `npm run evidence` after installation and open `runs/recorded/selector.html` offline. Switch invoice order from **B, A** to **A, B**. Both totals stay at $60. Click **Inspect the failing test** to see how a $20 payment can reach the wrong invoice. GitHub Actions includes the reports in the `evidence` artifact.
 
-## What changed when we added a model?
+## What changed?
 
-| Fixed budget of six new tests per target | Seeded holdouts caught |
+| Approach | Seeded faults caught |
 |---|---:|
 | Existing assertions alone | 0 / 14 |
-| ALIBI with Omega and Tirion | 11 / 14 |
-| ALIBI without inference | 11 / 14 |
-| First six examples in each curated list | 13 / 14 |
+| Random six per project, expected | 9.1 / 14 |
+| Original selector, [local](evidence/clean/) and [live](evidence/crew/) | 11 / 14 |
+| First six probes per project | 13 / 14 |
+| Revised selector, [local](evidence/selector/) | 14 / 14 |
+| Revised selector, [live Omega and Tirion](evidence/tirion/) | 14 / 14 |
 
-The live workflow called Qwen3 1.7B through Tirion six times. One proposal passed validation, two were rejected, and both runs ultimately selected identical tests. The model did not improve detection on this sample. After revealing the faults we added three more tests and reproduced all 14 failures. That is a repair result, separate from the blind score.
+The new selector favors tests that expose additional discovery mutations. When candidates tie, it looks for uncommon behavior such as an output changing after a one-unit adjustment. The previous pilot needed three extra tests after the faults were revealed. The new run needed zero.
+
+The live run used six Tirion calls with local Qwen3 4B. One proposed input passed validation and two were rejected. The live and local runs selected byte-identical patches. The gain came from test selection. Open `runs/recorded/tirion.html` to review the live run.
+
+The three public projects informed development. On a [separate retry scheduler](test/fixtures/retry.json), ALIBI caught **4 of 5** faults and missed a zero-limit fallback. The first six probes caught 1 of 5. These small examples leave generalization open.
 
 [Submission checklist](docs/NIGHT-SHIFT.md) · [Experiment notes](research/NOTES.md) · [Test selection plan](PLAN.md)
 
@@ -62,7 +68,7 @@ Run `npm run drill` for a real process kill after the fifth discovery experiment
 
 - **Baseline** counts injected changes detected by the supplied assertions. A change is caught if an assertion fails or a valid input causes an exception. Invalid modules are excluded. Some surviving edits can be behaviourally equivalent.
 - **First N** adds the first N valid probes in source order. **Random** computes the exact expected number caught by drawing N distinct probes uniformly from the same pool. Neither comparison is a standalone AI coding agent.
-- **ALIBI** greedily covers discovery mutations, then prioritizes different relationships between input fields and outcomes. The test budget applies per project. The separate reference implementation supplies answers. If it disagrees with the original, the audit stops for human investigation.
+- **ALIBI** covers discovery mutations first. Ties favor rare combinations of field relationships, failure patterns and output changes under small valid input adjustments. It examines at most 32 neighboring inputs per check. These guide selection and never become additional assertions. The test budget applies per project. The separate reference implementation supplies answers. If it disagrees with the original, the audit stops for human investigation.
 - **Holdout** edits are evaluated after the selected test list is frozen. Exact source duplicates are rejected. These are public, deliberately seeded faults for evaluating test strength. They do not count as discovered production bugs. The fixtures are small and easy for hand-written probes. Avoid extrapolating to arbitrary repositories.
 - **Replay** applies each patch in an empty folder and executes its real assertions against pristine and modified copies. **Follow-up** uses the revealed results to add witnesses for missed edits. Report follow-up separately from the original score.
 
@@ -82,7 +88,7 @@ The run folder holds the offline HTML, JSON scores, timestamped events, raw SQLi
 
 ## Coverage and verification
 
-Run `npm run coverage` on Linux with Node 24 and Git installed at `/usr/bin/git`. It runs the project tests, exercises the audit and both replays in a fresh `runs/coverage-*` directory, then executes the generated tests. Open `coverage/lcov-report/index.html` for local results. The command requires at least 90% line and 85% branch coverage across source, scripts and example modules. The model adapter test uses a local stand-in and requires no account.
+Run `npm run coverage` on Linux with Node 24 and Git installed at `/usr/bin/git`. It runs the project tests, exercises the audit and both replays in a fresh `runs/coverage-*` directory, then executes the generated tests. Before follow-up, CI requires every seeded fault to fail an assertion in a frozen patch. It also removes candidate labels and rotates their order to check for dependence on fixture names or list position. Open `coverage/lcov-report/index.html` for local results. The command requires at least 90% line and 85% branch coverage across source, scripts and example modules. The model adapter test uses a local stand-in and requires no account.
 
 For commands that reopen results, use paths like `runs/my-run` relative to the project root. These commands reject parent traversal and symbolic links. Summary generation can also read the checked-in `evidence/` runs. The restricted worker runs each input in a fresh QuickJS WebAssembly runtime with a 16 MiB memory limit and a 250 ms execution deadline. Generated patches are independently replayed in Node. Use portable, synchronous JavaScript that runs in both engines.
 
@@ -97,4 +103,4 @@ npm run gate -- runs/demo --github
 
 Use a fresh audit directory after changing commits. The command accepts a completed result from the SonarQube Cloud app for this project and revision. Pending, neutral and stale results cannot prove a pass. After verification run `npm run summary` again if you want the gate displayed in the replay summary. For direct SonarQube Cloud access set `SONAR_PROJECT_KEY` and `SONAR_TOKEN` securely and omit `--github`. Both paths are read-only.
 
-This build was developed with Codex and parallel Codex agents. Tirion with local Qwen3 contributed the reporting metrics and Sonar check logic and ran through Omega for test proposals. Codex led implementation. Night Shift requires Tirion as the primary coding tool. This prototype still needs genuine Tirion-led development and a six-hour unattended run for a qualifying submission. This is a local engineering prototype, not a submitted entry.
+Tirion was the primary coding tool for the [selector revision](research/tirion-selection.json). Codex designed the experiments, reviewed and corrected the generated code, integrated it and ran verification. The earlier prototype was Codex-led. The event requires Tirion as the main coding tool for the entry. Eligibility of the combined project remains unconfirmed and the six-hour unattended demonstration is still outstanding.

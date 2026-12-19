@@ -26,6 +26,7 @@ jobs:
             coverage/lcov.info
             coverage/coverage-summary.json
             runs/coverage-*/report.*
+            runs/coverage-*/replay.json
             runs/coverage-*/summary.html
             runs/coverage-*/events.jsonl
             runs/coverage-*/*/tests.patch

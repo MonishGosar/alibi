@@ -1,0 +1,44 @@
+diff --git a/alibi.test.mjs b/alibi.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/alibi.test.mjs
+@@ -0,0 +1,39 @@
++import { test } from 'node:test'
++import assert from 'node:assert/strict'
++import { solve } from './subject.mjs'
++
++test("remote gift voucher · replay parcels", () => {
++  const input = JSON.parse("{\"zone\":\"remote\",\"service\":\"standard\",\"goodsCents\":10000,\"parcels\":[{\"grams\":40,\"volumeCm3\":80},{\"grams\":40,\"volumeCm3\":80}]}")
++  const expected = JSON.parse("1175")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("national boxed prints", () => {
++  const input = JSON.parse("{\"zone\":\"national\",\"service\":\"standard\",\"goodsCents\":9999,\"parcels\":[{\"grams\":710,\"volumeCm3\":5001}]}")
++  const expected = JSON.parse("900")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("local express cushions", () => {
++  const input = JSON.parse("{\"zone\":\"local\",\"service\":\"express\",\"goodsCents\":4400,\"parcels\":[{\"grams\":250,\"volumeCm3\":27500}]}")
++  const expected = JSON.parse("1594")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("national express freight · reverse parcels", () => {
++  const input = JSON.parse("{\"zone\":\"national\",\"service\":\"express\",\"goodsCents\":1000000,\"parcels\":[{\"grams\":650,\"volumeCm3\":6400},{\"grams\":15000,\"volumeCm3\":80000},{\"grams\":450,\"volumeCm3\":2400},{\"grams\":700,\"volumeCm3\":900},{\"grams\":1100,\"volumeCm3\":10010},{\"grams\":2000,\"volumeCm3\":2000},{\"grams\":1,\"volumeCm3\":1},{\"grams\":30000,\"volumeCm3\":150000}]}")
++  const expected = JSON.parse("22125")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("local sample", () => {
++  const input = JSON.parse("{\"zone\":\"local\",\"service\":\"standard\",\"goodsCents\":0,\"parcels\":[{\"grams\":1,\"volumeCm3\":1}]}")
++  const expected = JSON.parse("425")
++  assert.deepStrictEqual(solve(input), expected)
++})
++
++test("remote gift voucher", () => {
++  const input = JSON.parse("{\"zone\":\"remote\",\"service\":\"standard\",\"goodsCents\":10000,\"parcels\":[{\"grams\":40,\"volumeCm3\":80}]}")
++  const expected = JSON.parse("375")
++  assert.deepStrictEqual(solve(input), expected)
++})

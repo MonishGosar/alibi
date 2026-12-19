@@ -10,6 +10,8 @@ mkdir -p runs
 out=$(mktemp -d runs/coverage-XXXXXXXX)
 npm run audit -- --out "$out" examples/settlements examples/bookings examples/shipping
 npm run replay -- "$out"
+node test/verify-run.mjs "$out"
+node --import tsx test/verify-order.mjs "$out"
 npm run followup -- "$out"
 npm run verify-followup -- "$out"
 npm run summary -- "$out"

@@ -19,7 +19,7 @@ export function childPath(root: string, ...names: string[]): string {
 
 export function runDirectory(argument = 'runs/demo', allowEvidence = false): string {
   const [root, ...names] = argument.split('/')
-  const recorded = allowEvidence && ['evidence/clean', 'evidence/crew'].includes(argument)
+  const recorded = allowEvidence && ['evidence/clean', 'evidence/crew', 'evidence/selector', 'evidence/tirion'].includes(argument)
   if ((root !== 'runs' && !recorded) || !names.length) {
     throw new Error('Choose a directory under runs/')
   }

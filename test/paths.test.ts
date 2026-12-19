@@ -8,7 +8,11 @@ import { childPath, runDirectory, targetDirectory } from '../scripts/paths.js'
 test('run readers accept local runs and only the summary can reopen evidence', () => {
   assert.equal(runDirectory(), resolve('runs/demo'))
   assert.equal(runDirectory('runs/group/run-12'), resolve('runs/group/run-12'))
-  assert.equal(runDirectory('evidence/clean', true), resolve('evidence/clean'))
+  for (const name of ['clean', 'crew', 'selector', 'tirion']) {
+    const path = 'evidence/' + name
+    assert.equal(runDirectory(path, true), resolve(path))
+    assert.throws(() => runDirectory(path))
+  }
   assert.equal(targetDirectory('shipping'), resolve('examples/shipping'))
   for (const path of ['runs', '/tmp', 'runs/', 'evidence/crew', 'runs/../test', 'runs/..', 'runs/--help',
     'runs/file:db?mode=rw', 'runs/a\\b', 'runs/a\0b', 'runs//test']) {

@@ -1,0 +1,30 @@
+{
+  "subject": "export function solve(x) {\n  const wait = Math.min(x.limit, x.delay * 2 ** x.retry)\n  return x.paused ? null : x.started + wait\n}",
+  "oracle": "export function expected(x) {\n  if (x.paused) return null\n  let elapsed = x.delay\n  for(let i=0;i<x.retry;i++) elapsed += elapsed\n  if (elapsed > x.limit) elapsed = x.limit\n  return elapsed + x.started\n}",
+  "validate": "export function valid(x) {\n  const ints = [x.limit,x.delay,x.retry,x.started]\n  return ints.every(n=>Number.isSafeInteger(n)&&n>=0)&&x.retry<=10 && typeof x.paused==='boolean'\n}",
+  "baseline": [
+    {"name":"start at epoch","input":{"limit":50,"delay":3,"retry":0,"paused":false,"started":0},"expected":3},
+    {"name":"suspended","input":{"limit":30,"delay":1,"retry":2,"paused":true,"started":50},"expected":null}
+  ],
+  "cases": [
+    {"name":"just started","input":{"limit":50,"delay":3,"retry":0,"paused":false,"started":1}},
+    {"name":"second","input":{"limit":100,"delay":5,"retry":1,"paused":false,"started":5}},
+    {"name":"stop","input":{"limit":0,"delay":1,"retry":0,"paused":true,"started":1}},
+    {"name":"low growth","input":{"limit":60,"delay":1,"retry":2,"paused":false,"started":5}},
+    {"name":"redundant","input":{"limit":60,"delay":1,"retry":2,"paused":false,"started":6}},
+    {"name":"later","input":{"limit":100,"delay":5,"retry":3,"paused":false,"started":25}},
+    {"name":"immediate","input":{"limit":60,"delay":0,"retry":3,"paused":false,"started":7}},
+    {"name":"bounded","input":{"limit":60,"delay":7,"retry":4,"paused":false,"started":30}},
+    {"name":"no waiting","input":{"limit":0,"delay":10,"retry":5,"paused":false,"started":1}},
+    {"name":"reached exactly","input":{"limit":32,"delay":4,"retry":3,"paused":false,"started":17}},
+    {"name":"slow","input":{"limit":5,"delay":7,"retry":0,"paused":false,"started":0}},
+    {"name":"backlogged","input":{"limit":80,"delay":1,"retry":10,"paused":false,"started":120}}
+  ],
+  "hidden": [
+    {"name":"linear growth","from":"2 ** x.retry","to":"(x.retry + 1)"},
+    {"name":"no upper limit","from":"Math.min(x.limit, x.delay * 2 ** x.retry)","to":"x.delay * 2 ** x.retry"},
+    {"name":"clamp the timestamp","from":"x.started + wait","to":"Math.min(x.limit,x.started + wait)"},
+    {"name":"zero delay fallback","from":"x.delay *","to":"(x.delay || 1) *"},
+    {"name":"zero cap fallback","from":"x.limit,","to":"x.limit || Infinity,"}
+  ]
+}

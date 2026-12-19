@@ -1,0 +1,2599 @@
+{
+  "id": "909da7b94e06d1be",
+  "started": "2026-12-19T09:45:18.896Z",
+  "finished": "2026-12-19T09:53:02.894Z",
+  "elapsedMs": 463998,
+  "builder": "tirion",
+  "resumed": 0,
+  "sonar": "not checked",
+  "audits": [
+    {
+      "name": "settlements",
+      "digest": "c0a309cb60c03059a0ca3d9c22c62207b63069433ceb6d437cd56bd63226fa3d",
+      "proposals": [],
+      "accepted": 0,
+      "rejected": 1,
+      "probeCount": 41,
+      "baselineCount": 3,
+      "generated": [
+        {
+          "name": "Credit on a split payment · replay payments",
+          "input": {
+            "invoices": [
+              {
+                "id": "A",
+                "cents": 5000
+              }
+            ],
+            "payments": [
+              {
+                "id": "p1",
+                "invoiceId": "A",
+                "cents": 2000
+              },
+              {
+                "id": "p3",
+                "invoiceId": "A",
+                "cents": 3400
+              },
+              {
+                "id": "p1",
+                "invoiceId": "A",
+                "cents": 2000
+              }
+            ]
+          },
+          "expected": [
+            {
+              "id": "A",
+              "balanceCents": -400
+            }
+          ]
+        },
+        {
+          "name": "Invoices and payments both reversed · omit payments",
+          "input": {
+            "invoices": [
+              {
+                "id": "B",
+                "cents": 3000
+              },
+              {
+                "id": "A",
+                "cents": 5000
+              }
+            ],
+            "payments": [
+              {
+                "id": "p1",
+                "invoiceId": "A",
+                "cents": 2000
+              }
+            ]
+          },
+          "expected": [
+            {
+              "id": "A",
+              "balanceCents": 3000
+            },
+            {
+              "id": "B",
+              "balanceCents": 3000
+            }
+          ]
+        },
+        {
+          "name": "Only the second invoice was paid · replay payments",
+          "input": {
+            "invoices": [
+              {
+                "id": "A",
+                "cents": 5000
+              },
+              {
+                "id": "B",
+                "cents": 3000
+              }
+            ],
+            "payments": [
+              {
+                "id": "p2",
+                "invoiceId": "B",
+                "cents": 3000
+              },
+              {
+                "id": "p2",
+                "invoiceId": "B",
+                "cents": 3000
+              }
+            ]
+          },
+          "expected": [
+            {
+              "id": "A",
+              "balanceCents": 5000
+            },
+            {
+              "id": "B",
+              "balanceCents": 0
+            }
+          ]
+        },
+        {
+          "name": "Invoices and payments both reversed · replay payments",
+          "input": {
+            "invoices": [
+              {
+                "id": "B",
+                "cents": 3000
+              },
+              {
+                "id": "A",
+                "cents": 5000
+              }
+            ],
+            "payments": [
+              {
+                "id": "p2",
+                "invoiceId": "B",
+                "cents": 3000
+              },
+              {
+                "id": "p1",
+                "invoiceId": "A",
+                "cents": 2000
+              },
+              {
+                "id": "p2",
+                "invoiceId": "B",
+                "cents": 3000
+              }
+            ]
+          },
+          "expected": [
+            {
+              "id": "A",
+              "balanceCents": 3000
+            },
+            {
+              "id": "B",
+              "balanceCents": 0
+            }
+          ]
+        },
+        {
+          "name": "One cent overpaid · replay payments",
+          "input": {
+            "invoices": [
+              {
+                "id": "B",
+                "cents": 3000
+              }
+            ],
+            "payments": [
+              {
+                "id": "p2",
+                "invoiceId": "B",
+                "cents": 3001
+              },
+              {
+                "id": "p2",
+                "invoiceId": "B",
+                "cents": 3001
+              }
+            ]
+          },
+          "expected": [
+            {
+              "id": "B",
+              "balanceCents": -1
+            }
+          ]
+        },
+        {
+          "name": "IDs differ only in case · reverse invoices",
+          "input": {
+            "invoices": [
+              {
+                "id": "a",
+                "cents": 1200
+              },
+              {
+                "id": "A",
+                "cents": 800
+              }
+            ],
+            "payments": [
+              {
+                "id": "p1",
+                "invoiceId": "A",
+                "cents": 100
+              },
+              {
+                "id": "P1",
+                "invoiceId": "a",
+                "cents": 100
+              }
+            ]
+          },
+          "expected": [
+            {
+              "id": "A",
+              "balanceCents": 700
+            },
+            {
+              "id": "a",
+              "balanceCents": 1100
+            }
+          ]
+        }
+      ],
+      "discovery": {
+        "random": 10.203939473194929,
+        "total": 16,
+        "baseline": 6,
+        "single": 11,
+        "improved": 11,
+        "invalid": 0
+      },
+      "holdout": {
+        "random": 3.889365641933036,
+        "total": 5,
+        "baseline": 0,
+        "single": 4,
+        "improved": 5,
+        "invalid": 0
+      },
+      "findings": [
+        {
+          "id": "M001",
+          "name": "Invert condition",
+          "from": "seen.has(id)",
+          "to": "!(seen.has(id))",
+          "line": 6,
+          "witness": {
+            "name": "One invoice paid in full",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p2",
+                  "invoiceId": "B",
+                  "cents": 3000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "B",
+                "balanceCents": 0
+              }
+            ]
+          },
+          "status": "baseline",
+          "actual": [
+            {
+              "id": "B",
+              "balanceCents": 3000
+            }
+          ]
+        },
+        {
+          "id": "M002",
+          "name": "Use constant has key",
+          "from": "id",
+          "to": "undefined",
+          "line": 6,
+          "witness": {
+            "name": "Credit on a split payment · replay payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                },
+                {
+                  "id": "p3",
+                  "invoiceId": "A",
+                  "cents": 3400
+                },
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": -400
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "A",
+              "balanceCents": -2400
+            }
+          ]
+        },
+        {
+          "id": "M003",
+          "name": "Use constant add key",
+          "from": "id",
+          "to": "undefined",
+          "line": 7,
+          "witness": {
+            "name": "Credit on a split payment · replay payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                },
+                {
+                  "id": "p3",
+                  "invoiceId": "A",
+                  "cents": 3400
+                },
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": -400
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "A",
+              "balanceCents": -2400
+            }
+          ]
+        },
+        {
+          "id": "M004",
+          "name": "Use constant set key",
+          "from": "invoiceId",
+          "to": "undefined",
+          "line": 8,
+          "witness": {
+            "name": "One invoice paid in full",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p2",
+                  "invoiceId": "B",
+                  "cents": 3000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "B",
+                "balanceCents": 0
+              }
+            ]
+          },
+          "status": "baseline",
+          "actual": [
+            {
+              "id": "B",
+              "balanceCents": 3000
+            }
+          ]
+        },
+        {
+          "id": "M005",
+          "name": "Replace + with -",
+          "from": "+",
+          "to": "-",
+          "line": 8,
+          "witness": {
+            "name": "One invoice paid in full",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p2",
+                  "invoiceId": "B",
+                  "cents": 3000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "B",
+                "balanceCents": 0
+              }
+            ]
+          },
+          "status": "baseline",
+          "actual": [
+            {
+              "id": "B",
+              "balanceCents": 6000
+            }
+          ]
+        },
+        {
+          "id": "M006",
+          "name": "Use constant get key",
+          "from": "invoiceId",
+          "to": "undefined",
+          "line": 8,
+          "witness": {
+            "name": "Credit on a split payment · replay payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                },
+                {
+                  "id": "p3",
+                  "invoiceId": "A",
+                  "cents": 3400
+                },
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": -400
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "A",
+              "balanceCents": 1600
+            }
+          ]
+        },
+        {
+          "id": "M007",
+          "name": "Increase number",
+          "from": "0",
+          "to": "1",
+          "line": 8,
+          "witness": {
+            "name": "One invoice paid in full",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p2",
+                  "invoiceId": "B",
+                  "cents": 3000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "B",
+                "balanceCents": 0
+              }
+            ]
+          },
+          "status": "baseline",
+          "actual": [
+            {
+              "id": "B",
+              "balanceCents": -1
+            }
+          ]
+        },
+        {
+          "id": "M008",
+          "name": "Use constant get key",
+          "from": "id",
+          "to": "undefined",
+          "line": 12,
+          "witness": {
+            "name": "One invoice paid in full",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p2",
+                  "invoiceId": "B",
+                  "cents": 3000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "B",
+                "balanceCents": 0
+              }
+            ]
+          },
+          "status": "baseline",
+          "actual": [
+            {
+              "id": "B",
+              "balanceCents": 3000
+            }
+          ]
+        },
+        {
+          "id": "M009",
+          "name": "Increase number",
+          "from": "0",
+          "to": "1",
+          "line": 12,
+          "witness": {
+            "name": "Invoices and payments both reversed · omit payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                },
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": 3000
+              },
+              {
+                "id": "B",
+                "balanceCents": 3000
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "A",
+              "balanceCents": 3000
+            },
+            {
+              "id": "B",
+              "balanceCents": 2999
+            }
+          ]
+        },
+        {
+          "id": "M010",
+          "name": "Replace - with +",
+          "from": "-",
+          "to": "+",
+          "line": 13,
+          "witness": {
+            "name": "One invoice paid in full",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p2",
+                  "invoiceId": "B",
+                  "cents": 3000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "B",
+                "balanceCents": 0
+              }
+            ]
+          },
+          "status": "baseline",
+          "actual": [
+            {
+              "id": "B",
+              "balanceCents": 6000
+            }
+          ]
+        },
+        {
+          "id": "M011",
+          "name": "Drop sort",
+          "from": "rows.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)",
+          "to": "rows",
+          "line": 15,
+          "witness": {
+            "name": "Invoices and payments both reversed · omit payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                },
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": 3000
+              },
+              {
+                "id": "B",
+                "balanceCents": 3000
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "B",
+              "balanceCents": 3000
+            },
+            {
+              "id": "A",
+              "balanceCents": 3000
+            }
+          ]
+        },
+        {
+          "id": "M012",
+          "name": "Replace < with <=",
+          "from": "<",
+          "to": "<=",
+          "line": 15,
+          "status": "survived"
+        },
+        {
+          "id": "M013",
+          "name": "Increase number",
+          "from": "1",
+          "to": "2",
+          "line": 15,
+          "status": "survived"
+        },
+        {
+          "id": "M014",
+          "name": "Replace > with >=",
+          "from": ">",
+          "to": ">=",
+          "line": 15,
+          "status": "survived"
+        },
+        {
+          "id": "M015",
+          "name": "Increase number",
+          "from": "1",
+          "to": "2",
+          "line": 15,
+          "status": "survived"
+        },
+        {
+          "id": "M016",
+          "name": "Increase number",
+          "from": "0",
+          "to": "1",
+          "line": 15,
+          "status": "survived"
+        }
+      ],
+      "holdoutFindings": [
+        {
+          "id": "H001",
+          "name": "Count replayed payments again",
+          "from": "seen.add(id);",
+          "to": "seen.add(invoiceId);",
+          "line": 7,
+          "witness": {
+            "name": "Credit on a split payment · replay payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                },
+                {
+                  "id": "p3",
+                  "invoiceId": "A",
+                  "cents": 3400
+                },
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": -400
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "A",
+              "balanceCents": -2400
+            }
+          ]
+        },
+        {
+          "id": "H002",
+          "name": "Keep only the last installment",
+          "from": "(paid.get(invoiceId) ?? 0) + cents",
+          "to": "cents",
+          "line": 8,
+          "witness": {
+            "name": "Credit on a split payment · replay payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                },
+                {
+                  "id": "p3",
+                  "invoiceId": "A",
+                  "cents": 3400
+                },
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": -400
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "A",
+              "balanceCents": 1600
+            }
+          ]
+        },
+        {
+          "id": "H003",
+          "name": "Assume missing payments settled the invoice",
+          "from": "paid.get(id) ?? 0",
+          "to": "paid.get(id) ?? cents",
+          "line": 12,
+          "witness": {
+            "name": "Invoices and payments both reversed · omit payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                },
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": 3000
+              },
+              {
+                "id": "B",
+                "balanceCents": 3000
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "A",
+              "balanceCents": 3000
+            },
+            {
+              "id": "B",
+              "balanceCents": 0
+            }
+          ]
+        },
+        {
+          "id": "H004",
+          "name": "Discard credit balances",
+          "from": "cents - received",
+          "to": "Math.max(0, cents - received)",
+          "line": 13,
+          "witness": {
+            "name": "Credit on a split payment · replay payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                },
+                {
+                  "id": "p3",
+                  "invoiceId": "A",
+                  "cents": 3400
+                },
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": -400
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "A",
+              "balanceCents": 0
+            }
+          ]
+        },
+        {
+          "id": "H005",
+          "name": "Match payment totals by row position",
+          "from": "invoices.map(({ id, cents }) => {\n    const received = paid.get(id) ?? 0;",
+          "to": "invoices.map(({ id, cents }, index) => {\n    const received = [...paid.values()][index] ?? 0;",
+          "line": 11,
+          "witness": {
+            "name": "Invoices and payments both reversed · omit payments",
+            "input": {
+              "invoices": [
+                {
+                  "id": "B",
+                  "cents": 3000
+                },
+                {
+                  "id": "A",
+                  "cents": 5000
+                }
+              ],
+              "payments": [
+                {
+                  "id": "p1",
+                  "invoiceId": "A",
+                  "cents": 2000
+                }
+              ]
+            },
+            "expected": [
+              {
+                "id": "A",
+                "balanceCents": 3000
+              },
+              {
+                "id": "B",
+                "balanceCents": 3000
+              }
+            ]
+          },
+          "status": "caught",
+          "actual": [
+            {
+              "id": "A",
+              "balanceCents": 5000
+            },
+            {
+              "id": "B",
+              "balanceCents": 1000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bookings",
+      "digest": "2fa488adfc96046581eb6abe82c20c55a7f19bb7501912a3a24156bd1a4c2bd5",
+      "proposals": [],
+      "accepted": 0,
+      "rejected": 1,
+      "probeCount": 31,
+      "baselineCount": 3,
+      "generated": [
+        {
+          "name": "Exactly fits a gap · replay bookings",
+          "input": {
+            "request": {
+              "room": "Oak",
+              "start": 600,
+              "end": 630
+            },
+            "bookings": [
+              {
+                "room": "Oak",
+                "start": 570,
+                "end": 600,
+                "cancelled": false
+              },
+              {
+                "room": "Oak",
+                "start": 630,
+                "end": 660,
+                "cancelled": false
+              },
+              {
+                "room": "Oak",
+                "start": 570,
+                "end": 600,
+                "cancelled": false
+              }
+            ]
+          },
+          "expected": true
+        },
+        {
+          "name": "Cancellation followed by an active booking · replay bookings",
+          "input": {
+            "request": {
+              "room": "Oak",
+              "start": 600,
+              "end": 630
+            },
+            "bookings": [
+              {
+                "room": "Oak",
+                "start": 600,
+                "end": 630,
+                "cancelled": true
+              },
+              {
+                "room": "Oak",
+                "start": 610,
+                "end": 640,
+                "cancelled": false
+              },
+              {
+                "room": "Oak",
+                "start": 600,
+                "end": 630,
+                "cancelled": true
+              }
+            ]
+          },
+          "expected": false
+        },
+        {
+          "name": "Same time in a different room",
+          "input": {
+            "request": {
+              "room": "Oak",
+              "start": 600,
+              "end": 630
+            },
+            "bookings": [
+              {
+                "room": "Elm",
+                "start": 600,
+                "end": 630,
+                "cancelled": false
+              }
+            ]
+          },
+          "expected": true
+        },
+        {
+          "name": "Cancelled appointment in this room",
+          "input": {
+            "request": {
+              "room": "Oak",
+              "start": 600,
+              "end": 630
+            },
+            "bookings": [
+              {
+                "room": "Oak",
+                "start": 600,
+                "end": 630,
+                "cancelled": true
+              }
+            ]
+          },
+          "expected": true
+        },
+        {
+          "name": "Request surrounds an existing appointment",
+          "input": {
+            "request": {
+              "room": "Oak",
+              "start": 600,
+              "end": 630
+            },
+            "bookings": [
+              {
+                "room": "Oak",
+                "start": 605,
+                "end": 620,
+                "cancelled": false
+              }
+            ]
+          },
+          "expected": false
+        },
+        {
+          "name": "Request falls within a longer booking",
+          "input": {
+            "request": {
+              "room": "Oak",
+              "start": 600,
+              "end": 630
+            },
+            "bookings": [
+              {
+                "room": "Oak",
+                "start": 540,
+                "end": 660,
+                "cancelled": false
+              }
+            ]
+          },
+          "expected": false
+        }
+      ],
+      "discovery": {
+        "random": 7.5766616278295915,
+        "total": 8,
+        "baseline": 6,
+        "single": 8,
+        "improved": 8,
+        "invalid": 0
+      },
+      "holdout": {
+        "random": 1.6624821229938023,
+        "total": 4,
+        "baseline": 0,
+        "single": 4,
+        "improved": 4,
+        "invalid": 0
+      },
+      "findings": [
+        {
+          "id": "M001",
+          "name": "Remove negation",
+          "from": "!bookings.some(booking => {\n    const sameRoom = booking.room === request.room;\n    const active = !booking.cancelled;\n    const overlaps = booking.start < request.end && request.start < booking.end;\n    return sameRoom && active && overlaps;\n  })",
+          "to": "(bookings.some(booking => {\n    const sameRoom = booking.room === request.room;\n    const active = !booking.cancelled;\n    const overlaps = booking.start < request.end && request.start < booking.end;\n    return sameRoom && active && overlaps;\n  }))",
+          "line": 3,
+          "witness": {
+            "name": "Empty calendar",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": []
+            },
+            "expected": true
+          },
+          "status": "baseline",
+          "actual": false
+        },
+        {
+          "id": "M002",
+          "name": "Replace === with !==",
+          "from": "===",
+          "to": "!==",
+          "line": 4,
+          "witness": {
+            "name": "Exact appointment already booked",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Oak",
+                  "start": 600,
+                  "end": 630,
+                  "cancelled": false
+                }
+              ]
+            },
+            "expected": false
+          },
+          "status": "baseline",
+          "actual": true
+        },
+        {
+          "id": "M003",
+          "name": "Remove negation",
+          "from": "!booking.cancelled",
+          "to": "(booking.cancelled)",
+          "line": 5,
+          "witness": {
+            "name": "Exact appointment already booked",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Oak",
+                  "start": 600,
+                  "end": 630,
+                  "cancelled": false
+                }
+              ]
+            },
+            "expected": false
+          },
+          "status": "baseline",
+          "actual": true
+        },
+        {
+          "id": "M004",
+          "name": "Replace && with ||",
+          "from": "&&",
+          "to": "||",
+          "line": 6,
+          "witness": {
+            "name": "Open after a gap",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Oak",
+                  "start": 510,
+                  "end": 570,
+                  "cancelled": false
+                }
+              ]
+            },
+            "expected": true
+          },
+          "status": "baseline",
+          "actual": false
+        },
+        {
+          "id": "M005",
+          "name": "Replace < with <=",
+          "from": "<",
+          "to": "<=",
+          "line": 6,
+          "witness": {
+            "name": "Exactly fits a gap · replay bookings",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Oak",
+                  "start": 570,
+                  "end": 600,
+                  "cancelled": false
+                },
+                {
+                  "room": "Oak",
+                  "start": 630,
+                  "end": 660,
+                  "cancelled": false
+                },
+                {
+                  "room": "Oak",
+                  "start": 570,
+                  "end": 600,
+                  "cancelled": false
+                }
+              ]
+            },
+            "expected": true
+          },
+          "status": "caught",
+          "actual": false
+        },
+        {
+          "id": "M006",
+          "name": "Replace < with <=",
+          "from": "<",
+          "to": "<=",
+          "line": 6,
+          "witness": {
+            "name": "Exactly fits a gap · replay bookings",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Oak",
+                  "start": 570,
+                  "end": 600,
+                  "cancelled": false
+                },
+                {
+                  "room": "Oak",
+                  "start": 630,
+                  "end": 660,
+                  "cancelled": false
+                },
+                {
+                  "room": "Oak",
+                  "start": 570,
+                  "end": 600,
+                  "cancelled": false
+                }
+              ]
+            },
+            "expected": true
+          },
+          "status": "caught",
+          "actual": false
+        },
+        {
+          "id": "M007",
+          "name": "Replace && with ||",
+          "from": "&&",
+          "to": "||",
+          "line": 7,
+          "witness": {
+            "name": "Open after a gap",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Oak",
+                  "start": 510,
+                  "end": 570,
+                  "cancelled": false
+                }
+              ]
+            },
+            "expected": true
+          },
+          "status": "baseline",
+          "actual": false
+        },
+        {
+          "id": "M008",
+          "name": "Replace && with ||",
+          "from": "&&",
+          "to": "||",
+          "line": 7,
+          "witness": {
+            "name": "Open after a gap",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Oak",
+                  "start": 510,
+                  "end": 570,
+                  "cancelled": false
+                }
+              ]
+            },
+            "expected": true
+          },
+          "status": "baseline",
+          "actual": false
+        }
+      ],
+      "holdoutFindings": [
+        {
+          "id": "H001",
+          "name": "Treat every room as shared",
+          "from": "booking.room === request.room",
+          "to": "true",
+          "line": 4,
+          "witness": {
+            "name": "Same time in a different room",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Elm",
+                  "start": 600,
+                  "end": 630,
+                  "cancelled": false
+                }
+              ]
+            },
+            "expected": true
+          },
+          "status": "caught",
+          "actual": false
+        },
+        {
+          "id": "H002",
+          "name": "Keep cancelled appointments active",
+          "from": "!booking.cancelled",
+          "to": "true",
+          "line": 5,
+          "witness": {
+            "name": "Cancelled appointment in this room",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Oak",
+                  "start": 600,
+                  "end": 630,
+                  "cancelled": true
+                }
+              ]
+            },
+            "expected": true
+          },
+          "status": "caught",
+          "actual": false
+        },
+        {
+          "id": "H003",
+          "name": "Inspect only the first booking",
+          "from": "bookings.some",
+          "to": "bookings.slice(0, 1).some",
+          "line": 3,
+          "witness": {
+            "name": "Cancellation followed by an active booking · replay bookings",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Oak",
+                  "start": 600,
+                  "end": 630,
+                  "cancelled": true
+                },
+                {
+                  "room": "Oak",
+                  "start": 610,
+                  "end": 640,
+                  "cancelled": false
+                },
+                {
+                  "room": "Oak",
+                  "start": 600,
+                  "end": 630,
+                  "cancelled": true
+                }
+              ]
+            },
+            "expected": false
+          },
+          "status": "caught",
+          "actual": true
+        },
+        {
+          "id": "H004",
+          "name": "Check only the requested endpoints",
+          "from": "booking.start < request.end && request.start < booking.end",
+          "to": "(booking.start <= request.start && request.start < booking.end) || (booking.start < request.end && request.end <= booking.end)",
+          "line": 6,
+          "witness": {
+            "name": "Request surrounds an existing appointment",
+            "input": {
+              "request": {
+                "room": "Oak",
+                "start": 600,
+                "end": 630
+              },
+              "bookings": [
+                {
+                  "room": "Oak",
+                  "start": 605,
+                  "end": 620,
+                  "cancelled": false
+                }
+              ]
+            },
+            "expected": false
+          },
+          "status": "caught",
+          "actual": true
+        }
+      ]
+    },
+    {
+      "name": "shipping",
+      "digest": "caa785c90bf7256bc09d946514a73ebac1b35ccdf8ca696ba8303c55eb880f1b",
+      "proposals": [
+        {
+          "name": "Tirion · Test",
+          "input": {
+            "zone": "remote",
+            "service": "express",
+            "goodsCents": 10000,
+            "parcels": [
+              {
+                "grams": 30000,
+                "volumeCm3": 150000
+              }
+            ]
+          }
+        }
+      ],
+      "accepted": 1,
+      "rejected": 0,
+      "probeCount": 35,
+      "baselineCount": 3,
+      "generated": [
+        {
+          "name": "remote gift voucher · replay parcels",
+          "input": {
+            "zone": "remote",
+            "service": "standard",
+            "goodsCents": 10000,
+            "parcels": [
+              {
+                "grams": 40,
+                "volumeCm3": 80
+              },
+              {
+                "grams": 40,
+                "volumeCm3": 80
+              }
+            ]
+          },
+          "expected": 1175
+        },
+        {
+          "name": "national boxed prints",
+          "input": {
+            "zone": "national",
+            "service": "standard",
+            "goodsCents": 9999,
+            "parcels": [
+              {
+                "grams": 710,
+                "volumeCm3": 5001
+              }
+            ]
+          },
+          "expected": 900
+        },
+        {
+          "name": "local express cushions",
+          "input": {
+            "zone": "local",
+            "service": "express",
+            "goodsCents": 4400,
+            "parcels": [
+              {
+                "grams": 250,
+                "volumeCm3": 27500
+              }
+            ]
+          },
+          "expected": 1594
+        },
+        {
+          "name": "national express freight · reverse parcels",
+          "input": {
+            "zone": "national",
+            "service": "express",
+            "goodsCents": 1000000,
+            "parcels": [
+              {
+                "grams": 650,
+                "volumeCm3": 6400
+              },
+              {
+                "grams": 15000,
+                "volumeCm3": 80000
+              },
+              {
+                "grams": 450,
+                "volumeCm3": 2400
+              },
+              {
+                "grams": 700,
+                "volumeCm3": 900
+              },
+              {
+                "grams": 1100,
+                "volumeCm3": 10010
+              },
+              {
+                "grams": 2000,
+                "volumeCm3": 2000
+              },
+              {
+                "grams": 1,
+                "volumeCm3": 1
+              },
+              {
+                "grams": 30000,
+                "volumeCm3": 150000
+              }
+            ]
+          },
+          "expected": 22125
+        },
+        {
+          "name": "local sample",
+          "input": {
+            "zone": "local",
+            "service": "standard",
+            "goodsCents": 0,
+            "parcels": [
+              {
+                "grams": 1,
+                "volumeCm3": 1
+              }
+            ]
+          },
+          "expected": 425
+        },
+        {
+          "name": "remote gift voucher",
+          "input": {
+            "zone": "remote",
+            "service": "standard",
+            "goodsCents": 10000,
+            "parcels": [
+              {
+                "grams": 40,
+                "volumeCm3": 80
+              }
+            ]
+          },
+          "expected": 375
+        }
+      ],
+      "discovery": {
+        "random": 28.011286010005175,
+        "total": 30,
+        "baseline": 24,
+        "single": 30,
+        "improved": 30,
+        "invalid": 0
+      },
+      "holdout": {
+        "random": 3.4637386332832256,
+        "total": 5,
+        "baseline": 0,
+        "single": 5,
+        "improved": 5,
+        "invalid": 0
+      },
+      "findings": [
+        {
+          "id": "M001",
+          "name": "Reverse array order",
+          "from": "[425, 85]",
+          "to": "[85, 425]",
+          "line": 3,
+          "witness": {
+            "name": "local book",
+            "input": {
+              "zone": "local",
+              "service": "standard",
+              "goodsCents": 1400,
+              "parcels": [
+                {
+                  "grams": 420,
+                  "volumeCm3": 1600
+                }
+              ]
+            },
+            "expected": 425
+          },
+          "status": "baseline",
+          "actual": 85
+        },
+        {
+          "id": "M002",
+          "name": "Increase number",
+          "from": "425",
+          "to": "426",
+          "line": 3,
+          "witness": {
+            "name": "local book",
+            "input": {
+              "zone": "local",
+              "service": "standard",
+              "goodsCents": 1400,
+              "parcels": [
+                {
+                  "grams": 420,
+                  "volumeCm3": 1600
+                }
+              ]
+            },
+            "expected": 425
+          },
+          "status": "baseline",
+          "actual": 426
+        },
+        {
+          "id": "M003",
+          "name": "Increase number",
+          "from": "85",
+          "to": "86",
+          "line": 3,
+          "witness": {
+            "name": "local express cushions",
+            "input": {
+              "zone": "local",
+              "service": "express",
+              "goodsCents": 4400,
+              "parcels": [
+                {
+                  "grams": 250,
+                  "volumeCm3": 27500
+                }
+              ]
+            },
+            "expected": 1594
+          },
+          "status": "caught",
+          "actual": 1606
+        },
+        {
+          "id": "M004",
+          "name": "Reverse array order",
+          "from": "[650, 125]",
+          "to": "[125, 650]",
+          "line": 4,
+          "witness": {
+            "name": "national express tools",
+            "input": {
+              "zone": "national",
+              "service": "express",
+              "goodsCents": 8000,
+              "parcels": [
+                {
+                  "grams": 1300,
+                  "volumeCm3": 3700
+                }
+              ]
+            },
+            "expected": 1125
+          },
+          "status": "baseline",
+          "actual": 1781
+        },
+        {
+          "id": "M005",
+          "name": "Increase number",
+          "from": "650",
+          "to": "651",
+          "line": 4,
+          "witness": {
+            "name": "national express tools",
+            "input": {
+              "zone": "national",
+              "service": "express",
+              "goodsCents": 8000,
+              "parcels": [
+                {
+                  "grams": 1300,
+                  "volumeCm3": 3700
+                }
+              ]
+            },
+            "expected": 1125
+          },
+          "status": "baseline",
+          "actual": 1126
+        },
+        {
+          "id": "M006",
+          "name": "Increase number",
+          "from": "125",
+          "to": "126",
+          "line": 4,
+          "witness": {
+            "name": "national express tools",
+            "input": {
+              "zone": "national",
+              "service": "express",
+              "goodsCents": 8000,
+              "parcels": [
+                {
+                  "grams": 1300,
+                  "volumeCm3": 3700
+                }
+              ]
+            },
+            "expected": 1125
+          },
+          "status": "baseline",
+          "actual": 1128
+        },
+        {
+          "id": "M007",
+          "name": "Reverse array order",
+          "from": "[850, 175]",
+          "to": "[175, 850]",
+          "line": 5,
+          "witness": {
+            "name": "remote winter jacket",
+            "input": {
+              "zone": "remote",
+              "service": "standard",
+              "goodsCents": 7800,
+              "parcels": [
+                {
+                  "grams": 730,
+                  "volumeCm3": 7000
+                }
+              ]
+            },
+            "expected": 1575
+          },
+          "status": "baseline",
+          "actual": 2250
+        },
+        {
+          "id": "M008",
+          "name": "Increase number",
+          "from": "850",
+          "to": "851",
+          "line": 5,
+          "witness": {
+            "name": "remote winter jacket",
+            "input": {
+              "zone": "remote",
+              "service": "standard",
+              "goodsCents": 7800,
+              "parcels": [
+                {
+                  "grams": 730,
+                  "volumeCm3": 7000
+                }
+              ]
+            },
+            "expected": 1575
+          },
+          "status": "baseline",
+          "actual": 1576
+        },
+        {
+          "id": "M009",
+          "name": "Increase number",
+          "from": "175",
+          "to": "176",
+          "line": 5,
+          "witness": {
+            "name": "remote winter jacket",
+            "input": {
+              "zone": "remote",
+              "service": "standard",
+              "goodsCents": 7800,
+              "parcels": [
+                {
+                  "grams": 730,
+                  "volumeCm3": 7000
+                }
+              ]
+            },
+            "expected": 1575
+          },
+          "status": "baseline",
+          "actual": 1577
+        },
+        {
+          "id": "M010",
+          "name": "Increase number",
+          "from": "0",
+          "to": "1",
+          "line": 8,
+          "witness": {
+            "name": "local book",
+            "input": {
+              "zone": "local",
+              "service": "standard",
+              "goodsCents": 1400,
+              "parcels": [
+                {
+                  "grams": 420,
+                  "volumeCm3": 1600
+                }
+              ]
+            },
+            "expected": 425
+          },
+          "status": "baseline",
+          "actual": 426
+        },
+        {
+          "id": "M011",
+          "name": "Replace / with *",
+          "from": "/",
+          "to": "*",
+          "line": 10,
+          "witness": {
+            "name": "local book",
+            "input": {
+              "zone": "local",
+              "service": "standard",
+              "goodsCents": 1400,
+              "parcels": [
+                {
+                  "grams": 420,
+                  "volumeCm3": 1600
+                }
+              ]
+            },
+            "expected": 425
+          },
+          "status": "baseline",
+          "actual": 1700
+        },
+        {
+          "id": "M012",
+          "name": "Increase number",
+          "from": "5",
+          "to": "6",
+          "line": 10,
+          "witness": {
+            "name": "national boxed prints",
+            "input": {
+              "zone": "national",
+              "service": "standard",
+              "goodsCents": 9999,
+              "parcels": [
+                {
+                  "grams": 710,
+                  "volumeCm3": 5001
+                }
+              ]
+            },
+            "expected": 900
+          },
+          "status": "caught",
+          "actual": 775
+        },
+        {
+          "id": "M013",
+          "name": "Replace / with *",
+          "from": "/",
+          "to": "*",
+          "line": 11,
+          "witness": {
+            "name": "local book",
+            "input": {
+              "zone": "local",
+              "service": "standard",
+              "goodsCents": 1400,
+              "parcels": [
+                {
+                  "grams": 420,
+                  "volumeCm3": 1600
+                }
+              ]
+            },
+            "expected": 425
+          },
+          "status": "baseline",
+          "actual": 17850340
+        },
+        {
+          "id": "M014",
+          "name": "Increase number",
+          "from": "500",
+          "to": "501",
+          "line": 11,
+          "witness": {
+            "name": "national boxed prints",
+            "input": {
+              "zone": "national",
+              "service": "standard",
+              "goodsCents": 9999,
+              "parcels": [
+                {
+                  "grams": 710,
+                  "volumeCm3": 5001
+                }
+              ]
+            },
+            "expected": 900
+          },
+          "status": "caught",
+          "actual": 775
+        },
+        {
+          "id": "M015",
+          "name": "Replace + with -",
+          "from": "+",
+          "to": "-",
+          "line": 12,
+          "witness": {
+            "name": "national express tools",
+            "input": {
+              "zone": "national",
+              "service": "express",
+              "goodsCents": 8000,
+              "parcels": [
+                {
+                  "grams": 1300,
+                  "volumeCm3": 3700
+                }
+              ]
+            },
+            "expected": 1125
+          },
+          "status": "baseline",
+          "actual": 500
+        },
+        {
+          "id": "M016",
+          "name": "Replace * with /",
+          "from": "*",
+          "to": "/",
+          "line": 12,
+          "witness": {
+            "name": "national express tools",
+            "input": {
+              "zone": "national",
+              "service": "express",
+              "goodsCents": 8000,
+              "parcels": [
+                {
+                  "grams": 1300,
+                  "volumeCm3": 3700
+                }
+              ]
+            },
+            "expected": 1125
+          },
+          "status": "baseline",
+          "actual": 813.016
+        },
+        {
+          "id": "M017",
+          "name": "Replace - with +",
+          "from": "-",
+          "to": "+",
+          "line": 12,
+          "witness": {
+            "name": "local book",
+            "input": {
+              "zone": "local",
+              "service": "standard",
+              "goodsCents": 1400,
+              "parcels": [
+                {
+                  "grams": 420,
+                  "volumeCm3": 1600
+                }
+              ]
+            },
+            "expected": 425
+          },
+          "status": "baseline",
+          "actual": 595
+        },
+        {
+          "id": "M018",
+          "name": "Increase number",
+          "from": "1",
+          "to": "2",
+          "line": 12,
+          "witness": {
+            "name": "local book",
+            "input": {
+              "zone": "local",
+              "service": "standard",
+              "goodsCents": 1400,
+              "parcels": [
+                {
+                  "grams": 420,
+                  "volumeCm3": 1600
+                }
+              ]
+            },
+            "expected": 425
+          },
+          "status": "baseline",
+          "actual": 340
+        },
+        {
+          "id": "M019",
+          "name": "Replace === with !==",
+          "from": "===",
+          "to": "!==",
+          "line": 14,
+          "witness": {
+            "name": "local book",
+            "input": {
+              "zone": "local",
+              "service": "standard",
+              "goodsCents": 1400,
+              "parcels": [
+                {
+                  "grams": 420,
+                  "volumeCm3": 1600
+                }
+              ]
+            },
+            "expected": 425
+          },
+          "status": "baseline",
+          "actual": 531
+        },
+        {
+          "id": "M020",
+          "name": "Change string",
+          "from": "\"express\"",
+          "to": "\"\"",
+          "line": 14,
+          "witness": {
+            "name": "national express tools",
+            "input": {
+              "zone": "national",
+              "service": "express",
+              "goodsCents": 8000,
+              "parcels": [
+                {
+                  "grams": 1300,
+                  "volumeCm3": 3700
+                }
+              ]
+            },
+            "expected": 1125
+          },
+          "status": "baseline",
+          "actual": 900
+        },
+        {
+          "id": "M021",
+          "name": "Replace / with *",
+          "from": "/",
+          "to": "*",
+          "line": 15,
+          "witness": {
+            "name": "national express tools",
+            "input": {
+              "zone": "national",
+              "service": "express",
+              "goodsCents": 8000,
+              "parcels": [
+                {
+                  "grams": 1300,
+                  "volumeCm3": 3700
+                }
+              ]
+            },
+            "expected": 1125
+          },
+          "status": "baseline",
+          "actual": 4500
+        },
+        {
+          "id": "M022",
+          "name": "Increase number",
+          "from": "4",
+          "to": "5",
+          "line": 15,
+          "witness": {
+            "name": "national express tools",
+            "input": {
+              "zone": "national",
+              "service": "express",
+              "goodsCents": 8000,
+              "parcels": [
+                {
+                  "grams": 1300,
+                  "volumeCm3": 3700
+                }
+              ]
+            },
+            "expected": 1125
+          },
+          "status": "baseline",
+          "actual": 1080
+        },
+        {
+          "id": "M023",
+          "name": "Replace >= with >",
+          "from": ">=",
+          "to": ">",
+          "line": 16,
+          "witness": {
+            "name": "remote gift voucher · replay parcels",
+            "input": {
+              "zone": "remote",
+              "service": "standard",
+              "goodsCents": 10000,
+              "parcels": [
+                {
+                  "grams": 40,
+                  "volumeCm3": 80
+                },
+                {
+                  "grams": 40,
+                  "volumeCm3": 80
+                }
+              ]
+            },
+            "expected": 1175
+          },
+          "status": "caught",
+          "actual": 2075
+        },
+        {
+          "id": "M024",
+          "name": "Increase number",
+          "from": "10000",
+          "to": "10001",
+          "line": 16,
+          "witness": {
+            "name": "remote gift voucher · replay parcels",
+            "input": {
+              "zone": "remote",
+              "service": "standard",
+              "goodsCents": 10000,
+              "parcels": [
+                {
+                  "grams": 40,
+                  "volumeCm3": 80
+                },
+                {
+                  "grams": 40,
+                  "volumeCm3": 80
+                }
+              ]
+            },
+            "expected": 1175
+          },
+          "status": "caught",
+          "actual": 2075
+        },
+        {
+          "id": "M025",
+          "name": "Increase number",
+          "from": "900",
+          "to": "901",
+          "line": 17,
+          "witness": {
+            "name": "remote gift voucher · replay parcels",
+            "input": {
+              "zone": "remote",
+              "service": "standard",
+              "goodsCents": 10000,
+              "parcels": [
+                {
+                  "grams": 40,
+                  "volumeCm3": 80
+                },
+                {
+                  "grams": 40,
+                  "volumeCm3": 80
+                }
+              ]
+            },
+            "expected": 1175
+          },
+          "status": "caught",
+          "actual": 1174
+        },
+        {
+          "id": "M026",
+          "name": "Replace === with !==",
+          "from": "===",
+          "to": "!==",
+          "line": 19,
+          "witness": {
+            "name": "local book",
+            "input": {
+              "zone": "local",
+              "service": "standard",
+              "goodsCents": 1400,
+              "parcels": [
+                {
+                  "grams": 420,
+                  "volumeCm3": 1600
+                }
+              ]
+            },
+            "expected": 425
+          },
+          "status": "baseline",
+          "actual": 800
+        },
+        {
+          "id": "M027",
+          "name": "Change string",
+          "from": "\"remote\"",
+          "to": "\"\"",
+          "line": 19,
+          "witness": {
+            "name": "remote winter jacket",
+            "input": {
+              "zone": "remote",
+              "service": "standard",
+              "goodsCents": 7800,
+              "parcels": [
+                {
+                  "grams": 730,
+                  "volumeCm3": 7000
+                }
+              ]
+            },
+            "expected": 1575
+          },
+          "status": "baseline",
+          "actual": 1200
+        },
+        {
+          "id": "M028",
+          "name": "Increase number",
+          "from": "375",
+          "to": "376",
+          "line": 19,
+          "witness": {
+            "name": "remote winter jacket",
+            "input": {
+              "zone": "remote",
+              "service": "standard",
+              "goodsCents": 7800,
+              "parcels": [
+                {
+                  "grams": 730,
+                  "volumeCm3": 7000
+                }
+              ]
+            },
+            "expected": 1575
+          },
+          "status": "baseline",
+          "actual": 1576
+        },
+        {
+          "id": "M029",
+          "name": "Increase number",
+          "from": "0",
+          "to": "1",
+          "line": 19,
+          "witness": {
+            "name": "local book",
+            "input": {
+              "zone": "local",
+              "service": "standard",
+              "goodsCents": 1400,
+              "parcels": [
+                {
+                  "grams": 420,
+                  "volumeCm3": 1600
+                }
+              ]
+            },
+            "expected": 425
+          },
+          "status": "baseline",
+          "actual": 426
+        },
+        {
+          "id": "M030",
+          "name": "Replace + with -",
+          "from": "+",
+          "to": "-",
+          "line": 20,
+          "witness": {
+            "name": "remote winter jacket",
+            "input": {
+              "zone": "remote",
+              "service": "standard",
+              "goodsCents": 7800,
+              "parcels": [
+                {
+                  "grams": 730,
+                  "volumeCm3": 7000
+                }
+              ]
+            },
+            "expected": 1575
+          },
+          "status": "baseline",
+          "actual": 825
+        }
+      ],
+      "holdoutFindings": [
+        {
+          "id": "H001",
+          "name": "truncate dimensional grams before billing",
+          "from": "Math.max(parcel.grams, parcel.volumeCm3 / 5)",
+          "to": "Math.max(parcel.grams, Math.floor(parcel.volumeCm3 / 5))",
+          "line": 10,
+          "witness": {
+            "name": "national boxed prints",
+            "input": {
+              "zone": "national",
+              "service": "standard",
+              "goodsCents": 9999,
+              "parcels": [
+                {
+                  "grams": 710,
+                  "volumeCm3": 5001
+                }
+              ]
+            },
+            "expected": 900
+          },
+          "status": "caught",
+          "actual": 775
+        },
+        {
+          "id": "H002",
+          "name": "charge the first block rate only once per shipment",
+          "from": "freight += first + (blocks - 1) * extra;",
+          "to": "freight += (freight === 0 ? first : extra) + (blocks - 1) * extra;",
+          "line": 12,
+          "witness": {
+            "name": "remote gift voucher · replay parcels",
+            "input": {
+              "zone": "remote",
+              "service": "standard",
+              "goodsCents": 10000,
+              "parcels": [
+                {
+                  "grams": 40,
+                  "volumeCm3": 80
+                },
+                {
+                  "grams": 40,
+                  "volumeCm3": 80
+                }
+              ]
+            },
+            "expected": 1175
+          },
+          "status": "caught",
+          "actual": 500
+        },
+        {
+          "id": "H003",
+          "name": "repeat promotional allowance for each parcel",
+          "from": "Math.min(900, freight)",
+          "to": "Math.min(900 * input.parcels.length, freight)",
+          "line": 17,
+          "witness": {
+            "name": "remote gift voucher · replay parcels",
+            "input": {
+              "zone": "remote",
+              "service": "standard",
+              "goodsCents": 10000,
+              "parcels": [
+                {
+                  "grams": 40,
+                  "volumeCm3": 80
+                },
+                {
+                  "grams": 40,
+                  "volumeCm3": 80
+                }
+              ]
+            },
+            "expected": 1175
+          },
+          "status": "caught",
+          "actual": 375
+        },
+        {
+          "id": "H004",
+          "name": "allow credit to cover remote handling",
+          "from": "Math.min(900, freight)",
+          "to": "Math.min(900, freight + (input.zone === \"remote\" ? 375 : 0))",
+          "line": 17,
+          "witness": {
+            "name": "remote gift voucher",
+            "input": {
+              "zone": "remote",
+              "service": "standard",
+              "goodsCents": 10000,
+              "parcels": [
+                {
+                  "grams": 40,
+                  "volumeCm3": 80
+                }
+              ]
+            },
+            "expected": 375
+          },
+          "status": "caught",
+          "actual": 325
+        },
+        {
+          "id": "H005",
+          "name": "round express surcharge per parcel",
+          "from": "freight += first + (blocks - 1) * extra;\n  }\n  if (input.service === \"express\") {\n    freight += Math.round(freight / 4);",
+          "to": "const line = first + (blocks - 1) * extra;\n    freight += input.service === \"express\" ? Math.round(1.25 * line) : line;\n  }\n  if (input.service === \"express\") {\n    return freight + (input.zone === \"remote\" ? 375 : 0);",
+          "line": 12,
+          "witness": {
+            "name": "national express freight · reverse parcels",
+            "input": {
+              "zone": "national",
+              "service": "express",
+              "goodsCents": 1000000,
+              "parcels": [
+                {
+                  "grams": 650,
+                  "volumeCm3": 6400
+                },
+                {
+                  "grams": 15000,
+                  "volumeCm3": 80000
+                },
+                {
+                  "grams": 450,
+                  "volumeCm3": 2400
+                },
+                {
+                  "grams": 700,
+                  "volumeCm3": 900
+                },
+                {
+                  "grams": 1100,
+                  "volumeCm3": 10010
+                },
+                {
+                  "grams": 2000,
+                  "volumeCm3": 2000
+                },
+                {
+                  "grams": 1,
+                  "volumeCm3": 1
+                },
+                {
+                  "grams": 30000,
+                  "volumeCm3": 150000
+                }
+              ]
+            },
+            "expected": 22125
+          },
+          "status": "caught",
+          "actual": 22126
+        }
+      ]
+    }
+  ]
+}

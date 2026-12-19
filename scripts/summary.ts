@@ -10,10 +10,10 @@ import type {Report} from '../src/types.js'
 const input = process.argv[2]
 const dir = runDirectory(input, true)
 function destination(): string {
-  if (input !== 'evidence/clean' && input !== 'evidence/crew') return childPath(dir, 'summary.html')
+  if (!input?.startsWith('evidence/')) return childPath(dir, 'summary.html')
   const recorded = runDirectory('runs/recorded')
   mkdirSync(recorded, {recursive: true})
-  return childPath(recorded, input === 'evidence/crew' ? 'crew.html' : 'clean.html')
+  return childPath(recorded, input.slice('evidence/'.length) + '.html')
 }
 const read=(file:string)=>JSON.parse(readFileSync(childPath(dir,...(file+'.json').split('/')),'utf8'))
 const report:Report=read('report')

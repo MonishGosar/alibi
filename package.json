@@ -15,7 +15,7 @@
     "summary": "node --import tsx scripts/summary.ts",
     "verify": "sh test/verify.sh",
     "coverage": "c8 --check-coverage --lines 90 --branches 85 npm run verify",
-    "evidence": "npm run summary -- evidence/clean && npm run summary -- evidence/crew"
+    "evidence": "npm run summary -- evidence/clean && npm run summary -- evidence/crew && npm run summary -- evidence/selector && npm run summary -- evidence/tirion"
   },
   "license": "MIT",
   "type": "module",

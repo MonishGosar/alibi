@@ -1,0 +1,127 @@
+{
+  "tool": "Tirion CLI 0.5.0.983",
+  "provider": "Ollama",
+  "scope": "Selector development only. Digests cover concatenated text_delta output before review and edits. These sessions are separate from the live test proposals.",
+  "sessions": [
+    {
+      "session": "sess_fdcf17340902043e",
+      "mode": "ask",
+      "model": "qwen3:1.7b",
+      "start": "2026-12-19T04:40:38Z",
+      "end": "2026-12-19T04:41:53Z",
+      "status": "completed",
+      "contribution": "Initial coverage draft rejected for incorrect baseline handling",
+      "responseSha256": "d7521b4523ff51e338c821a3b34bb368ccce02aa4ad0202af2e506612f09bd7f"
+    },
+    {
+      "session": "sess_560e6218df427b31",
+      "mode": "ask",
+      "model": "qwen3:1.7b",
+      "start": "2026-12-19T04:41:13Z",
+      "end": "2026-12-19T04:42:04Z",
+      "status": "completed",
+      "contribution": "No usable neighbor implementation",
+      "responseSha256": "d1f2f87c804296c6dcd231dbd677ad3989df3119aab47c9d84ef8cfe48db25e5"
+    },
+    {
+      "session": "sess_c299f307f152d453",
+      "mode": "freehand",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "start": "2026-12-19T04:42:28Z",
+      "end": "2026-12-19T04:44:47Z",
+      "status": "completed",
+      "contribution": "Coverage frequencies and baseline initialization in src/selection.ts",
+      "responseSha256": "2bb32a66855b644dc200f5dd2836df6c6edf3bf14262ea9cf609c01b1468fd1e"
+    },
+    {
+      "session": "sess_2d0a65dd5d8c2e32",
+      "mode": "freehand",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "start": "2026-12-19T04:44:16Z",
+      "end": "2026-12-19T04:45:49Z",
+      "status": "completed",
+      "contribution": "Iterative ranking in src/selection.ts",
+      "responseSha256": "a7fc00c29f546c4cd86604a13635fc5933af33e8af13edfbce306a1701d4b038"
+    },
+    {
+      "session": "sess_18f55007f2bb526d",
+      "mode": "freehand",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "start": "2026-12-19T04:44:47Z",
+      "end": "2026-12-19T04:46:42Z",
+      "status": "completed",
+      "contribution": "Integer perturbations in src/edges.ts",
+      "responseSha256": "53c007b61f799f3586d1949a10a066aecc60623e8ed6d1818aef5defc112f8f8"
+    },
+    {
+      "session": "sess_902ee4700dfb8bf5",
+      "mode": "freehand",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "start": "2026-12-19T04:46:43Z",
+      "end": "2026-12-19T04:47:53Z",
+      "status": "completed",
+      "contribution": "Output variation in src/edges.ts",
+      "responseSha256": "eb00d0b1df04e7e2a7695b66bd4584f54337301c88f6557751aeb88dc662d14e"
+    },
+    {
+      "session": "sess_c4bfeed425d7f08b",
+      "mode": "freehand",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "start": "2026-12-19T04:47:54Z",
+      "end": "2026-12-19T04:50:08Z",
+      "status": "failed",
+      "contribution": "Incomplete comparison draft",
+      "responseSha256": "9bf9d37aa0f8567028a22470f0170d11cebd1fa9fbeca8c90510ba1abc824b0c"
+    },
+    {
+      "session": "sess_05656655fe6d3bd2",
+      "mode": "freehand",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "start": "2026-12-19T04:50:08Z",
+      "end": "2026-12-19T04:51:46Z",
+      "status": "completed",
+      "contribution": "Unit test drafts for test/selection.test.ts",
+      "responseSha256": "016b878dac77fff166d27b0dafc3c7bc7766bbf0b86298b6bdf96318ce8a8a16"
+    },
+    {
+      "session": "sess_ba8aa7f8072efc1d",
+      "mode": "freehand",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "start": "2026-12-19T04:51:47Z",
+      "end": "2026-12-19T04:53:54Z",
+      "status": "completed",
+      "contribution": "Replay assertion draft for test/verify-run.mjs",
+      "responseSha256": "42b20f1d1b5b7fbca9f64312f3269fbcf0086e8458c654c787e3be9e6be95020"
+    },
+    {
+      "session": "sess_c72b3d37f3401dbe",
+      "mode": "freehand",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "start": "2026-12-19T09:41:33Z",
+      "end": "2026-12-19T09:43:21Z",
+      "status": "completed",
+      "contribution": "Rebuilding nested inputs in src/edges.ts",
+      "responseSha256": "b83a73def580fc30899ce8cc003647c9432612d12484dc134fb6607234010e44"
+    },
+    {
+      "session": "sess_ed50e163d5d83ee7",
+      "mode": "freehand",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "start": "2026-12-19T09:43:21Z",
+      "end": "2026-12-19T09:44:28Z",
+      "status": "completed",
+      "contribution": "Paired field comparison in src/features.ts",
+      "responseSha256": "f0ce7de3b4743024b27522de80a69d6bb9bc2ef3d33f9b44250e2f7fef14f7c1"
+    },
+    {
+      "session": "sess_42f0d6a2db84b875",
+      "mode": "freehand",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "start": "2026-12-19T09:44:28Z",
+      "end": "2026-12-19T09:45:55Z",
+      "status": "completed",
+      "contribution": "Filtering and batching of valid neighbors in src/edges.ts",
+      "responseSha256": "0e2d2e068c56753aa809983583714e820ff2bfac2b43b5d8808037d677f1faab"
+    }
+  ]
+}
