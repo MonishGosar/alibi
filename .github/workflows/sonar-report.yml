@@ -1,0 +1,46 @@
+name: SonarQube report
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [main]
+    paths: [.github/workflows/sonar-report.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read project analysis and outstanding findings
+        env:
+          PROJECT: MonishGosar_alibi
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p sonar
+          api() {
+            curl --silent --show-error --fail --retry 2 --max-time 30 \
+              -H "Authorization: Bearer $SONAR_TOKEN" "https://sonarcloud.io/api/$1"
+          }
+          api "components/show?component=$PROJECT" |
+            jq '.component | {key,organization}' > sonar/project.json
+          api "project_analyses/search?project=$PROJECT&branch=main&ps=1" |
+            jq '.analyses[0] | {revision,date,key}' > sonar/analysis.json
+          api "measures/component?component=$PROJECT&branch=main&metricKeys=alert_status,coverage,new_coverage,lines_to_cover,uncovered_lines,duplicated_lines_density" |
+            jq '.component.measures' > sonar/measures.json
+          api "issues/search?componentKeys=$PROJECT&branch=main&resolved=false&ps=500" |
+            jq '{total:.paging.total,issues:[.issues[]|{key,rule,component,line,message,status}]}' > sonar/issues.json
+          {
+            echo '## SonarQube on main'
+            jq -r '"Revision `\(.revision)`"' sonar/analysis.json
+            jq -r '"* \(.total) unresolved issues"' sonar/issues.json
+            jq -r '.[] | "* \(.metric) = \(.value // .period.value // .periods[0].value // "unavailable")"' sonar/measures.json
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sonar-report
+          path: sonar/
