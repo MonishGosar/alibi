@@ -1,14 +1,14 @@
+import { childPath, runDirectory } from './paths.js'
 // Attach evidence only after replaying both sets of actual executable tests.
 import {readFileSync} from 'node:fs'
-import {join,resolve} from 'node:path'
 import {strict as assert} from 'node:assert'
-import {spotlight} from './spotlight.js'
+import {caseScript, caseStyles, spotlight} from './spotlight.js'
 import {render} from '../src/report.js'
 import {atomic} from '../src/ledger.js'
 import type {Report} from '../src/types.js'
 
-const dir=resolve(process.argv[2]??'runs/demo')
-const read=(file:string)=>JSON.parse(readFileSync(join(dir,file+'.json'),'utf8'))
+const dir=runDirectory(process.argv[2], true)
+const read=(file:string)=>JSON.parse(readFileSync(childPath(dir,...(file+'.json').split('/')),'utf8'))
 const report:Report=read('report')
 const changes=read('followup/changes')
 const lines:string[]=[]
@@ -38,5 +38,11 @@ for(const audit of report.audits){
 const html='<section id="repair"><h2>After revealing the faults</h2><p>The follow-up patch adds <b>'+extra+
   ' tests</b>. Replay caught <b>'+caught+' of '+total+'</b> known faults. Every original module still passed. This second pass used the answers and is excluded from the initial score.</p><ul>'+
   lines.join('')+'</ul></section>'
-atomic(join(dir,'summary.html'),render(report).replace('<main>',()=>'<main>'+spotlight(report)).replace('<section id="targets">',()=>html+'<section id="targets">').replace(/[^\S\n]+$/gm,''))
+const exhibit = spotlight(report)
+const summary = render(report, {
+  exhibit, repair: html,
+  styles: exhibit ? caseStyles : '',
+  script: exhibit ? caseScript : '',
+})
+atomic(childPath(dir,'summary.html'), summary)
 console.log(caught+'/'+total+' after '+extra+' extra tests')

@@ -10,7 +10,7 @@ export type Trial = {mutant: Omit<Mutation,'source'>; failed: number[]; observed
 const worker = fileURLToPath(new URL('./execute.mjs',import.meta.url))
 
 export function execute(source:string, inputs:unknown[], fn:'solve'|'expected'|'valid'='solve'): Batch {
-  const child = spawnSync(process.execPath, ['--permission','--allow-fs-read='+worker,
+  const child = spawnSync(process.execPath, ['--experimental-vm-modules','--permission','--allow-fs-read='+worker,
     '--max-old-space-size=96',worker], {
     env:{}, encoding:'utf8', timeout:6000, maxBuffer:8*1024*1024,
     input:JSON.stringify({source,inputs,fn}),killSignal:'SIGKILL',
@@ -89,7 +89,7 @@ function features(c:Check):Set<string> {
     const relation=a.value===b.value?'=':typeof a.value==='string'?'≠':a.value<Number(b.value)?'<':'>'
     out.add(a.path+relation+b.path)
   }
-  const outcome=[...out].filter(x=>x.startsWith('out')).sort().join(',')
+  const outcome=[...out].filter(x=>x.startsWith('out')).sort((a,b)=>a.localeCompare(b,'en')).join(',')
   if(outcome)for(const key of [...out])if(key.startsWith('in'))out.add(outcome+' / '+key)
   return out
 }

@@ -20,3 +20,9 @@ test('gate checks main commit and requests its exact analysis, never accepting s
     else assert.equal((await result).status,status==='OK'?'passed':'failed')
   }
 })
+
+test('missing credentials and unsuccessful API responses cannot prove a pass',async()=>{
+  const unavailable=async()=>new Response(null,{status:503})
+  await assert.rejects(gate('app','abc','',unavailable),/Need project/)
+  await assert.rejects(gate('app','abc','sample',unavailable),/HTTP 503/)
+})

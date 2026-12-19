@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { detectionRate } from "./metrics.js"
 import type { Report } from './types.js'
 
@@ -36,7 +37,7 @@ function chart(score: Score): string {
   function bar(label: string, n: number): string {
     const percent = score.total ? 100 * n / score.total : 0
     return `<div class="bar"><span>${label}</span>
-      <div class="track"><div style="width:${percent}%"></div></div>
+      <progress class="track" value="${percent}" max="100" aria-label="${label}"></progress>
       <strong>${escape(Number.isInteger(n)?n:n.toFixed(1))}</strong><span class="pct">${detectionRate(n,score.total)}</span></div>`
   }
   return `<div class="chart">${bar('Baseline', score.baseline)}${bar('First N', score.single)}${score.random === undefined ? '' : bar('Random',score.random)}${bar('ALIBI', score.improved)}</div>`
@@ -60,7 +61,7 @@ function target(audit: Audit): string {
     <div class="body"><p>${escape(count(audit.baselineCount, 'baseline test'))} · ${escape(count(audit.probeCount, 'probe'))} · ${escape(count(audit.discovery.invalid + audit.holdout.invalid, 'invalid mutation'))}</p>
     <div class="pair"><div><div class="micro">Discovery</div>${chart(audit.discovery)}</div>
     <div><div class="micro">Holdout</div>${chart(audit.holdout)}</div></div>
-    ${audit.proposals?.map(p=>dataBlock(p.name+' · proposed input',p.input)).join('')??''}
+${audit.proposals?.map(p=>dataBlock(p.name+' · proposed input',p.input)).join('')??''}
     <h3>Selected tests</h3>${tests || 'No new tests selected.'}
     <p class="note">Digest <code>${escape(audit.digest)}</code></p></div></details>`
 }
@@ -129,16 +130,18 @@ h1{font-size:24px;padding-left:18px;border-left:1px solid var(--line);font-style
 .hero{align-items:center;padding:28px 0 38px}
 .total{font:normal clamp(82px,11vw,138px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.07em;color:var(--red);display:flex;align-items:baseline;gap:.13em;flex-wrap:wrap}
 .total span{font-size:62%;color:var(--ink)}
-.total i{font:200 .6em/1 Georgia;color:#ada99e;transform:rotate(8deg)}
+.total i{font:200 .6em/1 Georgia,serif;color:#ada99e;transform:rotate(8deg)}
 .caption{font-size:clamp(24px,2.4vw,32px);margin:5px 0 12px}
 .chart{margin:15px 0 17px;display:grid;gap:12px}
 .bar{display:grid;grid-template-columns:5em 1fr 3em 3.2em;align-items:center;text-align:right;gap:8px;font-size:14px}
 .bar span:first-child{text-align:left}
 .bar:last-child{font-weight:bold;color:var(--red)}
-.track{height:14px;background:#e8e4d9}
-.track div{background:#373733;height:100%}
-.bar:nth-child(2) .track div{background:repeating-linear-gradient(-45deg,#45453f 0 2px,transparent 2px 4px)}
-.bar:last-child .track div{background:var(--hot)}
+.track{appearance:none;height:14px;min-width:0;width:100%;border:0;background:#e8e4d9;--fill:#373733}
+.track::-webkit-progress-bar{background:#e8e4d9}
+.track::-webkit-progress-value{background:var(--fill)}
+.track::-moz-progress-bar{background:var(--fill)}
+.bar:nth-child(2) .track{--fill:repeating-linear-gradient(-45deg,#45453f 0 2px,transparent 2px 4px)}
+.bar:last-child .track{--fill:var(--hot)}
 .note{font-size:14px;line-height:1.55}
 .review{background:#efece2;padding:15px 20px;border-left:4px solid var(--hot);gap:14px;flex-wrap:wrap}
 .review .micro{color:var(--red)}
@@ -268,7 +271,21 @@ function review(survived: number, invalid: number, tests: number): string {
   return actions.length ? `<aside class="review"><span class="micro">For review</span>${actions.join('')}</aside>` : ''
 }
 
-export function render(report: Report): string {
+// Hash only our static assets. Report values never contribute executable text.
+function integrity(text: string): string {
+  return "'sha256-" + createHash('sha256').update(text).digest('base64') + "'"
+}
+
+interface Supplement {
+  exhibit: string
+  repair: string
+  styles: string
+  script: string
+}
+
+export function render(report: Report, supplement?: Supplement): string {
+  const styles = css + (supplement?.styles ?? '')
+  const javascript = script + (supplement?.script ?? '')
   const { audits, finished, sonar } = report
   const discovery = combine(audits, 'discovery')
   const holdout = combine(audits, 'holdout')
@@ -283,20 +300,20 @@ export function render(report: Report): string {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src ${integrity(javascript)}; style-src ${integrity(styles)}; base-uri 'none'; form-action 'none'">
 <title>ALIBI · Morning report · ${escape(report.id)}</title>
-<style>${css}</style></head><body>
+<style>${styles}</style></head><body>
 <header><div class="brand"><svg width="46" height="38" viewBox="0 0 46 38" aria-hidden="true">
 <path fill="#ea4722" d="M2 22a21 21 0 0 1 42 0Z"/><path stroke="currentColor" stroke-width="3" d="M0 26h46M6 31h34M14 36h18"/></svg>ALIBI</div>
 <h1>Morning report</h1><time datetime="${escape(finished)}">${escape(edition)} UTC</time>
 <button id="print" class="interactive">Print</button></header>
-<main>
+<main>${supplement?.exhibit ?? ''}
 <div class="run"><span>Elapsed · ${escape(duration(report.elapsedMs))}</span>
 <span>Resumes · ${escape(report.resumed)}</span><span>Builder · ${escape(report.builder)}</span>
 ${report.builder==='tirion'?'<span>Model probes · '+audits.reduce((n,a)=>n+(a.accepted??0),0)+' accepted, '+audits.reduce((n,a)=>n+(a.rejected??0),0)+' rejected</span>':''}
 <span class="${sonar === 'failed' ? 'alert' : ''}">SonarQube · ${escape(sonar)}</span></div>
 <div class="hero">
-<div><div class="total">${score.improved} <i>/</i> <span>${score.total}</span></div>
+<div><div class="total">${escape(score.improved)} <i>/</i> <span>${escape(score.total)}</span></div>
 <div class="caption">${holdout.total ? 'Holdout' : 'Discovery'} mutations caught</div>
 <p>${score.total ? `<b>${extra ? extra + ' more than baseline' : 'Matched baseline'}</b> with ${count(tests, 'new test')}.` : 'No valid mutations were scored.'}</p></div>
 <div><div class="micro">${holdout.total ? 'Holdout' : 'Discovery'} · Detection by test suite</div>
@@ -304,11 +321,11 @@ ${chart(score)}
 <p class="note">${holdout.total ? 'Holdout mutations were set aside during test selection.' : 'No valid holdout results. Discovery mutations informed test selection.'}
 First N adds the first probes to the baseline, matching ALIBI’s test count for each target. Random shows the expected catches from a uniform sample of that size.</p></div></div>
 ${review(survived, discovery.invalid + holdout.invalid, tests)}
-<section id="targets"><h2>Test suites</h2>
+${supplement?.repair ?? ''}<section id="targets"><h2>Test suites</h2>
 ${audits.map(target).join('') || '<p>No targets were evaluated.</p>'}</section>
 ${ledger(audits)}</main>
 <footer><span><strong>Run</strong> ${escape(report.id)}</span>
 <span>${escape(report.started)} → ${escape(finished)}</span>
 <span>Elapsed time includes stops.</span></footer>
-<script>${script}</script></body></html>`
+<script>${javascript}</script></body></html>`
 }

@@ -5,5 +5,7 @@ export function expected(input) {
   for (const receipt of Object.values(receipts)) {
     balances[receipt.invoiceId] -= BigInt(receipt.cents);
   }
-  return Object.keys(balances).sort().map(id => ({ id, balanceCents: Number(balances[id]) }));
+  // The contract requires ASCII order, including punctuation and case.
+  const ascii = (left, right) => Number(left > right) - Number(left < right);
+  return Object.keys(balances).sort(ascii).map(id => ({ id, balanceCents: Number(balances[id]) }));
 }

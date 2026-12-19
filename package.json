@@ -13,8 +13,8 @@
     "verify-followup": "ALIBI_FOLLOWUP=yes node --import tsx scripts/replay.ts",
     "drill": "node scripts/drill.mjs",
     "summary": "node --import tsx scripts/summary.ts",
-    "verify": "npm test && npm run demo && npm run replay && npm run followup && npm run verify-followup && npm run summary && node --test runs/demo/*/alibi.test.mjs",
-    "coverage": "c8 npm run verify"
+    "verify": "sh test/verify.sh",
+    "coverage": "c8 --check-coverage --lines 90 --branches 85 npm run verify"
   },
   "license": "MIT",
   "type": "module",

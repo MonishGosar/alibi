@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+npm test
+
+# Give each verification a fresh ledger so neither local runs nor a previous
+# coverage pass can short-circuit any of the measured stages.
+mkdir -p runs
+out=$(mktemp -d runs/coverage-XXXXXXXX)
+npm run audit -- --out "$out" examples/settlements examples/bookings examples/shipping
+npm run replay -- "$out"
+npm run followup -- "$out"
+npm run verify-followup -- "$out"
+npm run summary -- "$out"
+node --test "$out"/*/alibi.test.mjs

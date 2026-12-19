@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawn, spawnSync } from 'node:child_process'
 import { once } from 'node:events'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import type {Report} from '../src/types.js'
@@ -37,4 +37,19 @@ test('a real kill during mutation testing resumes with no repeated completed exp
   const changed=spawnSync(process.execPath,[...args,'--budget','2'],{encoding:'utf8'})
   assert.notEqual(changed.status,0)
   assert.match(changed.stderr,/Inputs or engine changed/)
+})
+
+test('the settlement drill proves unique experiments and refuses to overwrite a run', {timeout:120000}, t=>{
+  mkdirSync('runs',{recursive:true})
+  const dir=mkdtempSync('runs/recovery-')
+  t.after(()=>rmSync(dir,{recursive:true,force:true}))
+  const run=()=>spawnSync(process.execPath,['scripts/drill.mjs',join(dir,'trial')],{
+    encoding:'utf8', timeout:90000,
+  })
+  const first=run()
+  assert.equal(first.status,0,first.stderr)
+  assert.match(first.stdout,/No duplicate completion/)
+  const second=run()
+  assert.notEqual(second.status,0)
+  assert.match(second.stderr,/Choose a new output folder/)
 })

@@ -1,6 +1,8 @@
+import {mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
+import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {githubGate} from '../scripts/gate.js'
+import {githubGate,recordGate} from '../scripts/gate.js'
 import {fromChecks} from '../scripts/sonar-checks.js'
 
 const project='MonishGosar_alibi'
@@ -44,4 +46,26 @@ test('GitHub main checks use the public endpoint without credentials and fail cl
   })
   assert.equal(result.status,'passed')
   await assert.rejects(githubGate(revision,async()=>new Response(null,{status:403})),/HTTP 403/)
+})
+
+test('recorded evidence requires a clean matching revision and reflects both outcomes', async t => {
+  mkdirSync('runs', {recursive:true})
+  const dir=mkdtempSync('runs/gate-')
+  t.after(()=>rmSync(dir,{recursive:true,force:true}))
+  const file=join(dir,'report.json')
+  const report=JSON.parse(readFileSync('evidence/clean/report.json','utf8'))
+  writeFileSync(file,JSON.stringify({...report,revision}))
+  const read=()=>JSON.parse(readFileSync(file,'utf8'))
+  const mock=async()=>Response.json({check_runs:[check]})
+  await assert.rejects(recordGate(dir,undefined,true,mock),/local edits/)
+  await assert.rejects(recordGate(dir,'older',true,mock),/Regenerate/)
+  assert.equal(read().sonar,report.sonar)
+  for(const conclusion of ['success','failure']){
+    const request=async()=>Response.json({check_runs:[{...check,conclusion}]})
+    const proof=await recordGate(dir,revision,true,request)
+    assert.equal(proof.status,conclusion==='success'?'passed':'failed')
+    assert.equal(read().sonar,proof.status)
+    assert.deepEqual(JSON.parse(readFileSync(join(dir,'quality-gate.json'),'utf8')),proof)
+    assert.ok(readFileSync(join(dir,'report.html'),'utf8').includes('SonarQube · '+proof.status))
+  }
 })

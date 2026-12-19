@@ -26,7 +26,7 @@ The live workflow called Qwen3 1.7B through Tirion six times. One proposal passe
 Use Linux, Git and Node.js 24.x. From the source directory run
 
 ```sh
-npm ci
+npm ci --ignore-scripts
 npm run check
 npm test
 npm run demo
@@ -78,9 +78,15 @@ Only run trusted, small, synchronous JSON functions. Each candidate runs in a ti
 
 The run folder holds the offline HTML, JSON scores, timestamped events, raw SQLite checkpoints, Omega snapshots and test patches. Keep raw state local. Use a new folder after changing inputs or the engine. Run `npm run audit -- --help` for options.
 
+## Coverage and verification
+
+Run `npm run coverage` on Linux with Node 24 and Git installed at `/usr/bin/git`. It runs the project tests, exercises the audit and both replays in a fresh `runs/coverage-*` directory, then executes the generated tests. Open `coverage/lcov-report/index.html` for local results. The command requires at least 90% line and 85% branch coverage across source, scripts and example modules. The model adapter test uses a local stand-in and requires no account.
+
+For commands that reopen results, use paths like `runs/my-run` relative to the project root. These commands reject parent traversal and symbolic links. Summary generation can also read the checked-in `evidence/` runs. The evaluator uses Node's experimental VM modules API in the restricted worker.
+
 ## Quality gate and submission status
 
-[SonarQube Cloud](https://sonarcloud.io/dashboard?id=MonishGosar_alibi&branch=main) analyzes main. [GitHub Actions](https://github.com/MonishGosar/alibi/actions/workflows/ci.yml) tests the project separately. To record Sonar's result, use a clean checkout at the current main commit. The GitHub check is public and requires no credentials.
+[SonarQube Cloud](https://sonarcloud.io/dashboard?id=MonishGosar_alibi&branch=main) analyzes main. [GitHub Actions](https://github.com/MonishGosar/alibi/actions/workflows/ci.yml) sends `coverage/lcov.info` to SonarQube on main and waits for the quality gate. Keep Automatic Analysis off and configure the repository secret `SONAR_TOKEN`. The `sonar-report` artifact lists the analyzed commit, measures and unresolved findings. To record Sonar's result, use a clean checkout at the current main commit. The GitHub check is public and requires no credentials.
 
 ```sh
 npm run demo

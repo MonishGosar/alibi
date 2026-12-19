@@ -24,10 +24,10 @@ jobs:
           path: |
             coverage/lcov.info
             coverage/coverage-summary.json
-            runs/demo/report.*
-            runs/demo/summary.html
-            runs/demo/events.jsonl
-            runs/demo/*/tests.patch
+            runs/coverage-*/report.*
+            runs/coverage-*/summary.html
+            runs/coverage-*/events.jsonl
+            runs/coverage-*/*/tests.patch
       - name: Analyze main and wait for the quality gate
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
@@ -38,6 +38,7 @@ jobs:
           args: >
             -Dsonar.projectKey=MonishGosar_alibi
             -Dsonar.organization=monishgosar
+            -Dsonar.sources=.
             -Dsonar.tests=test
             -Dsonar.test.inclusions=test/**
             -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info

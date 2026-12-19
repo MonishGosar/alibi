@@ -1,9 +1,9 @@
+import { childPath, runDirectory } from './paths.ts'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 import {readFileSync,existsSync} from 'node:fs'
 import {strict as assert} from 'node:assert'
-import {join} from 'node:path'
-const out=process.argv[2]??'runs/crash'
+const out=runDirectory(process.argv[2]??'runs/crash')
 if(existsSync(out))throw Error('Choose a new output folder')
 const launch=()=>spawn(process.execPath,['--import','tsx','src/cli.ts','--out',out,'examples/settlements'],{stdio:['ignore','pipe','inherit']})
 const first=launch()
@@ -27,7 +27,7 @@ const [code]=await once(second,'close')
 assert.equal(code,0)
 assert.ok(!resumed.includes(id))
 const ids=(log+resumed).match(/settlements\/discovery\/M\d+/g)
-const report=JSON.parse(readFileSync(join(out,'report.json')))
+const report=JSON.parse(readFileSync(childPath(out,'report.json')))
 assert.equal(report.resumed,1)
 assert.equal(new Set(ids).size,ids.length)
 assert.equal(ids.length,report.audits[0].findings.length)

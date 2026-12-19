@@ -36,7 +36,21 @@ export function spotlight(report:Report):string {
     <div class="account sum"><b>Total due</b><span>${dollars(sum(original))}</span><span>${dollars(sum(bs))}</span></div>
     <div class="verdict">${i?'OK  Payment reaches A. This order hides the bug.':'×  Payment reaches B. Both balances are wrong.'}</div>
   </div>`).join('')
-  return `<style>
+  return `<section id="case"><div>
+  <div class="eyebrow">H005 &nbsp; / &nbsp; Seeded settlement fault</div>
+  <h2>Books balance.<br><em>Wrong invoice.</em></h2>
+  <p>All ${base.length} existing tests pass. Then a $20 payment for invoice A goes to the first invoice in the file. Switch the row order to see what the totals hide.</p>
+  <a id="witness" href="#evidence">Inspect the failing test →</a>
+  <span class="prompt">Synthetic data · Recorded replay · USD</span></div>
+  <div class="paper"><div class="sliphead">P1 &nbsp; / &nbsp; $20.00 → Invoice A <i class="barcode"></i></div>
+  <div class="controls">Invoice order <div class="switch" role="group" aria-label="Invoice order">
+    <button type="button" aria-pressed="false">A, B</button><button type="button" aria-pressed="true">B, A</button></div></div>
+  <div class="account fields"><b>Account</b><span>Expected</span><span>Posted</span></div>
+  <div aria-live="polite">${rows}</div>
+  </div></section>`
+}
+
+export const caseStyles = `
   #case{margin:24px 0 30px;background:#182021;color:#fffdf4;display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding:clamp(24px,4vw,54px);position:relative;overflow:hidden}
   #case .eyebrow,#case .sliphead,#case .fields,#case .verdict{font:700 12px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase}
   #case .eyebrow{color:#b7c7bd;display:flex;align-items:center;gap:10px}
@@ -65,20 +79,9 @@ export function spotlight(report:Report):string {
   @media(max-width:880px){#case{grid-template-columns:1fr;gap:27px}#case p{max-width:60ch}}
   @media(max-width:500px){#case{padding:22px 16px 25px}#case h2{font-size:clamp(32px,10.7vw,46px)}#case .paper{padding:14px 12px;box-shadow:4px 4px 0 #ff714b}#case .account,#case .controls,#case button{font-size:12px}#case button{padding:6px 8px}#case .fields{font-size:9px}#case .eyebrow,#case .sliphead{font-size:10px}#case p{font-size:15px}#case .barcode{width:45px}}
   @media print{#case{break-inside:avoid;grid-template-columns:1fr 1fr}#case h2{font-size:40px}#case p{font-size:13px}#case a{display:none}}
-  </style>
-  <section id="case"><div>
-  <div class="eyebrow">H005 &nbsp; / &nbsp; Seeded settlement fault</div>
-  <h2>Books balance.<br><em>Wrong invoice.</em></h2>
-  <p>All ${base.length} existing tests pass. Then a $20 payment for invoice A goes to the first invoice in the file. Switch the row order to see what the totals hide.</p>
-  <a id="witness" href="#evidence">Inspect the failing test →</a>
-  <span class="prompt">Synthetic data · Recorded replay · USD</span></div>
-  <div class="paper"><div class="sliphead">P1 &nbsp; / &nbsp; $20.00 → Invoice A <i class="barcode"></i></div>
-  <div class="controls">Invoice order <div class="switch" role="group" aria-label="Invoice order">
-    <button type="button" aria-pressed="false">A, B</button><button type="button" aria-pressed="true">B, A</button></div></div>
-  <div class="account fields"><b>Account</b><span>Expected</span><span>Posted</span></div>
-  <div aria-live="polite">${rows}</div>
-  </div></section>
-  <script>
+`
+
+export const caseScript = `
   window.addEventListener('DOMContentLoaded',()=>{
     const buttons=document.querySelectorAll('#case button')
     buttons.forEach((button,i)=>button.addEventListener('click',()=>{
@@ -94,5 +97,4 @@ export function spotlight(report:Report):string {
       if(entry)entry.open=true
     })
   })
-  </script>`
-}
+`

@@ -5,19 +5,21 @@ import { test } from 'node:test'
 async function example(name: string) {
   const dir = new URL(`../examples/${name}/`, import.meta.url)
   const { expected } = await import(new URL('oracle.mjs', dir).href)
+  const { solve } = await import(new URL('subject.mjs', dir).href)
   const { valid } = await import(new URL('validate.mjs', dir).href)
-  return { expected, valid, dir }
+  return { expected, solve, valid, dir }
 }
 
 for (const name of ['bookings', 'settlements', 'shipping']) {
   test(`${name} accepts all supplied probes and agrees with the baseline answers`, async () => {
-    const { valid, expected, dir } = await example(name)
+    const { valid, expected, solve, dir } = await example(name)
     for (const file of ['baseline.json', 'cases.json']) {
       const data = JSON.parse(await readFile(new URL(file, dir), 'utf8'))
       for (const row of data) {
         const original = structuredClone(row.input)
         assert.equal(valid(row.input), true, row.name)
         const answer = expected(row.input)
+        assert.deepEqual(solve(row.input), answer, row.name)
         if (file === 'baseline.json') assert.deepEqual(answer, row.expected, row.name)
         assert.deepEqual(row.input, original, row.name)
       }

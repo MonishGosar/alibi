@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oGenAZppbA+K+IWwTNRAz3MnDWPyMOf7yrTWO88Hy48='; style-src 'sha256-VcpHpwjQSSIOZG5aY4CYMezcX70O5o6E5qdZup1puP8='; base-uri 'none'; form-action 'none'">
 <title>ALIBI · Morning report · bc327274ddc49eb0</title>
 <style>
 :root{--ink:#1d1d18;--muted:#65645d;--line:#d4d0c5;--paper:#faf8f1;--red:#bf3218;--hot:#ea4722;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
@@ -22,16 +22,18 @@ h1{font-size:24px;padding-left:18px;border-left:1px solid var(--line);font-style
 .hero{align-items:center;padding:28px 0 38px}
 .total{font:normal clamp(82px,11vw,138px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.07em;color:var(--red);display:flex;align-items:baseline;gap:.13em;flex-wrap:wrap}
 .total span{font-size:62%;color:var(--ink)}
-.total i{font:200 .6em/1 Georgia;color:#ada99e;transform:rotate(8deg)}
+.total i{font:200 .6em/1 Georgia,serif;color:#ada99e;transform:rotate(8deg)}
 .caption{font-size:clamp(24px,2.4vw,32px);margin:5px 0 12px}
 .chart{margin:15px 0 17px;display:grid;gap:12px}
 .bar{display:grid;grid-template-columns:5em 1fr 3em 3.2em;align-items:center;text-align:right;gap:8px;font-size:14px}
 .bar span:first-child{text-align:left}
 .bar:last-child{font-weight:bold;color:var(--red)}
-.track{height:14px;background:#e8e4d9}
-.track div{background:#373733;height:100%}
-.bar:nth-child(2) .track div{background:repeating-linear-gradient(-45deg,#45453f 0 2px,transparent 2px 4px)}
-.bar:last-child .track div{background:var(--hot)}
+.track{appearance:none;height:14px;min-width:0;width:100%;border:0;background:#e8e4d9;--fill:#373733}
+.track::-webkit-progress-bar{background:#e8e4d9}
+.track::-webkit-progress-value{background:var(--fill)}
+.track::-moz-progress-bar{background:var(--fill)}
+.bar:nth-child(2) .track{--fill:repeating-linear-gradient(-45deg,#45453f 0 2px,transparent 2px 4px)}
+.bar:last-child .track{--fill:var(--hot)}
 .note{font-size:14px;line-height:1.55}
 .review{background:#efece2;padding:15px 20px;border-left:4px solid var(--hot);gap:14px;flex-wrap:wrap}
 .review .micro{color:var(--red)}
@@ -118,12 +120,7 @@ footer strong{color:var(--ink)}
   summary,.pair,.review,.hero{break-inside:avoid}
   section,h2,summary{break-after:avoid}
 }
-</style></head><body>
-<header><div class="brand"><svg width="46" height="38" viewBox="0 0 46 38" aria-hidden="true">
-<path fill="#ea4722" d="M2 22a21 21 0 0 1 42 0Z"/><path stroke="currentColor" stroke-width="3" d="M0 26h46M6 31h34M14 36h18"/></svg>ALIBI</div>
-<h1>Morning report</h1><time datetime="2026-12-18T17:03:36.259Z">18 December 2026 UTC</time>
-<button id="print" class="interactive">Print</button></header>
-<main><style>
+
   #case{margin:24px 0 30px;background:#182021;color:#fffdf4;display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding:clamp(24px,4vw,54px);position:relative;overflow:hidden}
   #case .eyebrow,#case .sliphead,#case .fields,#case .verdict{font:700 12px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase}
   #case .eyebrow{color:#b7c7bd;display:flex;align-items:center;gap:10px}
@@ -152,8 +149,12 @@ footer strong{color:var(--ink)}
   @media(max-width:880px){#case{grid-template-columns:1fr;gap:27px}#case p{max-width:60ch}}
   @media(max-width:500px){#case{padding:22px 16px 25px}#case h2{font-size:clamp(32px,10.7vw,46px)}#case .paper{padding:14px 12px;box-shadow:4px 4px 0 #ff714b}#case .account,#case .controls,#case button{font-size:12px}#case button{padding:6px 8px}#case .fields{font-size:9px}#case .eyebrow,#case .sliphead{font-size:10px}#case p{font-size:15px}#case .barcode{width:45px}}
   @media print{#case{break-inside:avoid;grid-template-columns:1fr 1fr}#case h2{font-size:40px}#case p{font-size:13px}#case a{display:none}}
-  </style>
-  <section id="case"><div>
+</style></head><body>
+<header><div class="brand"><svg width="46" height="38" viewBox="0 0 46 38" aria-hidden="true">
+<path fill="#ea4722" d="M2 22a21 21 0 0 1 42 0Z"/><path stroke="currentColor" stroke-width="3" d="M0 26h46M6 31h34M14 36h18"/></svg>ALIBI</div>
+<h1>Morning report</h1><time datetime="2026-12-18T17:03:36.259Z">18 December 2026 UTC</time>
+<button id="print" class="interactive">Print</button></header>
+<main><section id="case"><div>
   <div class="eyebrow">H005 &nbsp; / &nbsp; Seeded settlement fault</div>
   <h2>Books balance.<br><em>Wrong invoice.</em></h2>
   <p>All 3 existing tests pass. Then a $20 payment for invoice A goes to the first invoice in the file. Switch the row order to see what the totals hide.</p>
@@ -173,23 +174,6 @@ footer strong{color:var(--ink)}
     <div class="verdict">OK  Payment reaches A. This order hides the bug.</div>
   </div></div>
   </div></section>
-  <script>
-  window.addEventListener('DOMContentLoaded',()=>{
-    const buttons=document.querySelectorAll('#case button')
-    buttons.forEach((button,i)=>button.addEventListener('click',()=>{
-      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
-      document.querySelectorAll('#case .posting').forEach((row,j)=>row.hidden=j===i)
-    }))
-    document.getElementById('witness').addEventListener('click',()=>{
-      document.querySelector('#evidence form').reset()
-      const query=document.getElementById('query')
-      query.value='Match payment totals by row position'
-      query.dispatchEvent(new Event('input',{bubbles:true}))
-      const entry=document.querySelector('.entry:not([hidden])')
-      if(entry)entry.open=true
-    })
-  })
-  </script>
 <div class="run"><span>Elapsed · 10s</span>
 <span>Resumes · 0</span><span>Builder · local</span>
 
@@ -200,13 +184,13 @@ footer strong{color:var(--ink)}
 <p><b>11 more than baseline</b> with 18 new tests.</p></div>
 <div><div class="micro">Holdout · Detection by test suite</div>
 <div class="chart"><div class="bar"><span>Baseline</span>
-      <div class="track"><div style="width:0%"></div></div>
+      <progress class="track" value="0" max="100" aria-label="Baseline"></progress>
       <strong>0</strong><span class="pct">0%</span></div><div class="bar"><span>First N</span>
-      <div class="track"><div style="width:92.85714285714286%"></div></div>
+      <progress class="track" value="92.85714285714286" max="100" aria-label="First N"></progress>
       <strong>13</strong><span class="pct">93%</span></div><div class="bar"><span>Random</span>
-      <div class="track"><div style="width:64.98727021278337%"></div></div>
+      <progress class="track" value="64.98727021278337" max="100" aria-label="Random"></progress>
       <strong>9.1</strong><span class="pct">65%</span></div><div class="bar"><span>ALIBI</span>
-      <div class="track"><div style="width:78.57142857142857%"></div></div>
+      <progress class="track" value="78.57142857142857" max="100" aria-label="ALIBI"></progress>
       <strong>11</strong><span class="pct">79%</span></div></div>
 <p class="note">Holdout mutations were set aside during test selection.
 First N adds the first probes to the baseline, matching ALIBI’s test count for each target. Random shows the expected catches from a uniform sample of that size.</p></div></div>
@@ -218,22 +202,22 @@ First N adds the first probes to the baseline, matching ALIBI’s test count for
       <span><small>Discovery</small>6 → <b>11</b> / 16</span><span><small>Holdout</small>0 → <b>5</b> / 5</span></summary>
     <div class="body"><p>3 baseline tests · 41 probes · 0 invalid mutations</p>
     <div class="pair"><div><div class="micro">Discovery</div><div class="chart"><div class="bar"><span>Baseline</span>
-      <div class="track"><div style="width:37.5%"></div></div>
+      <progress class="track" value="37.5" max="100" aria-label="Baseline"></progress>
       <strong>6</strong><span class="pct">38%</span></div><div class="bar"><span>First N</span>
-      <div class="track"><div style="width:68.75%"></div></div>
+      <progress class="track" value="68.75" max="100" aria-label="First N"></progress>
       <strong>11</strong><span class="pct">69%</span></div><div class="bar"><span>Random</span>
-      <div class="track"><div style="width:63.774621707468306%"></div></div>
+      <progress class="track" value="63.774621707468306" max="100" aria-label="Random"></progress>
       <strong>10.2</strong><span class="pct">64%</span></div><div class="bar"><span>ALIBI</span>
-      <div class="track"><div style="width:68.75%"></div></div>
+      <progress class="track" value="68.75" max="100" aria-label="ALIBI"></progress>
       <strong>11</strong><span class="pct">69%</span></div></div></div>
     <div><div class="micro">Holdout</div><div class="chart"><div class="bar"><span>Baseline</span>
-      <div class="track"><div style="width:0%"></div></div>
+      <progress class="track" value="0" max="100" aria-label="Baseline"></progress>
       <strong>0</strong><span class="pct">0%</span></div><div class="bar"><span>First N</span>
-      <div class="track"><div style="width:80%"></div></div>
+      <progress class="track" value="80" max="100" aria-label="First N"></progress>
       <strong>4</strong><span class="pct">80%</span></div><div class="bar"><span>Random</span>
-      <div class="track"><div style="width:77.78731283866071%"></div></div>
+      <progress class="track" value="77.78731283866071" max="100" aria-label="Random"></progress>
       <strong>3.9</strong><span class="pct">78%</span></div><div class="bar"><span>ALIBI</span>
-      <div class="track"><div style="width:100%"></div></div>
+      <progress class="track" value="100" max="100" aria-label="ALIBI"></progress>
       <strong>5</strong><span class="pct">100%</span></div></div></div></div>
 
     <h3>Selected tests</h3><details class="test">
@@ -427,22 +411,22 @@ First N adds the first probes to the baseline, matching ALIBI’s test count for
       <span><small>Discovery</small>6 → <b>8</b> / 8</span><span><small>Holdout</small>0 → <b>3</b> / 4</span></summary>
     <div class="body"><p>3 baseline tests · 31 probes · 0 invalid mutations</p>
     <div class="pair"><div><div class="micro">Discovery</div><div class="chart"><div class="bar"><span>Baseline</span>
-      <div class="track"><div style="width:75%"></div></div>
+      <progress class="track" value="75" max="100" aria-label="Baseline"></progress>
       <strong>6</strong><span class="pct">75%</span></div><div class="bar"><span>First N</span>
-      <div class="track"><div style="width:100%"></div></div>
+      <progress class="track" value="100" max="100" aria-label="First N"></progress>
       <strong>8</strong><span class="pct">100%</span></div><div class="bar"><span>Random</span>
-      <div class="track"><div style="width:94.7082703478699%"></div></div>
+      <progress class="track" value="94.7082703478699" max="100" aria-label="Random"></progress>
       <strong>7.6</strong><span class="pct">95%</span></div><div class="bar"><span>ALIBI</span>
-      <div class="track"><div style="width:100%"></div></div>
+      <progress class="track" value="100" max="100" aria-label="ALIBI"></progress>
       <strong>8</strong><span class="pct">100%</span></div></div></div>
     <div><div class="micro">Holdout</div><div class="chart"><div class="bar"><span>Baseline</span>
-      <div class="track"><div style="width:0%"></div></div>
+      <progress class="track" value="0" max="100" aria-label="Baseline"></progress>
       <strong>0</strong><span class="pct">0%</span></div><div class="bar"><span>First N</span>
-      <div class="track"><div style="width:100%"></div></div>
+      <progress class="track" value="100" max="100" aria-label="First N"></progress>
       <strong>4</strong><span class="pct">100%</span></div><div class="bar"><span>Random</span>
-      <div class="track"><div style="width:41.56205307484505%"></div></div>
+      <progress class="track" value="41.56205307484505" max="100" aria-label="Random"></progress>
       <strong>1.7</strong><span class="pct">42%</span></div><div class="bar"><span>ALIBI</span>
-      <div class="track"><div style="width:75%"></div></div>
+      <progress class="track" value="75" max="100" aria-label="ALIBI"></progress>
       <strong>3</strong><span class="pct">75%</span></div></div></div></div>
 
     <h3>Selected tests</h3><details class="test">
@@ -577,22 +561,22 @@ First N adds the first probes to the baseline, matching ALIBI’s test count for
       <span><small>Discovery</small>24 → <b>30</b> / 30</span><span><small>Holdout</small>0 → <b>3</b> / 5</span></summary>
     <div class="body"><p>3 baseline tests · 33 probes · 0 invalid mutations</p>
     <div class="pair"><div><div class="micro">Discovery</div><div class="chart"><div class="bar"><span>Baseline</span>
-      <div class="track"><div style="width:80%"></div></div>
+      <progress class="track" value="80" max="100" aria-label="Baseline"></progress>
       <strong>24</strong><span class="pct">80%</span></div><div class="bar"><span>First N</span>
-      <div class="track"><div style="width:100%"></div></div>
+      <progress class="track" value="100" max="100" aria-label="First N"></progress>
       <strong>30</strong><span class="pct">100%</span></div><div class="bar"><span>Random</span>
-      <div class="track"><div style="width:93.72305507803283%"></div></div>
+      <progress class="track" value="93.72305507803283" max="100" aria-label="Random"></progress>
       <strong>28.1</strong><span class="pct">94%</span></div><div class="bar"><span>ALIBI</span>
-      <div class="track"><div style="width:100%"></div></div>
+      <progress class="track" value="100" max="100" aria-label="ALIBI"></progress>
       <strong>30</strong><span class="pct">100%</span></div></div></div>
     <div><div class="micro">Holdout</div><div class="chart"><div class="bar"><span>Baseline</span>
-      <div class="track"><div style="width:0%"></div></div>
+      <progress class="track" value="0" max="100" aria-label="Baseline"></progress>
       <strong>0</strong><span class="pct">0%</span></div><div class="bar"><span>First N</span>
-      <div class="track"><div style="width:100%"></div></div>
+      <progress class="track" value="100" max="100" aria-label="First N"></progress>
       <strong>5</strong><span class="pct">100%</span></div><div class="bar"><span>Random</span>
-      <div class="track"><div style="width:70.9274012972567%"></div></div>
+      <progress class="track" value="70.9274012972567" max="100" aria-label="Random"></progress>
       <strong>3.5</strong><span class="pct">71%</span></div><div class="bar"><span>ALIBI</span>
-      <div class="track"><div style="width:60%"></div></div>
+      <progress class="track" value="60" max="100" aria-label="ALIBI"></progress>
       <strong>3</strong><span class="pct">60%</span></div></div></div></div>
 
     <h3>Selected tests</h3><details class="test">
@@ -2460,4 +2444,20 @@ document.querySelector('a[href="#targets"]')?.addEventListener('click', () => {
   document.querySelectorAll('.target').forEach(row => { row.open = !!row.querySelector('.test'); });
 });
 document.documentElement.classList.add('js');
+
+  window.addEventListener('DOMContentLoaded',()=>{
+    const buttons=document.querySelectorAll('#case button')
+    buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+      document.querySelectorAll('#case .posting').forEach((row,j)=>row.hidden=j===i)
+    }))
+    document.getElementById('witness').addEventListener('click',()=>{
+      document.querySelector('#evidence form').reset()
+      const query=document.getElementById('query')
+      query.value='Match payment totals by row position'
+      query.dispatchEvent(new Event('input',{bubbles:true}))
+      const entry=document.querySelector('.entry:not([hidden])')
+      if(entry)entry.open=true
+    })
+  })
 </script></body></html>

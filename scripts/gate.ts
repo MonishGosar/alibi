@@ -1,5 +1,6 @@
-import {execFileSync} from 'node:child_process'
-import {resolve,join} from 'node:path'
+import { childPath, runDirectory } from './paths.js'
+import {cleanRevision} from '../src/revision.js'
+import {resolve} from 'node:path'
 import {readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {json,atomic} from '../src/ledger.js'
@@ -34,21 +35,26 @@ export async function githubGate(revision: string, request=fetch) {
   return fromChecks(data.check_runs, revision, 'MonishGosar_alibi')
 }
 
-async function main(){
-  const dir=resolve(process.argv[2]??'runs/demo')
-  const path=join(dir,'report.json')
+export async function recordGate(
+  directory: string | undefined, revision: string | undefined, github: boolean, request = fetch,
+) {
+  const dir=runDirectory(directory)
+  const path=childPath(dir,'report.json')
   const report:Report=JSON.parse(readFileSync(path,'utf8'))
-  const git=(...args:string[])=>execFileSync('git',args,{encoding:'utf8'}).trim()
-  if(git('status','--porcelain'))throw Error('Commit or review local edits before checking the gate.')
-  const revision=git('rev-parse','HEAD')
+  if(!revision)throw Error('Commit or review local edits before checking the gate.')
   if(report.revision!==revision)throw Error('Regenerate the report on the current clean commit first.')
-  const proof=process.argv.includes('--github')
-    ? await githubGate(revision)
-    : await gate(process.env.SONAR_PROJECT_KEY??'',revision,process.env.SONAR_TOKEN??'')
+  const proof=github
+    ? await githubGate(revision,request)
+    : await gate(process.env.SONAR_PROJECT_KEY??'',revision,process.env.SONAR_TOKEN??'',request)
   report.sonar=proof.status
-  json(join(dir,'quality-gate.json'),proof)
+  json(childPath(dir,'quality-gate.json'),proof)
   json(path,report)
-  atomic(join(dir,'report.html'),render(report))
+  atomic(childPath(dir,'report.html'),render(report))
+  return proof
+}
+
+async function main(){
+  const proof=await recordGate(process.argv[2],cleanRevision(),process.argv.includes('--github'))
   console.log(proof)
   if(proof.status!=='passed')process.exitCode=1
 }
