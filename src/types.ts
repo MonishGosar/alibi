@@ -19,5 +19,5 @@ export interface Report {
   revision?: string
   id: string; started: string; finished: string; elapsedMs: number
   builder: 'local' | 'tirion'; audits: Audit[]; resumed: number
-  sonar: 'not configured' | 'passed' | 'failed'
+  sonar: 'not checked' | 'passed' | 'failed'
 }

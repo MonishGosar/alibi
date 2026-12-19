@@ -3,6 +3,7 @@ import {resolve,join} from 'node:path'
 import {readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {json,atomic} from '../src/ledger.js'
+import {fromChecks} from './sonar-checks.js'
 import {render} from '../src/report.js'
 import type {Report} from '../src/types.js'
 
@@ -24,6 +25,13 @@ export async function gate(project:string,revision:string,token:string,request=f
   return {project,revision,analysis:analysis.key,status:status==='OK'?'passed' as const:'failed' as const}
 }
 
+function githubGate(revision:string){
+  // Look up main directly, so yesterday's passing commit cannot be used after a push.
+  const endpoint='repos/MonishGosar/alibi/commits/main/check-runs?app_id=12526&per_page=100'
+  const data=execFileSync('gh',['api',endpoint],{encoding:'utf8',timeout:15000})
+  return fromChecks(JSON.parse(data).check_runs,revision,'MonishGosar_alibi')
+}
+
 async function main(){
   const dir=resolve(process.argv[2]??'runs/demo')
   const path=join(dir,'report.json')
@@ -32,7 +40,9 @@ async function main(){
   if(git('status','--porcelain'))throw Error('Commit or review local edits before checking the gate.')
   const revision=git('rev-parse','HEAD')
   if(report.revision!==revision)throw Error('Regenerate the report on the current clean commit first.')
-  const proof=await gate(process.env.SONAR_PROJECT_KEY??'',revision,process.env.SONAR_TOKEN??'')
+  const proof=process.argv.includes('--github')
+    ? githubGate(revision)
+    : await gate(process.env.SONAR_PROJECT_KEY??'',revision,process.env.SONAR_TOKEN??'')
   report.sonar=proof.status
   json(join(dir,'quality-gate.json'),proof)
   json(path,report)

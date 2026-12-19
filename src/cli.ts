@@ -42,7 +42,7 @@ async function main(){
       await runWorkflow(dir,id,targets.flatMap(t=>stages(t,options,db)))
       const finished=now()
       const report:Report={id,revision,started:config.started,finished,elapsedMs:Date.parse(finished)-Date.parse(config.started),
-        builder:options.builder,resumed,sonar:'not configured',audits:targets.map(t=>db.required<Audit>(t.name+'/audit'))}
+        builder:options.builder,resumed,sonar:'not checked',audits:targets.map(t=>db.required<Audit>(t.name+'/audit'))}
       db.save('complete',report)
     }
     const report=db.required<Report>('complete')

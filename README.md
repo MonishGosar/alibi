@@ -1,5 +1,7 @@
 # ALIBI
 
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=MonishGosar_alibi&metric=alert_status)](https://sonarcloud.io/dashboard?id=MonishGosar_alibi&branch=main)
+
 **What could you break and still ship?** ALIBI changes one expression at a time in isolated copies of a JavaScript function. It looks for changes the current tests miss, selects stronger checks and produces a test-only Git patch. The original module stays untouched.
 
 ![ALIBI case study. All three baseline tests pass even when a payment for invoice A is credited to B. Both totals are $60.](docs/settlement.png)
@@ -78,6 +80,13 @@ The run folder holds the offline HTML, JSON scores, timestamped events, raw SQLi
 
 ## Quality gate and submission status
 
-CI installs locked dependencies, runs tests and publishes evidence. To enable SonarQube Cloud, import the public repo from GitHub, select the event gate unchanged, and analyze main. On the same clean Git commit, run a fresh audit and set `SONAR_PROJECT_KEY` and `SONAR_TOKEN` securely. Run `npm run gate -- runs/demo` to query the EU SonarQube Cloud API and verify the exact main revision. A missing or stale result blocks confirmation. This read-only check never changes the gate or merges a PR.
+[SonarQube Cloud](https://sonarcloud.io/dashboard?id=MonishGosar_alibi&branch=main) analyzes main. [GitHub Actions](https://github.com/MonishGosar/alibi/actions/workflows/ci.yml) tests the project separately. To record Sonar's result, use an authenticated GitHub CLI and a clean checkout at the current main commit.
 
-This build was developed with Codex and parallel Codex agents. Tirion with local Qwen3 contributed the reporting metrics and ran through Omega for test proposals. Codex led implementation. Night Shift requires Tirion as the primary coding tool. This prototype has no claim of that status, no live passing gate and no six-hour evidence. A qualifying submission would need genuine Tirion-led development and those additional artifacts. This is a local engineering prototype, not a submitted entry.
+```sh
+npm run demo
+npm run gate -- runs/demo --github
+```
+
+Use a fresh audit directory after changing commits. The command accepts a completed result from the SonarQube Cloud app for this project and revision. Pending, neutral and stale results cannot prove a pass. After verification run `npm run summary` again if you want the gate displayed in the replay summary. For direct SonarQube Cloud access set `SONAR_PROJECT_KEY` and `SONAR_TOKEN` securely and omit `--github`. Both paths are read-only.
+
+This build was developed with Codex and parallel Codex agents. Tirion with local Qwen3 contributed the reporting metrics and Sonar check logic and ran through Omega for test proposals. Codex led implementation. Night Shift requires Tirion as the primary coding tool. This prototype still needs genuine Tirion-led development and a six-hour unattended run for a qualifying submission. This is a local engineering prototype, not a submitted entry.
