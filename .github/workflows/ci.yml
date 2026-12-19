@@ -1,5 +1,5 @@
 name: ALIBI checks
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -7,25 +7,44 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run check
-      - run: npm test
-      - run: npm run demo
-      - run: npm run replay
-      - run: npm run followup
-      - run: npm run verify-followup
-      - run: npm run summary
-      - run: node --test runs/demo/*/alibi.test.mjs
-      - uses: actions/upload-artifact@v4
+      - run: npm run coverage
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: evidence
           path: |
+            coverage/lcov.info
+            coverage/coverage-summary.json
             runs/demo/report.*
             runs/demo/summary.html
             runs/demo/events.jsonl
             runs/demo/*/tests.patch
+      - name: Analyze main and wait for the quality gate
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io
+        with:
+          args: >
+            -Dsonar.projectKey=MonishGosar_alibi
+            -Dsonar.organization=monishgosar
+            -Dsonar.tests=test
+            -Dsonar.test.inclusions=test/**
+            -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+            -Dsonar.qualitygate.wait=true
+  results:
+    needs: verify
+    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    uses: ./.github/workflows/sonar-report.yml
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
