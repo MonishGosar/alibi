@@ -14,6 +14,8 @@ test('run readers accept local runs and only the summary can reopen evidence', (
     'runs/file:db?mode=rw', 'runs/a\\b', 'runs/a\0b', 'runs//test']) {
     assert.throws(() => runDirectory(path), Error, path)
   }
+  assert.throws(() => runDirectory('evidence/other', true))
+  assert.throws(() => runDirectory('evidence/clean/nested', true))
   assert.throws(() => targetDirectory('../outside'))
   assert.throws(() => targetDirectory('shipping', 'examples/..'))
 })

@@ -23,7 +23,9 @@ async function main(){
   const targets=positionals.map(p=>load(resolve(p)))
   if(new Set(targets.map(t=>t.name)).size!==targets.length)throw Error('Target names must be unique')
   const src=fileURLToPath(new URL('.',import.meta.url))
-  const version=readdirSync(src).filter(f=>/\.(ts|mjs)$/.test(f)&&f!=='report.ts').sort().map(f=>hash(readFileSync(join(src,f),'utf8')))
+  const version=readdirSync(src).filter(f=>/\.(ts|mjs)$/.test(f)&&f!=='report.ts')
+    .sort((left, right) => left.localeCompare(right, 'en'))
+    .map(f=>hash(readFileSync(join(src,f),'utf8')))
   let revision:string|undefined
   try{
     revision=cleanRevision()
