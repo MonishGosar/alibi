@@ -1,6 +1,11 @@
 name: SonarQube report
 on:
   workflow_dispatch:
+    inputs:
+      migrate:
+        description: Switch this project to analysis via GitHub Actions
+        type: boolean
+        default: false
   workflow_call:
     secrets:
       SONAR_TOKEN:
@@ -29,8 +34,10 @@ jobs:
             jq '.component | {key,organization}' > sonar/project.json
           api "project_analyses/search?project=$PROJECT&branch=main&ps=1" |
             jq '.analyses[0] | {revision,date,key}' > sonar/analysis.json
-          api "measures/component?component=$PROJECT&branch=main&metricKeys=alert_status,coverage,new_coverage,lines_to_cover,uncovered_lines,duplicated_lines_density" |
+          api "measures/component?component=$PROJECT&branch=main&metricKeys=alert_status,coverage,new_coverage,lines_to_cover,uncovered_lines,duplicated_lines_density,new_duplicated_lines_density,new_security_rating" |
             jq '.component.measures' > sonar/measures.json
+          api "measures/component_tree?component=$PROJECT&branch=main&metricKeys=coverage,new_coverage,new_lines,new_duplicated_lines,duplicated_lines&qualifiers=FIL&ps=500" |
+            jq '[.components[] | {path, metrics: (.measures | map({key:.metric,value:(.value // .period.value // .periods[0].value)}) | from_entries)}]' > sonar/files.json
           api "issues/search?componentKeys=$PROJECT&branch=main&resolved=false&ps=500" |
             jq '{total:.paging.total,issues:[.issues[]|{key,rule,component,line,message,status}]}' > sonar/issues.json
           {
@@ -39,6 +46,25 @@ jobs:
             jq -r '"* \(.total) unresolved issues"' sonar/issues.json
             jq -r '.[] | "* \(.metric) = \(.value // .period.value // .periods[0].value // "unavailable")"' sonar/measures.json
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Switch ALIBI from automatic analysis to CI
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.migrate
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          set -euo pipefail
+          read_mode() {
+            curl -fsS --max-time 20 -H "Authorization: Bearer $SONAR_TOKEN" \
+              "https://sonarcloud.io/api/settings/values?component=MonishGosar_alibi&keys=sonar.autoscan.enabled" |
+              jq -er '.settings[] | select(.key == "sonar.autoscan.enabled") | .value'
+          }
+          mode=$(read_mode)
+          if [ "$mode" = true ]; then
+            curl -fsS --max-time 20 -H "Authorization: Bearer $SONAR_TOKEN" \
+              --data "projectKey=MonishGosar_alibi&enable=false" \
+              https://sonarcloud.io/api/autoscan/activation -o /dev/null
+          fi
+          test "$(read_mode)" = false
+          echo "Automatic Analysis is off for MonishGosar_alibi."
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
