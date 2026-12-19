@@ -6,7 +6,9 @@
 
 ![ALIBI case study. All three baseline tests pass even when a payment for invoice A is credited to B. Both totals are $60.](docs/settlement.png)
 
-**Try it.** Download and open [the live run](evidence/crew/summary.html) or [the deterministic run](evidence/clean/summary.html) in a browser. Switch the invoice order from **B, A** to **A, B**. Both totals stay at $60. Click **Inspect the failing test** to see the code change, input and expected result. Each evidence folder includes the frozen results, test patches, timestamps and executable replay outcomes. See [PLAN.md](PLAN.md) for the short plan. The 18 generated tests run separately from the project tests.
+**Try it.** Download and open [the live run](evidence/crew/summary.html) in a browser. Switch the invoice order from **B, A** to **A, B**. Both totals stay at $60. Click **Inspect the failing test** to see the code change, input and expected result. Each evidence folder includes the frozen results, test patches, timestamps and executable replay outcomes. See [PLAN.md](PLAN.md) for the short plan. The 18 generated tests run separately from the project tests.
+
+Both the [deterministic results](evidence/clean/report.json) and the [live results](evidence/crew/report.json) are frozen. Run `npm run evidence` after installation to generate both interactive reports under `runs/recorded/`. GitHub Actions includes both in its `evidence` artifact.
 
 ## What changed when we added a model?
 
@@ -74,7 +76,7 @@ Each target folder supplies an import-free synchronous `subject.mjs` exporting `
 | cases.json | name, input |
 | hidden.json | name, from, to. Each literal replacement must match once. Use an empty array if there are no held-out faults. |
 
-Only run trusted, small, synchronous JSON functions. Each candidate runs in a time-limited Node process with a restricted filesystem and fresh VM contexts. This is not a sandbox for hostile repositories. Paths, reports and logs should be private until reviewed. The live agent receives the contract and a sample input, plus covered case names. Never run generated code supplied directly by a model.
+Only run trusted, small, synchronous JSON functions. Each candidate runs in a time-limited Node process with a restricted filesystem and fresh QuickJS runtimes. This is not a sandbox for hostile repositories. Paths, reports and logs should be private until reviewed. The live agent receives the contract and a sample input, plus covered case names. Never run generated code supplied directly by a model.
 
 The run folder holds the offline HTML, JSON scores, timestamped events, raw SQLite checkpoints, Omega snapshots and test patches. Keep raw state local. Use a new folder after changing inputs or the engine. Run `npm run audit -- --help` for options.
 
@@ -82,7 +84,7 @@ The run folder holds the offline HTML, JSON scores, timestamped events, raw SQLi
 
 Run `npm run coverage` on Linux with Node 24 and Git installed at `/usr/bin/git`. It runs the project tests, exercises the audit and both replays in a fresh `runs/coverage-*` directory, then executes the generated tests. Open `coverage/lcov-report/index.html` for local results. The command requires at least 90% line and 85% branch coverage across source, scripts and example modules. The model adapter test uses a local stand-in and requires no account.
 
-For commands that reopen results, use paths like `runs/my-run` relative to the project root. These commands reject parent traversal and symbolic links. Summary generation can also read the checked-in `evidence/` runs. The evaluator uses Node's experimental VM modules API in the restricted worker.
+For commands that reopen results, use paths like `runs/my-run` relative to the project root. These commands reject parent traversal and symbolic links. Summary generation can also read the checked-in `evidence/` runs. The restricted worker runs each input in a fresh QuickJS WebAssembly runtime with a 16 MiB memory limit and a 250 ms execution deadline. Generated patches are independently replayed in Node. Use portable, synchronous JavaScript that runs in both engines.
 
 ## Quality gate and submission status
 

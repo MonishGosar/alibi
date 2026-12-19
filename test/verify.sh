@@ -1,6 +1,8 @@
 #!/bin/sh
 set -eu
 npm test
+npm run evidence
+cmp runs/recorded/crew.html evidence/crew/summary.html
 
 # Give each verification a fresh ledger so neither local runs nor a previous
 # coverage pass can short-circuit any of the measured stages.

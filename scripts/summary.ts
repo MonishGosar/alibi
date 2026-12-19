@@ -1,13 +1,20 @@
 import { childPath, runDirectory } from './paths.js'
 // Attach evidence only after replaying both sets of actual executable tests.
-import {readFileSync} from 'node:fs'
+import {mkdirSync, readFileSync} from 'node:fs'
 import {strict as assert} from 'node:assert'
 import {caseScript, caseStyles, spotlight} from './spotlight.js'
 import {render} from '../src/report.js'
 import {atomic} from '../src/ledger.js'
 import type {Report} from '../src/types.js'
 
-const dir=runDirectory(process.argv[2], true)
+const input = process.argv[2]
+const dir = runDirectory(input, true)
+function destination(): string {
+  if (input !== 'evidence/clean' && input !== 'evidence/crew') return childPath(dir, 'summary.html')
+  const recorded = runDirectory('runs/recorded')
+  mkdirSync(recorded, {recursive: true})
+  return childPath(recorded, input === 'evidence/crew' ? 'crew.html' : 'clean.html')
+}
 const read=(file:string)=>JSON.parse(readFileSync(childPath(dir,...(file+'.json').split('/')),'utf8'))
 const report:Report=read('report')
 const changes=read('followup/changes')
@@ -44,5 +51,5 @@ const summary = render(report, {
   styles: exhibit ? caseStyles : '',
   script: exhibit ? caseScript : '',
 })
-atomic(childPath(dir,'summary.html'), summary)
+atomic(destination(), summary)
 console.log(caught+'/'+total+' after '+extra+' extra tests')

@@ -14,7 +14,8 @@
     "drill": "node scripts/drill.mjs",
     "summary": "node --import tsx scripts/summary.ts",
     "verify": "sh test/verify.sh",
-    "coverage": "c8 --check-coverage --lines 90 --branches 85 npm run verify"
+    "coverage": "c8 --check-coverage --lines 90 --branches 85 npm run verify",
+    "evidence": "npm run summary -- evidence/clean && npm run summary -- evidence/crew"
   },
   "license": "MIT",
   "type": "module",
@@ -22,7 +23,9 @@
     "@future-agi/omega-core": "^1.5.0",
     "@future-agi/omega-memory": "^1.5.0",
     "@future-agi/omega-sdk": "^1.5.0",
+    "@jitl/quickjs-singlefile-cjs-release-sync": "^0.32.0",
     "@types/node": "^26.6.12",
+    "quickjs-emscripten-core": "^0.32.0",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   },

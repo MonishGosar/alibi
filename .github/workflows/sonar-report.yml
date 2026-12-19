@@ -1,11 +1,6 @@
 name: SonarQube report
 on:
   workflow_dispatch:
-    inputs:
-      migrate:
-        description: Switch this project to analysis via GitHub Actions
-        type: boolean
-        default: false
   workflow_call:
     secrets:
       SONAR_TOKEN:
@@ -46,25 +41,6 @@ jobs:
             jq -r '"* \(.total) unresolved issues"' sonar/issues.json
             jq -r '.[] | "* \(.metric) = \(.value // .period.value // .periods[0].value // "unavailable")"' sonar/measures.json
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: Switch ALIBI from automatic analysis to CI
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.migrate
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: |
-          set -euo pipefail
-          read_mode() {
-            curl -fsS --max-time 20 -H "Authorization: Bearer $SONAR_TOKEN" \
-              "https://sonarcloud.io/api/settings/values?component=MonishGosar_alibi&keys=sonar.autoscan.enabled" |
-              jq -er '.settings[] | select(.key == "sonar.autoscan.enabled") | .value'
-          }
-          mode=$(read_mode)
-          if [ "$mode" = true ]; then
-            curl -fsS --max-time 20 -H "Authorization: Bearer $SONAR_TOKEN" \
-              --data "projectKey=MonishGosar_alibi&enable=false" \
-              https://sonarcloud.io/api/autoscan/activation -o /dev/null
-          fi
-          test "$(read_mode)" = false
-          echo "Automatic Analysis is off for MonishGosar_alibi."
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

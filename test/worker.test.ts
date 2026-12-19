@@ -8,9 +8,7 @@ function run(source: string, inputs: unknown[] = [1], fn = 'solve') {
   // These fixed fixtures test the worker protocol directly. Node disables
   // V8 recording in permission mode, which lab.test exercises separately.
   const worker = resolve('src/execute.mjs')
-  const result = spawnSync(process.execPath, [
-    '--experimental-vm-modules', worker,
-  ], {
+  const result = spawnSync(process.execPath, [worker], {
     input: JSON.stringify({source, inputs, fn}), encoding: 'utf8', timeout: 6000,
     env: {NODE_V8_COVERAGE: process.env.NODE_V8_COVERAGE},
   })
@@ -26,12 +24,17 @@ test('worker handles inputs as JSON and resets module state for every call', () 
   })
 })
 
+test('the candidate receives no Node file, process or network access', () => {
+  const source = 'export function solve(){ return [typeof process, typeof require, typeof fetch] }'
+  assert.deepEqual(verified(source, [0], 'solve'), [['undefined', 'undefined', 'undefined']])
+})
+
 test('worker rejects imports, unexpected exports and stalled code as invalid mutations', () => {
-  assert.match(run('import "node:fs"; export function solve(){}').invalid, /Imports/)
+  assert.match(run('import "node:fs"; export function solve(){}').invalid, /could not load module/)
   assert.match(run('export const solve = 2').invalid, /Missing export/)
   assert.match(run('export function solve(){}', [1], 'other').invalid, /entry point/)
   assert.match(run('export function solve(){while (true) {}}').invalid, /timed out/)
-  assert.match(run('while(true){}; export function solve(){}').invalid, /timed out/)
+  assert.match(run('while(true){}; export function solve(){}').invalid, /interrupted/)
 })
 
 test('per-input errors are bounded and do not hide later successes', () => {

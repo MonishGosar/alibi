@@ -1,5 +1,7 @@
 import {randomRate} from './random.js'
+import { findPackageJSON } from 'node:module'
 import { spawnSync } from 'node:child_process'
+import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual as same } from 'node:util'
 import type { Check, Finding, Probe, Score } from './types.js'
@@ -9,8 +11,12 @@ type Batch = {results: Result[]} | {invalid:string}
 export type Trial = {mutant: Omit<Mutation,'source'>; failed: number[]; observed: unknown[]; invalid?:string}
 const worker = fileURLToPath(new URL('./execute.mjs',import.meta.url))
 
+const interpreterFiles = [
+  'quickjs-emscripten-core', '@jitl/quickjs-singlefile-cjs-release-sync', '@jitl/quickjs-ffi-types',
+].map(name => '--allow-fs-read=' + dirname(findPackageJSON(name, import.meta.url)!))
+
 export function execute(source:string, inputs:unknown[], fn:'solve'|'expected'|'valid'='solve'): Batch {
-  const child = spawnSync(process.execPath, ['--experimental-vm-modules','--permission','--allow-fs-read='+worker,
+  const child = spawnSync(process.execPath, ['--permission','--allow-fs-read='+worker,...interpreterFiles,
     '--max-old-space-size=96',worker], {
     env:{}, encoding:'utf8', timeout:6000, maxBuffer:8*1024*1024,
     input:JSON.stringify({source,inputs,fn}),killSignal:'SIGKILL',
