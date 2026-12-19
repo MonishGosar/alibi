@@ -1,0 +1,24 @@
+[
+  {
+    "name": "mixed sample 1",
+    "input": {
+      "original": 500,
+      "returned": 125,
+      "claim": 1000,
+      "days": 90,
+      "extended": true
+    },
+    "expected": 375
+  },
+  {
+    "name": "mixed sample 2",
+    "input": {
+      "original": 481,
+      "returned": 0,
+      "claim": 351,
+      "days": 0,
+      "extended": true
+    },
+    "expected": 351
+  }
+]

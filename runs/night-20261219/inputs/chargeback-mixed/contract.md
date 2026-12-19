@@ -1,0 +1,1 @@
+Reimburse a positive claim up to the unreturned original amount. Standard deadline day 60 inclusive. Extended deadline day 120 inclusive. Fields are original integer 0..1000, returned integer 0..1000, claim integer 0..1000, days integer 0..150, extended boolean. No other fields allowed.
