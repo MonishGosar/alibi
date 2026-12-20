@@ -1,10 +1,12 @@
 # Running ALIBI
 
-Use Linux, Git and Node.js 24. Run commands from the repository root. The [quick start](../README.md#try-it) uses three small examples. The refund case below comes from the separate [overnight run](../evidence/night-shift/README.md).
+Use Linux, Git and Node.js 24. Run commands from the repository root.
 
 ## Reproduce the refund example
 
-Use Git, Node and `unzip` to replay the saved patch against the exact function from the evidence archive. The first run should pass all six tests. The second run deliberately shortens the deadline in a temporary copy and should fail the day 60 test.
+Run `npm run refund` with `unzip` installed. The [replay script](../scripts/refund.mjs) takes the function and the deadline edit from the [overnight evidence](../evidence/night-shift/evidence.zip). It runs the [two original assertions](../runs/night-20261219/inputs/chargeback-mixed/baseline.json) and the [saved test patch](../runs/night-20261219/work/chargeback-mixed/live/chargeback-mixed/tests.patch) on both versions. Everything runs locally in a temporary directory. No model is called.
+
+The original tests pass twice. The new test for the last eligible day fails on the edited copy. A successful replay exits with code zero. To inspect the raw Node assertion by hand, run the commands below. The final command deliberately exits with a failure.
 
 ```sh
 run="$PWD/runs/night-20261219"
@@ -17,6 +19,18 @@ node --test "$work/alibi.test.mjs"
 ```
 
 The [original assertions](../runs/night-20261219/inputs/chargeback-mixed/baseline.json) both use the 120-day extension. The [new test](../runs/night-20261219/work/chargeback-mixed/live/chargeback-mixed/tests.patch#L10-L14) checks the standard deadline. Look for `0 !== 50`.
+
+## Generate fresh tests locally
+
+The offline demo uses three different examples and selects tests without a model.
+
+```sh
+npm ci --ignore-scripts
+npm run demo
+npm run replay
+```
+
+Open `runs/demo/report.html` and inspect `runs/demo/settlements/tests.patch`. The three examples contain 14 seeded faults. The replay checks that the patches expose each one.
 
 ## Run with Tirion and Omega
 

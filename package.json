@@ -6,6 +6,7 @@
     "test": "node --import tsx --test test/*.test.ts",
     "check": "tsc --noEmit",
     "audit": "node --import tsx src/cli.ts",
+    "refund": "node scripts/refund.mjs",
     "demo": "node --import tsx src/cli.ts --out runs/demo examples/settlements examples/bookings examples/shipping",
     "replay": "node --import tsx scripts/replay.ts",
     "gate": "node --use-env-proxy --import tsx scripts/gate.ts",

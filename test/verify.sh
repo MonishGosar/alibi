@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 npm test
+npm run refund
 npm run evidence
 cmp runs/recorded/crew.html evidence/crew/summary.html
 
